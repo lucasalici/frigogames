@@ -24,7 +24,10 @@
      "titolo": "Tornano tre Raiden",
      "sotto": "Confermato. MOSS annuncia una raccolta. Data e piattaforme ancora da dire.",
      "foto": {
-      "da": "cerca:shoot 'em up arcade cabinet|Japanese arcade cabinets row"
+      "da": "cerca:Konami arcade cabinet|arcade cabinet 1990s",
+      "file": "img/foto/2026-12-27/prima-1-cd6f74.jpg",
+      "credito": "Hawken King from Tokyo, Japan · CC BY 2.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Tokyo_arcade_game.jpg"
      }
     },
     {
@@ -197,10 +200,10 @@
      "titolo": "Kingdom Hearts IV nel 2027",
      "sotto": "Lo ripete il codirettore Tai Yasue.",
      "foto": {
-      "da": "cerca:Square Enix headquarters|Square Enix building",
-      "file": "img/foto/2026-12-27/news2-1-e42582.jpg",
-      "credito": "Fatherjackjack · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Square_Enix_CEO_Cameron_Jackson.jpg"
+      "da": "cerca:PlayStation 5 and DualSense|PlayStation 5",
+      "file": "img/foto/2026-12-27/news2-5-f12f4a.jpg",
+      "credito": "Osh33m · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense.jpg"
      }
     },
     {
@@ -208,7 +211,10 @@
      "titoletto": "Le parole",
      "testo": "“Il 2027 sarà l’anno in cui finalmente **completeremo lo sviluppo** di Kingdom Hearts IV e pubblicheremo il gioco”",
      "foto": {
-      "da": "cerca:Square Enix store Tokyo|Square Enix booth"
+      "da": "cerca:PlayStation 5 and DualSense|PlayStation 5",
+      "file": "img/foto/2026-12-27/news2-5-f12f4a.jpg",
+      "credito": "Osh33m · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense.jpg"
      },
      "chi": "Tai Yasue, codirettore, a Famitsu (da Gematsu, tradotto)"
     },
@@ -217,7 +223,10 @@
      "titoletto": "La parola scelta",
      "testo": "**Confermato.** Per il suo 2027 Yasue scrive “Gold Master”, cioè la versione finita del gioco.",
      "foto": {
-      "da": "cerca:Blu-ray disc|optical disc"
+      "da": "cerca:PlayStation 5 and DualSense|PlayStation 5",
+      "file": "img/foto/2026-12-27/news2-5-f12f4a.jpg",
+      "credito": "Osh33m · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense.jpg"
      }
     },
     {
@@ -225,10 +234,10 @@
      "titoletto": "Cosa promette",
      "testo": "Nuovi mondi, ognuno con un **modo di giocare** suo. I contenuti potrebbero essere tra i più ricchi della serie.",
      "foto": {
-      "da": "cerca:Tokyo Game Show visitors booth|Tokyo Game Show",
-      "file": "img/foto/2026-12-27/news2-4-657452.jpg",
-      "credito": "No machine-readable author provided. Calton assume · CC BY-SA 3.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Sega_booth,_Tokyo_Game_Show_20040926b.jpg"
+      "da": "cerca:PlayStation 5 and DualSense|PlayStation 5",
+      "file": "img/foto/2026-12-27/news2-5-f12f4a.jpg",
+      "credito": "Osh33m · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense.jpg"
      }
     },
     {
@@ -237,7 +246,6 @@
      "testo": "Il giorno. La finestra resta **fine 2027**, su PS5, Xbox, Switch 2 e PC. Prezzo e italiano non sono indicati.",
      "foto": {
       "da": "cerca:PlayStation 5 and DualSense|PlayStation 5",
-      "intera": true,
       "file": "img/foto/2026-12-27/news2-5-f12f4a.jpg",
       "credito": "Osh33m · CC BY-SA 4.0",
       "pagina": "https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense.jpg"
@@ -282,7 +290,10 @@
      "titolo": "Vimm’s Lair, ROM col virus",
      "sotto": "Controlla il PC se hai scaricato di recente.",
      "foto": {
-      "da": "cerca:laptop keyboard dark|computer security"
+      "da": "cerca:Game Boy cartridges|video game cartridges",
+      "file": "img/foto/2026-12-27/news3-5-ce2f0d.jpg",
+      "credito": "Derrick Rossignol · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Game_Boy_Game_Paks.jpg"
      }
     },
     {
@@ -290,7 +301,10 @@
      "titoletto": "Cosa è successo",
      "testo": "**Confermato.** Dal 21 dicembre i download del sito di ROM hanno distribuito un **programma infetto** per Windows. Ora sono sospesi.",
      "foto": {
-      "da": "cerca:computer screen source code|source code monitor"
+      "da": "cerca:ethernet cable unplugged|ethernet cable",
+      "file": "img/foto/2026-12-27/news3-4-7c4049.webp",
+      "credito": "Wikideas1 · CC0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Ethernet_connector.webp"
      }
     },
     {
@@ -359,10 +373,13 @@
     {
      "tipo": "apertura",
      "titolo": "Another World",
-     "sotto": "Sembra un cartone da studio. Dietro c’è Éric Chahi.",
+     "sotto": "\nSembra un cartone da studio. Dietro c’è Éric Chahi.",
      "foto": {
-      "da": "cerca:Another World Eric Chahi|Eric Chahi|Amiga 500 computer",
-      "intera": true
+      "da": "cerca:Amiga 500 computer|Commodore Amiga",
+      "intera": true,
+      "file": "img/foto/2026-12-27/storia-2-7360ca.jpg",
+      "credito": "Bill Bertram · CC BY-SA 2.5",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Amiga500_system.jpg"
      }
     },
     {
@@ -382,8 +399,11 @@
      "titolo": "La cosa geniale",
      "testo": "**Filma sé stesso e ricalca i gesti.** Con il genlock dell’Amiga mette il video sotto la grafica e disegna figure di poligoni che si muovono come lui.",
      "foto": {
-      "da": "cerca:Amiga genlock|VHS video camera 1980s",
-      "intera": true
+      "da": "cerca:Amiga 500 computer|Commodore Amiga",
+      "intera": true,
+      "file": "img/foto/2026-12-27/storia-2-7360ca.jpg",
+      "credito": "Bill Bertram · CC BY-SA 2.5",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Amiga500_system.jpg"
      }
     },
     {
