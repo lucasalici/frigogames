@@ -14,15 +14,17 @@ function scritta(ctx, t, x, y, sp) {
 }
 
 // Testo a capo; **così** diventa grassetto. Restituisce le righe.
+// Articoli e preposizioni restano attaccati alla parola che segue: niente righe monche.
+const lega = (t) => t.replace(/(?<=^|[\s*(“])(il|lo|la|i|gli|le|un|uno|una|di|a|da|in|con|su|per|tra|fra|e|o|che|non|del|dello|della|dei|degli|delle|al|allo|alla|ai|agli|alle|dal|dalla|nel|nella|sul|sulla) /giu, '$1\u00a0');
 function righe(ctx, testo, size, larghezza, grassetto, stretto) {
   const sp = stretto ? STRETTO * size : 0;
   let bold = grassetto; const out = [[]]; let x = 0;
-  for (const pezzo of testo.split(/(\*\*|\s+)/)) {
+  for (const pezzo of lega(testo).split(/(\*\*|[ \t\r\n]+)/)) {
     if (!pezzo) continue;
     if (pezzo === '**') { bold = !bold; continue; }
     ctx.font = `${bold ? 700 : 400} ${size}px Poppins`;
     const w = largo(ctx, pezzo, sp);
-    if (/^\s+$/.test(pezzo)) { if (pezzo.includes('\n\n')) { out.push([], []); x = 0; } else if (x) { out.at(-1).push({ t: ' ', bold, w }); x += w; } continue; }
+    if (/^[ \t\r\n]+$/.test(pezzo)) { if (pezzo.includes('\n\n')) { out.push([], []); x = 0; } else if (pezzo.includes('\n')) { out.push([]); x = 0; } else if (x) { out.at(-1).push({ t: ' ', bold, w }); x += w; } continue; }
     if (x && x + w > larghezza) { out.push([]); x = 0; }
     out.at(-1).push({ t: pezzo, bold, w }); x += w;
   }
@@ -51,8 +53,14 @@ const testataDi = (r) => r.testata || (r.id.startsWith('news') ? 'FRIGO NEWS' : 
 
 // Foto ritagliata per riempire il riquadro, con il credito in basso.
 function foto(ctx, f, x, y, w, h) {
-  const k = Math.max(w / f.img.width, h / f.img.height), sw = w / k, sh = h / k;
-  ctx.drawImage(f.img, (f.img.width - sw) / 2, (f.img.height - sh) / 2, sw, sh, x, y, w, h);
+  if (f.intera) {
+    // Foto di prodotto: per intero su fondo bianco.
+    const k = Math.min((w - 60) / f.img.width, (h - 60) / f.img.height), a = f.img.width * k, b = f.img.height * k;
+    ctx.fillStyle = '#fff'; ctx.fillRect(x, y, w, h); ctx.drawImage(f.img, x + (w - a) / 2, y + (h - b) / 2, a, b);
+  } else {
+    const k = Math.max(w / f.img.width, h / f.img.height), sw = w / k, sh = h / k;
+    ctx.drawImage(f.img, (f.img.width - sw) / 2, (f.img.height - sh) / 2, sw, sh, x, y, w, h);
+  }
   if (!f.credito) return;
   ctx.font = '400 22px Poppins'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
   const tw = Math.min(ctx.measureText(f.credito).width, w - 24);
@@ -276,11 +284,37 @@ function paginaCarosello(rubrica, ed, scaricabile) {
     const aggiorna = () => { tasto.hidden = !CON_FOTO.includes(rubrica.card[indice()]?.tipo); };
     pista.addEventListener('scroll', aggiorna, { passive: true });
     barra.append(tasto, scegli);
+    const capo = el('button', '', 'A capo');
+    capo.onclick = () => apriACapo(rubrica, pista, indice(), ed);
+    const mostra = () => { capo.hidden = !campiDi(rubrica.card[indice()]).length; };
+    pista.addEventListener('scroll', mostra, { passive: true }); mostra();
+    barra.append(capo);
   }
   const som = el('button', '', 'Sommario'); som.onclick = () => vai(pagine[1]); barra.append(som);
   if (scaricabile) { const s = el('button', 'forte', 'Scarica'); s.onclick = () => apriFoglio(rubrica, pista); barra.append(s); }
   p.append(pista, barra); return p;
 }
+
+// ---- A capo a mano: Luca spezza le righe dei titoli dal telefono ----
+const CAMPI = { piena: ['titolo', 'sotto'], apertura: ['titolo', 'sotto'], scheda: ['titolo'], flash: ['titoletto', 'testo'], chiusa: ['posizione', 'domanda'] };
+const NOMI = { titolo: 'Titolo', sotto: 'Sottotitolo', titoletto: 'Titoletto', testo: 'Testo', posizione: 'La nostra', domanda: 'Domanda' };
+const campiDi = (card) => (CAMPI[card?.tipo] || []).filter((k) => card[k]);
+const chiaveCapo = (ed, r, i) => `acapo:${ed.data}:${r.id}:${i}`;
+function apriACapo(rubrica, pista, n, ed) {
+  const card = rubrica.card[n], box = $('#campi'); box.textContent = '';
+  for (const k of campiDi(card)) {
+    const l = el('label', '', NOMI[k]), t = el('textarea'); t.rows = 3; t.value = card[k]; t.dataset.campo = k; l.append(t); box.append(l);
+  }
+  $('#salva-capo').onclick = () => {
+    const nuovi = {};
+    for (const t of box.querySelectorAll('textarea')) if (t.value.trim()) card[t.dataset.campo] = nuovi[t.dataset.campo] = t.value.trim();
+    try { localStorage.setItem(chiaveCapo(ed, rubrica, n), JSON.stringify(nuovi)); } catch { /* senza memoria vale fino alla chiusura */ }
+    pista.children[n].firstChild.replaceWith(disegna(card, rubrica, n, rubrica.card.length, ed));
+    $('#acapo').close();
+  };
+  $('#acapo').showModal();
+}
+$('#chiudi-capo').onclick = () => $('#acapo').close();
 
 // ---- Scarica per Instagram ----
 const hashtagDi = (t) => t.match(/#[\p{L}\p{N}_]+/gu) || [];
@@ -312,7 +346,7 @@ $('#copia').onclick = () => {
   navigator.clipboard.writeText($('#caption').value).then(() => dici('Caption copiata.')).catch(() => { $('#caption').select(); dici('Copia a mano il testo selezionato.'); });
 };
 addEventListener('keydown', (e) => {
-  if ($('#foglio').open) return;
+  if ($('#foglio').open || $('#acapo').open) return;
   const g = $('#giornale'), n = Math.round(g.scrollTop / g.clientHeight);
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') pagine[n].sfoglia?.(e.key === 'ArrowRight' ? 1 : -1);
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const p = pagine[n + (e.key === 'ArrowDown' ? 1 : -1)]; if (p) vai(p); }
@@ -330,6 +364,9 @@ async function avvia() {
     let ultima = r.card.find((k) => k.foto?.img)?.foto;
     for (const k of r.card) { if (k.foto?.img) ultima = k.foto; else if (ultima && CON_FOTO.includes(k.tipo)) k.foto = ultima; }
   }
+  for (const r of ed.rubriche) r.card.forEach((k, i) => {
+    try { Object.assign(k, JSON.parse(localStorage.getItem(chiaveCapo(ed, r, i)) || '{}')); } catch { /* niente da ripristinare */ }
+  });
   const giallo = (nome, tipo) => ({ id: tipo, nome, colore: '#ffbd59', card: [{ tipo }] });
   const cover = paginaCarosello(giallo('Scorri in su ↑', 'cover'), ed, false);
   const sommario = el('section', 'pagina sommario');

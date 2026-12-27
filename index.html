@@ -44,6 +44,12 @@
   <button id="copia" class="forte">Copia caption</button>
   <p id="stato" role="status"></p>
 </dialog>
+<dialog id="acapo" aria-label="A capo">
+  <header><b>A capo</b><button id="chiudi-capo">Chiudi</button></header>
+  <p class="nota">Premi Invio dove vuoi spezzare la riga. La modifica resta su questo telefono.</p>
+  <div id="campi"></div>
+  <button id="salva-capo" class="forte">Applica</button>
+</dialog>
 <script src="app.js"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
