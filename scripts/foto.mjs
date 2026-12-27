@@ -24,7 +24,7 @@ async function scarica(url) {
 
 async function commons(cerca) {
   const q = new URLSearchParams({ action: 'query', format: 'json', generator: 'search', gsrsearch: `${cerca} filetype:bitmap`,
-    gsrnamespace: '6', gsrlimit: '10', prop: 'imageinfo', iiprop: 'url|extmetadata|size', iiurlwidth: '1600' });
+    gsrnamespace: '6', gsrlimit: '10', prop: 'imageinfo', iiprop: 'url|extmetadata|size', iiurlwidth: '1280' });
   let r;
   for (let volta = 1; volta <= 6; volta++) {
     r = await (await scarica(`https://commons.wikimedia.org/w/api.php?${q}`)).json();
