@@ -217,7 +217,7 @@ function disegna(card, rubrica, i, tot, ed) {
     let s, r;
     const prova = (max, min) => { s = 124; do { s -= 4; r = righe(ctx, testo, s, W - 2 * M, true, true); } while (s > min && (r.length > max || r.some((x) => x.reduce((t, q) => t + q.w, 0) > W - 2 * M))); return r.length <= max; };
     if (!prova(2, 92)) prova(3, CORPO);
-    const y = 1310 - r.length * s * 1.3, alto = Math.round(y - (card.etichetta ? 92 : 0));
+    const y = 1375 - r.length * s * 1.3, alto = Math.round(y - (card.etichetta ? 92 : 0));
     if (card.posa) { sfondo(ctx, f); sfuma(ctx, alto - 420, alto, 0, .8); ctx.fillStyle = '#000000cc'; ctx.fillRect(0, alto, W, H - alto); credito(ctx, f); }
     else if (f) foto(ctx, f, 0, 156, W, alto - 50 - 156);
     fascia(ctx, rubrica);
@@ -227,7 +227,6 @@ function disegna(card, rubrica, i, tot, ed) {
       ctx.fillStyle = GIALLO; ctx.fillRect(M, alto, ctx.measureText(card.etichetta).width + 48, 68); ctx.fillStyle = '#111111'; ctx.fillText(card.etichetta, M + 24, alto + 36);
     }
     if (testo) blocco(ctx, testo, { y, size: s, altezza: H, grassetto: true, stretto: true, colore: '#fff' });
-    ctx.font = '700 40px Poppins'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText('@frigogames', M, 1368);
   } else if (card.tipo === 'flash') {
     // Modello "flash": foto piena, un titoletto, un solo fatto (numero o citazione).
     ctx.fillStyle = '#1c1a17'; ctx.fillRect(0, 0, W, H); sfondo(ctx, f);
