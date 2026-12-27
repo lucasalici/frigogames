@@ -13,7 +13,10 @@
      "titolo": "Gaiapolis, 33 anni dopo",
      "sotto": "Confermato. L’arcade Konami del 1993 arriva su console. Su PS5 costa 8,99 euro.",
      "foto": {
-      "da": "cerca:Konami arcade cabinet|arcade cabinet 1990s"
+      "da": "cerca:Konami arcade cabinet|arcade cabinet 1990s",
+      "file": "img/foto/2026-12-27/prima-1-cd6f74.jpg",
+      "credito": "Hawken King from Tokyo, Japan · CC BY 2.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Tokyo_arcade_game.jpg"
      }
     },
     {
@@ -30,7 +33,10 @@
      "sotto": "Confermato. Limited Run cancella l’edizione fisica di Rondo of Blood, annunciata nel 2021.",
      "foto": {
       "da": "cerca:PC Engine Duo console|TurboDuo console",
-      "intera": true
+      "intera": true,
+      "file": "img/foto/2026-12-27/prima-3-6c55f6.jpg",
+      "credito": "Evan-Amos · CC BY-SA 3.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:PC-Engine-Duo-Console-Set.jpg"
      }
     },
     {
@@ -39,7 +45,10 @@
      "sotto": "Confermato. Il 31 gennaio 2027 si spegne New World: Aeternum.",
      "foto": {
       "da": "cerca:DualSense controller|PlayStation 5 console",
-      "intera": true
+      "intera": true,
+      "file": "img/foto/2026-12-27/prima-4-11fe66.png",
+      "credito": "Alex Cochrane · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Playstation_DualSense_Controller.png"
      }
     },
     {
@@ -99,7 +108,10 @@
      "titolo": "Nintendo PlayStation, spuntano i file",
      "sotto": "Rumor. Erano in vecchi backup.",
      "foto": {
-      "da": "cerca:Nintendo PlayStation prototype|SNES CD-ROM prototype"
+      "da": "cerca:Nintendo PlayStation prototype|SNES CD-ROM prototype",
+      "file": "img/foto/2026-12-27/news1-1-8d94e3.jpg",
+      "credito": "Mats Lindh · CC BY 2.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo_Playstation_Prototype_(26398118438).jpg"
      }
     },
     {
@@ -107,7 +119,10 @@
      "titoletto": "Il ritrovamento",
      "testo": "**Rumor.** Nei backup di Digital Pictures ci sarebbe software per la console **mai uscita**. Lo annuncia Josh Fairhurst, ex capo di Limited Run.",
      "foto": {
-      "da": "cerca:external hard disk drive old|hard disk drive"
+      "da": "cerca:external hard disk drive old|hard disk drive",
+      "file": "img/foto/2026-12-27/news1-2-59fe8d.jpg",
+      "credito": "Photograph by Mike Peel (www.mikepeel.net). · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Old_photos_(MP)_2015_001.jpg"
      }
     },
     {
@@ -116,7 +131,10 @@
      "testo": "Un **BIOS**, il kit di sviluppo completo, una demo e i sorgenti di **Night Trap** e **Sewer Shark**.",
      "foto": {
       "da": "cerca:Sega CD console|Mega-CD console",
-      "intera": true
+      "intera": true,
+      "file": "img/foto/2026-12-27/news1-3-62f951.jpg",
+      "credito": "Evan-Amos · Public domain",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Sega-Genesis-CD-Model-1-Bare.jpg"
      }
     },
     {
@@ -125,7 +143,10 @@
      "testo": "Il materiale farebbe avanzare “l’emulazione e la ricerca su questa piattaforma di **diversi ordini di grandezza**”.",
      "foto": {
       "da": "cerca:Super Famicom console",
-      "intera": true
+      "intera": true,
+      "file": "img/foto/2026-12-27/news1-4-c98630.jpg",
+      "credito": "Evan-Amos · Public domain",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo-Super-Famicom-Set-FL.jpg"
      },
      "chi": "Josh Fairhurst, su X (da Time Extension, tradotto)"
     },
@@ -135,7 +156,10 @@
      "testo": "Per ora niente da scaricare. Prima gli esperti **controllano i file**, poi andranno a un ente di conservazione non ancora indicato.",
      "foto": {
       "da": "cerca:Super Nintendo controller PAL|SNES controller",
-      "intera": true
+      "intera": true,
+      "file": "img/foto/2026-12-27/news1-5-53483c.png",
+      "credito": "JCD1981NL (original)Aurora Romes (this derivative) · CC BY 3.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Wikipedia_SNES_PAL.png"
      }
     },
     {
@@ -173,7 +197,10 @@
      "titolo": "Kingdom Hearts IV nel 2027",
      "sotto": "Lo ripete il codirettore Tai Yasue.",
      "foto": {
-      "da": "cerca:Square Enix headquarters|Square Enix building"
+      "da": "cerca:Square Enix headquarters|Square Enix building",
+      "file": "img/foto/2026-12-27/news2-1-e42582.jpg",
+      "credito": "Fatherjackjack · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Square_Enix_CEO_Cameron_Jackson.jpg"
      }
     },
     {
@@ -198,7 +225,10 @@
      "titoletto": "Cosa promette",
      "testo": "Nuovi mondi, ognuno con un **modo di giocare** suo. I contenuti potrebbero essere tra i più ricchi della serie.",
      "foto": {
-      "da": "cerca:Tokyo Game Show visitors booth|Tokyo Game Show"
+      "da": "cerca:Tokyo Game Show visitors booth|Tokyo Game Show",
+      "file": "img/foto/2026-12-27/news2-4-657452.jpg",
+      "credito": "No machine-readable author provided. Calton assume · CC BY-SA 3.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Sega_booth,_Tokyo_Game_Show_20040926b.jpg"
      }
     },
     {
@@ -207,7 +237,10 @@
      "testo": "Il giorno. La finestra resta **fine 2027**, su PS5, Xbox, Switch 2 e PC. Prezzo e italiano non sono indicati.",
      "foto": {
       "da": "cerca:PlayStation 5 and DualSense|PlayStation 5",
-      "intera": true
+      "intera": true,
+      "file": "img/foto/2026-12-27/news2-5-f12f4a.jpg",
+      "credito": "Osh33m · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense.jpg"
      }
     },
     {
@@ -265,7 +298,10 @@
      "titoletto": "Quanto è esteso",
      "testo": "Le pagine di giochi in cui è stato aggiunto uno script, secondo i ricercatori di **Censys**.",
      "foto": {
-      "da": "cerca:server room racks|data center servers"
+      "da": "cerca:server room racks|data center servers",
+      "file": "img/foto/2026-12-27/news3-3-e8aa79.jpg",
+      "credito": "NOIRLab/NSF/AURA/T. Slovinský · CC BY 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:NOIRLab_HQ_Server_Racks_(6V6A0395-CC).jpg"
      },
      "numero": "129.444"
     },
@@ -274,7 +310,10 @@
      "titoletto": "Se hai aperto il file",
      "testo": "Il consiglio di Dexerto è **reinstallare Windows** e **cambiare le password**.",
      "foto": {
-      "da": "cerca:ethernet cable unplugged|ethernet cable"
+      "da": "cerca:ethernet cable unplugged|ethernet cable",
+      "file": "img/foto/2026-12-27/news3-4-7c4049.webp",
+      "credito": "Wikideas1 · CC0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Ethernet_connector.webp"
      }
     },
     {
@@ -282,7 +321,10 @@
      "titoletto": "Occhio agli zip",
      "testo": "Il file infetto è arrivato anche come **.zip**, col nome del gioco. Guardare l’estensione non basta.",
      "foto": {
-      "da": "cerca:Game Boy cartridges|video game cartridges"
+      "da": "cerca:Game Boy cartridges|video game cartridges",
+      "file": "img/foto/2026-12-27/news3-5-ce2f0d.jpg",
+      "credito": "Derrick Rossignol · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Game_Boy_Game_Paks.jpg"
      }
     },
     {
@@ -329,7 +371,10 @@
      "testo": "**Éric Chahi comincia nel 1989** e programma il gioco quasi tutto da solo, su Amiga. La musica è di Jean-François Freitas. Delphine Software lo pubblica in Europa nel novembre 1991 (in America si chiama Out of This World).",
      "foto": {
       "da": "cerca:Amiga 500 computer|Commodore Amiga",
-      "intera": true
+      "intera": true,
+      "file": "img/foto/2026-12-27/storia-2-7360ca.jpg",
+      "credito": "Bill Bertram · CC BY-SA 2.5",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Amiga500_system.jpg"
      }
     },
     {
