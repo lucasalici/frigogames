@@ -286,8 +286,8 @@ function paginaCarosello(rubrica, ed, scaricabile) {
     barra.append(tasto, scegli);
     const capo = el('button', '', 'A capo');
     capo.onclick = () => apriACapo(rubrica, pista, indice(), ed);
-    const mostra = () => { capo.hidden = !campiDi(rubrica.card[indice()]).length; };
-    pista.addEventListener('scroll', mostra, { passive: true }); mostra();
+    const mostra = (n) => { capo.hidden = !campiDi(rubrica.card[n]).length; };
+    pista.addEventListener('scroll', () => mostra(indice()), { passive: true }); mostra(0);
     barra.append(capo);
   }
   const som = el('button', '', 'Sommario'); som.onclick = () => vai(pagine[1]); barra.append(som);
