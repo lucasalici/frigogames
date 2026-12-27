@@ -5,15 +5,20 @@
   "numero": "1",
   "rubriche": [
    {
-    "id": "prima",
-    "nome": "Prima pagina",
+    "id": "approfondimento",
+    "nome": "Approfondimento",
     "colore": "#ffbd59",
-    "testata": "PRIMA PAGINA",
+    "testata": "FRIGO NEWS",
     "titoli": [
-     "73 pagine di GoldenEye",
-     "Switch 2, 87.138 in sette giorni",
-     "Saldi Steam fino al 4 gennaio",
-     "Speedrun per beneficenza"
+     "GoldenEye doveva essere un altro gioco",
+     "Uno scaffale da svuotare",
+     "Sui binari, come Virtua Cop",
+     "Il controller che non c’era",
+     "Una pagella per 007",
+     "La faccia di Brosnan",
+     "Chi è rimasto fuori",
+     "Cosa non sappiamo",
+     "Dove si leggono"
     ]
    },
    {
@@ -35,7 +40,7 @@
     "colore": "#ffbd59",
     "testata": "FRIGO NEWS",
     "titoli": [
-     "Monster Hunter Rise lascia Netflix",
+     "Monster Hunter Rise lascia Netflix",
      "L’ultimo giorno",
      "Cosa se ne va",
      "Un gioco grosso",

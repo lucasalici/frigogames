@@ -14,9 +14,9 @@ Leggi `config.json`, `storico.json` e l'ultima edizione in `edizioni/`.
 ## Scelta e verifica
 - Notizie delle ultime 24 ore. Ogni notizia principale ha due fonti e una data di pubblicazione controllata.
 - Recenti davvero (richiesta di Luca, 27 dicembre). Conta la data del fatto, non quella dell'articolo che lo racconta: un annuncio di un mese fa ripreso oggi è vecchio. Cerca la fonte originale (comunicato, post, pagina dello store) e leggi lì la data. Se non la trovi, la notizia non entra.
-- Scrivi la data del fatto in `data_fatto` (AAAA-MM-GG): nella rubrica per le Frigo News, in ogni card `piena` della Prima pagina. Fino a 3 giorni si può, dichiarandolo nel registro. Oltre non entra: `scripts/controlli.mjs` la blocca. Meglio un carosello in meno che una notizia vecchia.
-- Limiti per rubrica (decisione di Luca, 27 dicembre): Prima pagina e Frigo News 3 giorni; Made in Italy al massimo un mese (`data_fatto` nella rubrica: il fatto più vecchio che cita); retrogaming nessun limite (`"retro": true` nella rubrica o nella card `piena`, con `data_fatto` lo stesso). Retrogaming vuol dire che il soggetto è un gioco o una console di una volta: non si usa per far passare una notizia vecchia su giochi di oggi. Dal Frigo e Box uscite seguono le loro regole.
-- Etichetta visibile: Confermato, Rumor o Leak. L'app la disegna in un riquadro separato: nelle Frigo News in copertina (campo `tipo_notizia`), in Prima pagina su ogni card (parola a inizio `sotto`).
+- Scrivi la data del fatto in `data_fatto` (AAAA-MM-GG): nella rubrica, per l'Approfondimento e le Frigo News. Fino a 3 giorni si può, dichiarandolo nel registro. Oltre non entra: `scripts/controlli.mjs` la blocca. Meglio un carosello in meno che una notizia vecchia.
+- Limiti per rubrica (decisione di Luca, 27 dicembre): Approfondimento e Frigo News 3 giorni; Made in Italy al massimo un mese (`data_fatto` nella rubrica: il fatto più vecchio che cita); retrogaming nessun limite (`"retro": true` nella rubrica, con `data_fatto` lo stesso). Retrogaming vuol dire che il soggetto è un gioco o una console di una volta: non si usa per far passare una notizia vecchia su giochi di oggi. Dal Frigo e Box uscite seguono le loro regole.
+- Etichetta visibile: Confermato, Rumor o Leak. L'app la disegna in un riquadro separato: nell'Approfondimento e nelle Frigo News in copertina, dal campo `tipo_notizia` della rubrica. Non ripeterla nei testi.
 - Mai inventare cifre, date, nomi, citazioni o esperienze di Luca.
 - Una notizia già data torna solo con una novità vera, segnata come "Aggiornamento".
 - Ogni carosello chiude con le fonti e i link.
@@ -25,7 +25,7 @@ Leggi `config.json`, `storico.json` e l'ultima edizione in `edizioni/`.
 
 ## Calendario (decisione di Luca, 27 dicembre)
 Vale su ogni regola di rotazione precedente. Il giorno è quello di Roma e sta anche in `config.calendario`.
-- Tutti i giorni: Prima pagina e tre Frigo News.
+- Tutti i giorni: Approfondimento e tre Frigo News.
 - Martedì e giovedì: anche Dal Frigo.
 - Venerdì: anche Box uscite con i giochi della settimana successiva (da lunedì a domenica) e Made in Italy come riepilogo degli ultimi 7 giorni, con fatti di un mese al massimo. Per queste due rubriche non vale il limite delle 24 ore: ogni voce porta la sua data. Se in settimana non c’è materiale italiano verificato, Made in Italy salta e lo scrivi nel registro.
 
@@ -53,21 +53,21 @@ Se le skill `norme-redazionali-italiano` e `scrittura-lucasalici` sono disponibi
 Eccezioni volute nelle card: la prima frase in grassetto, titoli dei giochi senza corsivo.
 
 ## Immagini (decisione di Luca, 27 dicembre)
-Le foto le mette Luca dall’app. Non cercare e non scaricare immagini, e non aspettare l’azione GitHub “Foto dell’edizione”.
-In ogni card che prevede una foto (`piena`, `flash`, `scheda`, `apertura`, `testo`, `lista`) scrivi esattamente `"foto": {"file": "img/segnaposto.jpg"}`: senza `da`, senza credito.
+Le foto le mette Luca dall’app. Non cercare e non scaricare immagini, tu curi solo testi e impaginazione.
+L'app non usa mai foto scritte nell'edizione: al loro posto disegna l'ingombro FOTO, finché Luca non carica la sua. In ogni card che prevede una foto (`piena`, `flash`, `scheda`, `apertura`, `testo`, `lista`) scrivi esattamente `"foto": {"file": "img/segnaposto.jpg"}`: senza `da`, senza credito.
 Nel riepilogo ricorda a Luca che le sue foto restano sul telefono per 60 giorni: sul sito pubblico e sugli altri dispositivi si vedono i segnaposto.
 
 ## Impaginazione (come i caroselli Instagram pubblicati)
 - I titoli hanno spaziatura tra le lettere -40 (richiesta di Luca): lo fa l'app, non serve nulla nel JSON.
-- Prima pagina: card `piena` (foto a tutto schermo, `titolo` breve, `sotto` che inizia con Confermato, Rumor o Leak). Per le foto di prodotto su fondo bianco o trasparente aggiungi `"intera": true` dentro `foto`.
+- Approfondimento (decisione di Luca, 27 dicembre: sostituisce la Prima pagina): una sola notizia, il carosello più lungo dell'edizione, da 8 a 10 slide. `id`: `approfondimento`, `nome`: `Approfondimento`, `testata`: sempre `FRIGO NEWS`, `tipo_notizia` e `data_fatto` nella rubrica. Copertina `piena`, poi card `testo` con `titolo` di 3-5 parole e `testo` di 280 caratteri al massimo, ognuna con un fatto nuovo, poi `chiusa`. Una slide dice che cosa non si sa ancora. Si sceglie la notizia con più materiale controllato: se i fatti non bastano per 8 slide, se ne sceglie un'altra. Non può essere la stessa di una Frigo News del giorno.
 - Card con un numero: `testo` con `numero` (la cifra grande), `etichetta` (cosa conta) e `testo`. Card di fatti: `testo` con `titolo` e `fatti` (3 righe brevi). Solo numeri e fatti controllati sulle fonti.
 - L’ultima slide è facoltativa: Luca può toglierla dall’app con “Slide”, poi “Togli l’ultima slide”. Scrivila sempre, per ultima.
-- Ogni carosello chiude con la slide `chiusa`: `posizione` (la lettura di Frigogames in una o due frasi), `domanda` (precisa), `fonti`. In tutto al massimo 30 parole. La posizione è una proposta: in bozza la approva Luca.
+- Ogni carosello da pubblicare chiude con la slide `chiusa`: `posizione` (la lettura di Frigogames in una o due frasi), `domanda` (precisa), `fonti`. In tutto al massimo 30 parole. La posizione è una proposta: in bozza la approva Luca.
 - Rubriche diverse dalle notizie (modello approfondimento): `apertura`, card `testo` con titoletto di 3-5 parole e al massimo 70 parole, `chiusa`. Il contatore lo mette l’app.
 - `testata`: "FRIGO NEWS" per le notizie, "DAL FRIGO" per le sue sotto-rubriche (verde #5b8a72), altrimenti il nome della rubrica.
 
 ## I quattro trigger delle Frigo News (decisione di Luca, 27 dicembre)
-Valgono per la copertina (`titolo` e `sotto`) delle tre Frigo News. La Prima pagina e Dal Frigo seguono le loro regole.
+Valgono per la copertina (`titolo` e `sotto`) delle tre Frigo News. L'Approfondimento e Dal Frigo seguono le loro regole.
 1. Angolo italiano: c’è di mezzo una persona, un team o un’azienda italiana.
 2. Protesta o movimento della community. Un singolo commento non basta: servono segnali verificati, con dove e quando.
 3. Nome d’autore forte: un director o uno sviluppatore con un seguito.
@@ -85,7 +85,7 @@ Notizia singola, modello flash, 6 slide (da 5 a 7):
 3-4. `flash`: un solo elemento per slide. Numero (`numero`), citazione (`testo` tra “ ”, `chi` con nome, ruolo e testata) o contesto.
 5. `flash`: cosa cambia per chi gioca.
 6. `chiusa`.
-Ogni `flash` ha `titoletto` (5 parole al massimo), `testo` (30 parole al massimo, parole chiave tra `**`: l’app le colora) e `foto`.
+Ogni `flash` ha `titoletto` (5 parole al massimo), `testo` (30 parole al massimo, parole chiave tra `**`: l’app le colora) e `foto`. Se c’è `numero`, il testo continua dopo la cifra e comincia con il nome di ciò che si conta (45 milioni / Utenti al mese nell’UE).
 Citazioni solo se lette nella fonte, tradotte fedelmente. Se la notizia è una stima o una voce (`tipo_notizia` nella rubrica), una slide lo dice.
 Caption: prima riga che regge da sola, 2-3 paragrafi con il contesto, “Fonte: …” (“Fonti: …” se sono più di una), “Manda questa #frigonews a chi…” con un riferimento da giocatori, 3 hashtag.
 Tema: a parità di peso, vince quello che tutti stanno guardando questa settimana.
@@ -96,19 +96,18 @@ Prima di salvare: `node scripts/controlli.mjs` deve dire “Controlli superati�
 |---|---|---|
 | Flash, 30 parole | Frigo News, Il numero del giorno, Accadde oggi, Rumor alla prova, Ma che roba era?, Dentro l’industria | 5-7 |
 | Approfondimento, 70 parole in due paragrafi | Un gioco, una storia; Chi l’ha fatto; Lettera dal Giappone; Made in Italy; Duello | fino a 8 |
-| Schede, un gioco per slide | Box uscite, 3 da giocare, Tutto d’un fiato | copertina, schede, `chiusa` |
+| Schede, un gioco per slide | Box uscite, 3 da giocare, Tutto d’un fiato | copertina, schede, `chiusa` (Box uscite: `fonti`) |
 
-La Prima pagina resta con 4 card `piena`.
-- Approfondimento: `apertura`, poi card `testo` con `titolo` di 3-5 parole e `testo` di due paragrafi separati da `\n\n`, tesi entro la seconda slide, `chiusa`. Se i fatti controllati bastano per 6 slide, si fanno 6.
-- Scheda (`tipo`: `scheda`): `titolo`, `quando`, `dove`, `prezzo` (listino in euro, oppure “non ancora su Steam”), `italiano` (sì o no, dalla pagina dello store), `testo` (30 parole), `foto`.
+- Rubriche in modello approfondimento (diverse dall'Approfondimento quotidiano): `apertura`, poi card `testo` con `titolo` di 3-5 parole e `testo` di due paragrafi separati da `\n\n`, tesi entro la seconda slide, `chiusa`. Se i fatti controllati bastano per 6 slide, si fanno 6.
+- Scheda (`tipo`: `scheda`): `titolo`, `quando`, `dove`, `prezzo` (solo se il listino in euro è pubblicato, scritto `19,99 €`; altrimenti il campo non si mette), `italiano` (`sì` se c'è, dalla pagina dello store: l'app disegna la bandierina; altrimenti il campo non si mette), `testo` (30 parole), `foto`.
 - Aggancio italiano di ogni rubrica: Giappone, cosa e quando arriva in Europa; Duello, quanto costa oggi recuperare i due giochi; Un gioco, una storia e Chi l’ha fatto, come e quando è arrivato in Italia; Accadde oggi, la data europea. Se non si verifica, si lascia fuori.
 
 ## Struttura di ogni edizione (ok di Luca, 27 dicembre)
 Vale su ogni altra regola di rotazione. Nell’ordine:
-1. Prima pagina: è una Frigo News, giallo `#ffbd59`.
+1. Approfondimento: è una Frigo News lunga, testatina FRIGO NEWS, giallo `#ffbd59`.
 2. Tre Frigo News, stesso giallo.
 3. Una Dal Frigo (`testata`: "DAL FRIGO", verde `#5b8a72`), solo il martedì e il giovedì. Sotto-rubrica diversa ogni volta, non ripetuta prima di 4 uscite di Dal Frigo.
-4. Box uscite, blu `#4a76a8`, solo il venerdì.
+4. Box uscite, blu `#4a76a8`, solo il venerdì. È per uso interno (decisione di Luca, 27 dicembre): `"interna": true`, niente caption e hashtag, niente opinione e domanda, mai tra i consigliati. Copertina, schede e in fondo una card `fonti`.
 5. Made in Italy, viola `#8a5d8f`, solo il venerdì e solo se c’è materiale.
 Le rubriche in `rubriche_in_pausa` di `config.json` (tra cui Lettera dal Giappone) non si usano finché Luca non le richiama.
 

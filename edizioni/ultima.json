@@ -3,58 +3,90 @@
  "numero": "1",
  "rubriche": [
   {
-   "id": "prima",
-   "nome": "Prima pagina",
+   "id": "approfondimento",
+   "nome": "Approfondimento",
+   "testata": "FRIGO NEWS",
    "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2026-12-25",
+   "retro": true,
    "card": [
     {
      "tipo": "piena",
-     "titolo": "73 pagine di GoldenEye",
-     "sotto": "Confermato. Appunti, fax e mappe dal 1995 arrivano dal Regno Unito, dove Rare fece il gioco. Li ha ricevuti in anonimo la Video Game History Foundation.",
+     "titolo": "GoldenEye doveva essere un altro gioco",
+     "sotto": "Lo raccontano 73 pagine salvate dal cestino",
      "foto": {
-      "da": "cerca:Nintendo 64 cartridges|Nintendo 64 controller",
-      "file": "img/foto/2026-12-27/prima-1-9d9709.jpg",
-      "credito": "Evan-Amos · Public domain",
-      "pagina": "https://commons.wikimedia.org/wiki/File:N64-Game-Cartridge.jpg"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
-     "tipo": "piena",
-     "titolo": "Switch 2, 87.138 in sette giorni",
-     "sotto": "Confermato. Console vendute in Giappone dal 14 al 20 dicembre, secondo Famitsu. In Italia il listino è di 499,99 euro.",
+     "tipo": "testo",
+     "titolo": "Uno scaffale da svuotare",
+     "testo": "**Negli uffici di Rare qualcuno stava per buttare quelle pagine.** Un ex dipendente, rimasto anonimo, le ha portate via. Ora sono in California, alla Video Game History Foundation: appunti a mano, fax e mappe. I più vecchi sono del 1995, due anni prima del gioco.",
      "foto": {
-      "da": "cerca:Nintendo Switch 2 console|Nintendo Switch 2",
-      "file": "img/foto/2026-12-27/prima-2-4c3c36.jpg",
-      "credito": "Crisco 1492 · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_in_Docking_Console.jpg",
-      "intera": true
+      "file": "img/segnaposto.jpg"
      }
     },
     {
-     "tipo": "piena",
-     "titolo": "Saldi Steam fino al 4 gennaio",
-     "sotto": "Confermato. Si chiude alle 19 italiane. Per votare gli Steam Awards c’è tempo fino al 2.",
+     "tipo": "testo",
+     "titolo": "Sui binari, come Virtua Cop",
+     "testo": "**All’inizio Bond non camminava da solo.** GoldenEye era uno sparatutto su binari, vicino alle sale giochi. Il modello era Virtua Cop di Sega, tanto che nel gruppo si temeva una causa.",
      "foto": {
-      "da": "cerca:Steam Deck",
-      "file": "img/foto/2026-12-27/prima-3-4bf303.png",
-      "credito": "Liam Dawe/GamingOnLinux, PNG version by VulcanSphe · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Steam_Deck_(front).png",
-      "intera": true
+      "file": "img/segnaposto.jpg"
      }
     },
     {
-     "tipo": "piena",
-     "titolo": "Speedrun per beneficenza",
-     "sotto": "Confermato. Awesome Games Done Quick va in onda dal 3 al 10 gennaio da Atlanta, per la Prevent Cancer Foundation.",
+     "tipo": "testo",
+     "titolo": "Il controller che non c’era",
+     "testo": "**Mancava ancora il controller del Nintendo 64.** Il gruppo se n’è costruito uno con un gamepad del Saturn e un joystick economico. Tra le idee c’era la levetta usata per i pugni di Bond.",
      "foto": {
-      "da": "cerca:Games Done Quick|speedrun marathon|retro gaming event players",
-      "file": "img/foto/2026-12-27/prima-4-bd948b.jpg",
-      "credito": "Gage Skidmore from Peoria, AZ, United States of Am · CC BY-SA 2.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Summer_Games_Done_Quick_attendees_(48149404692).jpg"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
-     "tipo": "fonti",
+     "tipo": "testo",
+     "titolo": "Una pagella per 007",
+     "testo": "**Chi giocava male avrebbe visto un Bond goffo** nella famosa scena della canna di pistola. Si era pensato anche a un corso di recupero dopo un obiettivo fallito. Il designer Duncan Botwood lo trovava umiliante.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "La faccia di Brosnan",
+     "testo": "**In prima persona il protagonista non si vede.** Un problema, se sulla licenza c’è il volto di Pierce Brosnan. Da qui la telecamera che gira intorno a Bond all’inizio dei livelli e quella che lo inquadra quando muore.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Chi è rimasto fuori",
+     "testo": "**Sean Connery e Roger Moore non si potevano usare.** Nemmeno Joe Don Baker, che nel film è Jack Wade: non aveva ceduto la sua immagine. Nel gioco il personaggio c’è, ma soltanto come testo.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Cosa non sappiamo",
+     "testo": "**Il nome di chi ha salvato le carte.** La fondazione le considera autentiche. Botwood ha riconosciuto la sua grafia, ma quei fogli non li ricordava. Resta il dubbio se le idee fossero di tutti o soltanto sue.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Dove si leggono",
+     "testo": "**Sono nell’archivio digitale della fondazione.** Il link è nell’articolo di Phil Salvador, uscito il 25 dicembre. Sono in inglese e in parte scritte a mano: serve un po’ di pazienza.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Per noi la storia dei videogiochi sta anche negli scaffali da svuotare. Conviene guardare prima di buttare.",
+     "domanda": "Di quale gioco vorresti leggere gli appunti?",
      "fonti": [
       {
        "nome": "Video Game History Foundation",
@@ -63,45 +95,17 @@
       {
        "nome": "Kotaku",
        "url": "https://kotaku.com/newly-uncovered-design-documents-reveal-that-goldeneye-007s-original-pitch-was-a-virtua-cop-knock-off-2001013703"
-      },
-      {
-       "nome": "Gematsu (dati Famitsu)",
-       "url": "https://www.gematsu.com/2026/12/famitsu-sales-12-14-26-12-20-26"
-      },
-      {
-       "nome": "Nintendo Everything",
-       "url": "https://nintendoeverything.com/famitsu-sales-12-14-26-12-20-26-big-sales-for-nintendo-switch-2/"
-      },
-      {
-       "nome": "Multiplayer.it",
-       "url": "https://multiplayer.it/notizie/nintendo-switch-2-aumenta-di-prezzo-ecco-quanto-costera-a-partire-da-settembre.html"
-      },
-      {
-       "nome": "PC Gamer",
-       "url": "https://www.pcgamer.com/games/steam-winter-sale-2026-live/"
-      },
-      {
-       "nome": "Player One",
-       "url": "https://www.player.one/steam-winter-sale-2026-starts-december-17-discounts-steam-awards-voting-164873"
-      },
-      {
-       "nome": "Games Press",
-       "url": "https://www.gamespress.com/Games-Done-Quick-Reveals-Awesome-Games-Done-Quick-2027-Schedule-Ahead-"
-      },
-      {
-       "nome": "Shacknews",
-       "url": "https://www.shacknews.com/article/151410/agdq-2027-schedule-legend-of-zelda-ocarina-of-time"
       }
      ]
     }
    ],
-   "caption": "Quattro notizie da guardare: GoldenEye, Switch 2 in Giappone, i saldi Steam e una settimana di speedrun per beneficenza.\n\nFonte: Video Game History Foundation, Gematsu, PC Gamer, Games Press.",
+   "caption": "GoldenEye 007 è nato come uno sparatutto su binari.\n\nLo raccontano 73 pagine di appunti, fax e mappe di Rare. Qualcuno stava per buttarle durante una pulizia degli uffici, un ex dipendente le ha portate via. Ora le conserva la Video Game History Foundation.\n\nDentro ci sono i controlli immaginati senza avere il controller, una pagella per Bond e le facce che non si potevano usare.\n\nFonti: Video Game History Foundation, Kotaku.\n\nManda questa #frigonews a chi sceglieva sempre Oddjob.",
    "hashtag": [
-    "videogiochi",
-    "retrogaming",
-    "switch2"
+    "goldeneye007",
+    "nintendo64",
+    "retrogaming"
    ],
-   "testata": "PRIMA PAGINA"
+   "consigliato": "materiale raro su un gioco che conoscono tutti."
   },
   {
    "id": "news3",
@@ -113,57 +117,42 @@
      "titolo": "Roblox, in Europa regole più dure",
      "sotto": "Entro fine dicembre deve adeguarsi",
      "foto": {
-      "da": "cerca:Texas State Capitol Austin",
-      "file": "img/foto/2026-12-27/news3-1.jpg",
-      "credito": "LoneStarMike · CC BY 3.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:TexasStateCapitol-2010-01.JPG"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "flash",
      "titoletto": "Cosa chiede l’Europa",
-     "testo": "**Confermato.** Di utenti al mese nell’UE: è la soglia che Roblox supera. Ora deve valutare e ridurre i rischi, anche per i **minori**.",
+     "testo": "Utenti al mese nell’UE: è la soglia che Roblox supera. Ora deve valutare e ridurre i rischi, anche per i **minori**.",
+     "numero": "45 milioni",
      "foto": {
-      "da": "cerca:Texas Capitol rotunda|Texas Capitol",
-      "file": "img/foto/2026-12-27/news3-2-41b3d8.jpg",
-      "credito": "Farragutful · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:2025_Texas_State_Capitol_Rotunda_floor.jpg"
-     },
-     "numero": "45 milioni"
+      "file": "img/segnaposto.jpg"
+     }
     },
     {
      "tipo": "flash",
      "titoletto": "La frase dal Texas",
      "testo": "“Chi guadagna dai bambini che usano le sue piattaforme ha il dovere di **proteggerli**”",
+     "chi": "Ken Paxton, procuratore generale del Texas (dal comunicato, tradotto)",
      "foto": {
-      "da": "cerca:tablet computer on table",
-      "file": "img/foto/2026-12-27/news3-3-9af5b4.jpg",
-      "credito": "KK IN HK · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Tablet_computer.jpg"
-     },
-     "chi": "Ken Paxton, procuratore generale del Texas (dal comunicato, tradotto)"
+      "file": "img/segnaposto.jpg"
+     }
     },
     {
      "tipo": "flash",
      "titoletto": "Il conto in Texas",
-     "testo": "Di euro circa: 75 milioni di dollari al cambio BCE del 24 dicembre. Roblox **non ammette responsabilità**.",
+     "testo": "Di euro circa: 75 milioni di dollari. Roblox **non ammette responsabilità**.",
+     "numero": "70 milioni",
      "foto": {
-      "da": "cerca:computer keyboard hands typing",
-      "file": "img/foto/2026-12-27/news3-4-478978.jpg",
-      "credito": "Colin · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Backlit_keyboard.jpg"
-     },
-     "numero": "70 milioni"
+      "file": "img/segnaposto.jpg"
+     }
     },
     {
      "tipo": "flash",
      "titoletto": "Per chi gioca in Italia",
      "testo": "Valgono le regole europee del DSA. L’Autorità olandese ACM indaga sui rischi per i minori **da gennaio 2026**.",
      "foto": {
-      "da": "cerca:computer keyboard hands typing",
-      "file": "img/foto/2026-12-27/news3-4-478978.jpg",
-      "credito": "Colin · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Backlit_keyboard.jpg"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
@@ -194,7 +183,7 @@
      ]
     }
    ],
-   "caption": "Roblox in Europa gioca con regole nuove.\n\nDal 31 agosto è tra le grandi piattaforme del Digital Services Act e ha tempo fino a fine dicembre per adeguarsi.\n\nIntanto in Texas chiude una causa sui minori con 75 milioni di dollari, circa 70 milioni di euro, senza ammettere responsabilità. Tra le misure: limiti di tempo predefiniti sotto i 13 anni e più controlli per i genitori.\n\nFonte: Commissione europea, Procura generale del Texas.\n\nManda questa #frigonews a chi diceva “ultimo obby e spengo”.",
+   "caption": "Roblox in Europa gioca con regole nuove.\n\nDal 31 agosto è tra le grandi piattaforme del Digital Services Act e ha tempo fino a fine dicembre per adeguarsi.\n\nIntanto in Texas chiude una causa sui minori con 75 milioni di dollari, circa 70 milioni di euro, senza ammettere responsabilità. Tra le misure: limiti di tempo predefiniti sotto i 13 anni e più controlli per i genitori.\n\nFonti: Commissione europea, Procura generale del Texas.\n\nManda questa #frigonews a chi diceva “ultimo obby e spengo”.",
    "hashtag": [
     "roblox",
     "sicurezzaonline",
@@ -210,59 +199,44 @@
    "card": [
     {
      "tipo": "piena",
-     "titolo": "Monster Hunter Rise lascia Netflix",
-     "sotto": "dopo appena cinque settimane",
+     "titolo": "Monster Hunter Rise lascia Netflix",
+     "sotto": "Dopo appena cinque settimane",
      "foto": {
-      "da": "cerca:playing game smartphone",
-      "file": "img/foto/2026-12-27/news1-1.jpg",
-      "credito": "Santeri Viinamäki · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Playing_with_smartphone.jpg"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "flash",
      "titoletto": "L’ultimo giorno",
-     "testo": "**Confermato.** Si gioca fino al 29 dicembre, in alcuni fusi orari fino al 30. Era arrivato il 24 novembre.",
+     "testo": "In alcuni fusi orari si gioca fino al 30. Era arrivato il **24 novembre**.",
+     "numero": "29 dicembre",
      "foto": {
-      "da": "cerca:Nintendo Switch handheld game",
-      "file": "img/foto/2026-12-27/news1-2-377b2c.jpg",
-      "credito": "Evan-Amos · Public domain",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg"
-     },
-     "numero": "29"
+      "file": "img/segnaposto.jpg"
+     }
     },
     {
      "tipo": "flash",
      "titoletto": "Cosa se ne va",
      "testo": "Sparisce la versione **iOS e Android** inclusa in Netflix. Su console e PC il gioco resta in vendita.",
      "foto": {
-      "da": "cerca:playing game smartphone",
-      "file": "img/foto/2026-12-27/news1-1.jpg",
-      "credito": "Santeri Viinamäki · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Playing_with_smartphone.jpg"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "flash",
      "titoletto": "Un gioco grosso",
-     "testo": "Di copie vendute nel mondo, annunciate da Capcom in ottobre. Uscì nel **2021** su Switch.",
+     "testo": "Copie vendute nel mondo, annunciate da Capcom in ottobre. Uscì nel **2021** su Switch.",
+     "numero": "20 milioni",
      "foto": {
-      "da": "cerca:Capcom headquarters|Capcom",
-      "file": "img/foto/2026-12-27/news1-3-15fa63.jpg",
-      "credito": "Tokumeigakarinoaoshima · CC0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:CAPCOM%E6%9C%AC%E7%A4%BE.jpg"
-     },
-     "numero": "20 milioni"
+      "file": "img/segnaposto.jpg"
+     }
     },
     {
      "tipo": "flash",
      "titoletto": "Se lo stai giocando",
      "testo": "Hai pochi giorni. Per continuare su console o PC bisogna **comprare il gioco**.",
      "foto": {
-      "da": "cerca:Nintendo Switch handheld game",
-      "file": "img/foto/2026-12-27/news1-2-377b2c.jpg",
-      "credito": "Evan-Amos · Public domain",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
@@ -289,14 +263,15 @@
      ]
     }
    ],
-   "caption": "Monster Hunter Rise lascia Netflix dopo cinque settimane.\n\nLa versione mobile inclusa nell’abbonamento era arrivata il 24 novembre. Si gioca fino al 29 dicembre.\n\nSu console e PC resta in vendita: Capcom in ottobre ha annunciato 20 milioni di copie.\n\nFonte: RPG Site, Siliconera, What’s on Netflix.\n\nManda questa #frigonews a chi si è affezionato al suo Palamute più che al cacciatore.",
+   "caption": "Monster Hunter Rise lascia Netflix dopo cinque settimane.\n\nLa versione mobile inclusa nell’abbonamento era arrivata il 24 novembre. Si gioca fino al 29 dicembre.\n\nSu console e PC resta in vendita: Capcom in ottobre ha annunciato 20 milioni di copie.\n\nFonti: RPG Site, Siliconera, What’s on Netflix.\n\nManda questa #frigonews a chi si è affezionato al suo Palamute più che al cacciatore.",
    "hashtag": [
     "monsterhunter",
     "netflixgames",
     "mobilegaming"
    ],
    "testata": "FRIGO NEWS",
-   "tipo_notizia": "confermato"
+   "tipo_notizia": "confermato",
+   "consigliato": "il gioco sparisce il 29 dicembre, tra due giorni."
   },
   {
    "id": "news2",
@@ -306,47 +281,35 @@
     {
      "tipo": "piena",
      "titolo": "Nintendo sale al 70% di PUX",
-     "sotto": "e si porta in casa chi testa il software",
+     "sotto": "Si porta in casa chi testa il software",
      "foto": {
-      "da": "cerca:Nintendo headquarters",
-      "file": "img/foto/2026-12-27/news2-1.jpg",
-      "credito": "Insightwm · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo_Headquarters_in_Kyoto.jpg"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "flash",
      "titoletto": "La quota",
-     "testo": "**Confermato.** Prima Nintendo aveva il 49,22%. Il **30%** resta a Panasonic.",
+     "testo": "Prima Nintendo aveva il 49,22%. Il **30%** resta a Panasonic.",
+     "numero": "70%",
      "foto": {
-      "da": "cerca:Nintendo building Japan|Nintendo store Tokyo",
-      "file": "img/foto/2026-12-27/news2-2-38580c.jpg",
-      "credito": "Nagomijirap · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo_Museum_Entrance.jpg"
-     },
-     "numero": "70%"
+      "file": "img/segnaposto.jpg"
+     }
     },
     {
      "tipo": "flash",
      "titoletto": "Il prezzo",
-     "testo": "Di euro circa: 210 milioni di yen al cambio BCE del 24 dicembre. Chiusura prevista il **1° aprile 2027**.",
+     "testo": "Di euro circa: 210 milioni di yen. Chiusura prevista il **1° aprile 2027**.",
+     "numero": "1,2 milioni",
      "foto": {
-      "da": "cerca:Japanese yen banknotes",
-      "file": "img/foto/2026-12-27/news2-3-0ade7f.jpg",
-      "credito": "National Museum of American History · Public domain",
-      "pagina": "https://commons.wikimedia.org/wiki/File:JAPAN-10-Constitutional_Monarchy-One_Yen_(1873).jpg"
-     },
-     "numero": "1,2 milioni"
+      "file": "img/segnaposto.jpg"
+     }
     },
     {
      "tipo": "flash",
      "titoletto": "Chi è PUX",
      "testo": "Società di Osaka nata nel 2012. Lavora su **riconoscimento delle immagini**, strumenti di sviluppo e test del software.",
      "foto": {
-      "da": "cerca:Osaka skyline",
-      "file": "img/foto/2026-12-27/news2-4-3b4bac.jpg",
-      "credito": "Martin Falbisoner · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_Outer_Moat_and_Osaka_Business_Park,_November_2016.jpg"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
@@ -354,16 +317,13 @@
      "titoletto": "Cosa cambia per te",
      "testo": "Sullo scaffale oggi niente. Nintendo si tiene più vicino chi **controlla il software** prima che arrivi a te.",
      "foto": {
-      "da": "cerca:Nintendo headquarters",
-      "file": "img/foto/2026-12-27/news2-1.jpg",
-      "credito": "Insightwm · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo_Headquarters_in_Kyoto.jpg"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "chiusa",
      "posizione": "È la notizia meno rumorosa della settimana. Per noi dice dove Nintendo vuole mettere le mani: sugli strumenti.",
-     "domanda": "Cosa vorresti che funzionasse meglio sui giochi Nintendo?",
+     "domanda": "Cosa vorresti che funzionasse meglio nei giochi Nintendo?",
      "fonti": [
       {
        "nome": "Nintendo",
@@ -384,7 +344,7 @@
      ]
     }
    ],
-   "caption": "Nintendo compra un altro pezzo della sua officina.\n\nSale al 70% di PUX, società di Osaka che lavora su immagini, strumenti di sviluppo e test. Ci era entrata nel 2013 con il 27%.\n\nPer le quote di Morpho paga 210 milioni di yen, circa 1,2 milioni di euro.\n\nFonte: Nintendo, Gematsu.\n\nManda questa #frigonews a chi soffia ancora nelle cartucce.",
+   "caption": "Nintendo compra un altro pezzo della sua officina.\n\nSale al 70% di PUX, società di Osaka che lavora su immagini, strumenti di sviluppo e test. Ci era entrata nel 2013 con il 27%.\n\nPer le quote di Morpho paga 210 milioni di yen, circa 1,2 milioni di euro.\n\nFonti: Nintendo, Gematsu.\n\nManda questa #frigonews a chi soffia ancora nelle cartucce.",
    "hashtag": [
     "nintendo",
     "industria",
@@ -410,22 +370,24 @@
      "titolo": "Virtual Boy",
      "sotto": "\nMa che roba era?",
      "foto": {
-      "da": "cerca:Virtual-Boy-Set|VirtualBoy console controller",
-      "intera": true,
-      "file": "img/foto/2026-12-27/roba-1-29395d.jpg",
-      "credito": "Evan-Amos · CC BY-SA 3.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Virtual-Boy-Set.jpg"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "testo",
      "titolo": "Cos’era",
-     "testo": "**Una console da tavolo col visore rosso.** Nintendo la mette in vendita in Giappone nel luglio 1995 e ad agosto negli Stati Uniti, a 179,95 dollari. La guida è di Gunpei Yokoi, quello del Game Boy."
+     "testo": "**Una console da tavolo col visore rosso.** Nintendo la mette in vendita in Giappone nel luglio 1995 e ad agosto negli Stati Uniti, a 179,95 dollari. A guidare il progetto c’è Gunpei Yokoi, quello del Game Boy.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
     },
     {
      "tipo": "testo",
      "titolo": "Il problema",
-     "testo": "**Lo schermo era tutto rosso.** Si guardava con la faccia dentro il visore, appoggiati a un tavolo. In Europa non è mai arrivato (fortuna o sfortuna, decidete voi)."
+     "testo": "**Lo schermo era tutto rosso.** Si guardava con la faccia dentro il visore, appoggiati a un tavolo. In Europa non è mai arrivato (fortuna o sfortuna, decidete voi).",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
     },
     {
      "tipo": "chiusa",
@@ -455,12 +417,9 @@
     {
      "tipo": "apertura",
      "titolo": "Le uscite della settimana",
-     "sotto": "quattro giochi da lunedì 28 a giovedì 31",
+     "sotto": "Quattro giochi da lunedì 28 a giovedì 31",
      "foto": {
-      "da": "cerca:gaming keyboard mouse",
-      "file": "img/foto/2026-12-27/uscite-1.jpg",
-      "credito": "Jean-Marc Trappler · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Xbox_One_gamepads,_gaming_keyboard_and_mouse.jpg"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
@@ -468,14 +427,9 @@
      "titolo": "Borrowed Glow",
      "quando": "Lunedì 28",
      "dove": "PC, Mac, Linux",
-     "prezzo": "non ancora su Steam",
-     "italiano": "no",
      "testo": "Mistero in un palazzo cinese che sta per essere demolito. La lanterna di tuo padre riporta una notte di vent’anni prima.",
      "foto": {
-      "da": "cerca:hand crank lantern|kerosene lantern night|paper lantern dark",
-      "file": "img/foto/2026-12-27/uscite-2-5ebdcf.jpg",
-      "credito": "Richard Ash · CC BY-SA 2.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Bioscope_35mm_cine-projector_(45618121845).jpg"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
@@ -483,14 +437,10 @@
      "titolo": "Overbooked",
      "quando": "Martedì 29",
      "dove": "PC Windows",
-     "prezzo": "non ancora su Steam",
      "italiano": "sì",
      "testo": "Costruisci stanze per ospiti animali con un mazzo di carte, mentre le prenotazioni superano i posti.",
      "foto": {
-      "da": "cerca:hotel service bell|reception bell desk",
-      "file": "img/foto/2026-12-27/uscite-3-8a1ef1.jpg",
-      "credito": "Okurclouk Hopwen · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Macau_%E6%BE%B3%E9%96%80JW%E8%90%AC%E8%B1%AA%E9%85%92%E5%BA%97_JW_Marriott_Hotel_bell_service_counter_Oct_2015_DSC.JPG"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
@@ -498,14 +448,9 @@
      "titolo": "Epic Car Factory 2",
      "quando": "Giovedì 31",
      "dove": "PC Windows, accesso anticipato",
-     "prezzo": "non ancora su Steam",
-     "italiano": "no",
      "testo": "Fondi una casa automobilistica in pixel art, la guidi per 80 anni di gioco e ti allarghi in Europa.",
      "foto": {
-      "da": "cerca:vintage car assembly line|car factory assembly line",
-      "file": "img/foto/2026-12-27/uscite-4-4319b0.jpg",
-      "credito": "Sicnag · CC BY 2.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:1913_Ford_Model_T_T1_Tourer_(19830968119).jpg"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
@@ -513,20 +458,13 @@
      "titolo": "Touhou Niku Danmaku",
      "quando": "Giovedì 31, ora giapponese",
      "dove": "PC Windows",
-     "prezzo": "versione gratuita, completa non indicato",
-     "italiano": "no",
      "testo": "Picchiaduro amatoriale su Touhou, fatto da una persona sola. La versione gratis ha due personaggi e il primo episodio.",
      "foto": {
-      "da": "cerca:arcade cabinet joystick|arcade game machines",
-      "file": "img/foto/2026-12-27/uscite-5-379fa8.jpg",
-      "credito": "PattayaPatrol · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:DFC_0798_Close-up_of_illuminated_arcade_claw_machines_with_glowing_joysticks_and_neon_accents.jpg"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
-     "tipo": "chiusa",
-     "posizione": "Settimana corta, buona per chi cerca cose piccole. Con l’italiano ce n’è uno solo su quattro.",
-     "domanda": "Quale dei quattro proveresti per primo?",
+     "tipo": "fonti",
      "fonti": [
       {
        "nome": "Steam: Borrowed Glow",
@@ -547,13 +485,10 @@
      ]
     }
    ],
-   "caption": "Quattro giochi piccoli per chiudere l’anno.\n\nDa lunedì 28: un mistero in un palazzo cinese, un albergo per animali, una fabbrica di auto e un picchiaduro su Touhou. Solo Overbooked ha l’italiano. I prezzi su Steam non ci sono ancora.\n\nFonte: pagine Steam e AREA-ZERO.",
-   "hashtag": [
-    "indiegame",
-    "uscite",
-    "pcgaming"
-   ],
-   "testata": "BOX USCITE"
+   "caption": "",
+   "hashtag": [],
+   "testata": "BOX USCITE",
+   "interna": true
   },
   {
    "id": "italy",
@@ -563,23 +498,17 @@
     {
      "tipo": "apertura",
      "titolo": "I giochi italiani ci sono",
-     "sotto": "bisogna sapere dove cercarli",
+     "sotto": "Bisogna sapere dove cercarli",
      "foto": {
-      "da": "cerca:Milan Games Week",
-      "file": "img/foto/2026-12-27/italy-1.jpg",
-      "credito": "Iodaviron · Public domain",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Milan_Games_Week_2015_IMG.jpg"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "testo",
      "titolo": "Un indirizzo da salvare",
-     "testo": "**Confermato.** Si chiama Games in Italy, lo cura l’associazione di categoria IIDEA.\n\nRaccoglie studi e titoli in un database che si può sfogliare.",
+     "testo": "**Si chiama Games in Italy.** Lo cura l’associazione di categoria IIDEA.\n\nRaccoglie studi e titoli in un database che si può sfogliare.",
      "foto": {
-      "da": "cerca:Milan Duomo square",
-      "file": "img/foto/2026-12-27/italy-2-8dda67.jpg",
-      "credito": "Steffen Schmitz · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Milano,_Duomo_with_Milan_Cathedral_and_Galleria_Vittorio_Emanuele_II,_2016.jpg"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
@@ -587,10 +516,7 @@
      "titolo": "Oltre 900 su Steam",
      "testo": "A fine novembre la promozione Steam di Games in Italy metteva insieme oltre 900 prodotti italiani.\n\nDentro ci sono giochi e contenuti aggiuntivi.",
      "foto": {
-      "da": "cerca:gaming computer setup",
-      "file": "img/foto/2026-12-27/uscite-2-87faab.jpg",
-      "credito": "Brian Wong · CC BY-SA 2.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Gaming_PC-Setup_-_Astaroth-_The_Completed_System.jpg"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
@@ -598,10 +524,7 @@
      "titolo": "Da dove arrivano i ricavi",
      "testo": "Secondo il censimento IIDEA del 2025, il 42% del fatturato degli studi arriva dall’Europa.\n\nIl Nord America vale il 37%, l’Italia il 12%.",
      "foto": {
-      "da": "cerca:Milano skyline",
-      "file": "img/foto/2026-12-27/italy-4-b958e8.jpg",
-      "credito": "Michael Raimondo 02 · CC0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Skyline_di_Milano,_visto_dal_tetto_della_stazione_centrale.jpg"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
@@ -609,10 +532,7 @@
      "titolo": "Un nome per cominciare",
      "testo": "Ubisoft Milan ha lavorato con Montpellier a Rayman Legends Retold.\n\nPoi ci sono gli studi piccoli, da scoprire nel catalogo con calma.",
      "foto": {
-      "da": "cerca:Milano skyline",
-      "file": "img/foto/2026-12-27/italy-4-b958e8.jpg",
-      "credito": "Michael Raimondo 02 · CC0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Skyline_di_Milano,_visto_dal_tetto_della_stazione_centrale.jpg"
+      "file": "img/segnaposto.jpg"
      }
     },
     {
@@ -639,7 +559,7 @@
      ]
     }
    ],
-   "caption": "Dove cercare i videogiochi italiani, con qualche numero sugli studi.\n\nFonte: IIDEA, Vgmag, Multiplayer.it.",
+   "caption": "Dove cercare i videogiochi italiani, con qualche numero sugli studi.\n\nFonti: IIDEA, Vgmag, Multiplayer.it.\n\nManda questa #frigonews a chi conosce un solo gioco italiano.",
    "hashtag": [
     "gamesinitaly",
     "madeinitaly",

@@ -7,13 +7,18 @@ for (const r of ed.rubriche) {
   const no = (n, msg) => errori.push(`${r.id} card ${n}: ${msg}`);
   const notizia = r.id.startsWith('news');
   if (notizia && (r.card.length < 5 || r.card.length > 7)) no('-', `${r.card.length} slide, ne servono da 5 a 7`);
+  if (r.id === 'approfondimento') {
+    if (r.testata !== 'FRIGO NEWS') no('-', 'la testatina deve essere FRIGO NEWS');
+    if (r.card.length < 8 || r.card.length > 10) no('-', `${r.card.length} slide, ne servono da 8 a 10`);
+    r.card.forEach((c, i) => { if (c.tipo === 'testo' && c.testo.replaceAll('**', '').length > 280) no(i + 1, `${c.testo.length} caratteri, massimo 280`); });
+  }
   if (!r.card.some((c) => c.fonti?.length)) no('-', 'mancano le fonti');
   if (r.hashtag.length > 3) no('-', 'più di 3 hashtag');
   if (r.hashtag.some((h) => h.startsWith('#'))) no('-', 'hashtag con il cancelletto: lo aggiunge già l’app');
   if (['stima', 'voce'].includes(r.tipo_notizia) && !r.card.some((c) => /stima|voce|rumor|leak/i.test(`${c.testo} ${c.sotto}`))) no('-', 'stima o voce non dichiarata in nessuna slide');
   r.card.forEach((c, i) => {
     const n = i + 1;
-    if (notizia && i === 0 && parole(c.titolo, c.sotto) > 16) no(n, 'copertina oltre 16 parole');
+    if ((notizia || r.id === 'approfondimento') && i === 0 && parole(c.titolo, c.sotto) > 16) no(n, 'copertina oltre 16 parole');
     if (c.tipo === 'flash') {
       if (parole(c.testo) > 30) no(n, `${parole(c.testo)} parole, massimo 30`);
       if (parole(c.titoletto) < 1 || parole(c.titoletto) > 5) no(n, 'titoletto da 5 parole al massimo');
@@ -22,7 +27,9 @@ for (const r of ed.rubriche) {
     if (c.tipo === 'testo' && c.testo?.split('\n\n').length > 2) no(n, 'più di due paragrafi');
     if (c.tipo === 'scheda') {
       if (parole(c.testo) > 30) no(n, `${parole(c.testo)} parole, massimo 30`);
-      if (!c.quando || !c.dove || !c.prezzo || !c.italiano) no(n, 'scheda incompleta');
+      if (!c.quando || !c.dove) no(n, 'scheda incompleta');
+      if (ed.data >= '2026-12-27' && c.prezzo && !/^\d{1,3}(\.\d{3})*,\d{2} €$/.test(c.prezzo)) no(n, 'prezzo: solo se pubblicato, scritto come 19,99 €');
+      if (c.italiano && c.italiano !== 'sì') no(n, 'italiano: "sì" oppure niente');
     }
     if (c.tipo === 'chiusa' && parole(c.posizione, c.domanda) > 30) no(n, `chiusura di ${parole(c.posizione, c.domanda)} parole, massimo 30`);
     const testo = [c.titolo, c.sotto, c.titoletto, c.testo, c.posizione, c.domanda, ...(c.fatti || [])].filter(Boolean).join(' | ');
@@ -45,16 +52,16 @@ if (ed.data >= '2026-12-28') {
 }
 // Notizie recenti (richiesta di Luca): ogni notizia dice quando è successo il fatto.
 if (ed.data >= '2026-12-28') {
-  // Prima pagina e Frigo News: 3 giorni. Made in Italy: un mese. Retrogaming ("retro": true): nessun limite.
+  if (!ed.rubriche.some((r) => r.id === 'approfondimento')) errori.push('manca Approfondimento: esce ogni giorno');
+  // Approfondimento e Frigo News: 3 giorni. Made in Italy: un mese. Retrogaming ("retro": true): nessun limite.
   const controlla = (dove, data, limite = 3, retro = false) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(data || '')) return errori.push(`${dove}: manca data_fatto (AAAA-MM-GG)`);
     const giorni = Math.round((Date.parse(ed.data) - Date.parse(data)) / 864e5);
     if (!(giorni >= 0 && (retro || giorni <= limite))) errori.push(`${dove}: fatto del ${data}, fuori dal limite di ${limite} giorni`);
   };
   for (const r of ed.rubriche) {
-    if (r.id.startsWith('news')) controlla(r.id, r.data_fatto, 3, r.retro);
+    if (r.id.startsWith('news') || r.id === 'approfondimento') controlla(r.id, r.data_fatto, 3, r.retro);
     if (r.nome === 'Made in Italy') controlla(r.id, r.data_fatto, 31);
-    if (r.id === 'prima' || r.nome === 'Prima pagina') r.card.forEach((c, i) => { if (c.tipo === 'piena') controlla(`${r.id} card ${i + 1}`, c.data_fatto, 3, c.retro); });
   }
 }
 console.log(errori.join('\n') || 'Controlli superati');

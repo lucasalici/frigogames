@@ -17,8 +17,11 @@ function scritta(ctx, t, x, y, sp) {
 
 // Testo a capo; **così** diventa grassetto. Restituisce le righe.
 // Articoli e preposizioni restano attaccati alla parola che segue: niente righe monche.
-const lega = (t) => t.replace(/(?<=^|[\s*(“])(il|lo|la|i|gli|le|un|uno|una|di|a|da|in|con|su|per|tra|fra|e|o|che|non|del|dello|della|dei|degli|delle|al|allo|alla|ai|agli|alle|dal|dalla|nel|nella|sul|sulla) /giu, '$1\u00a0');
-function righe(ctx, testo, size, larghezza, grassetto, stretto) {
+const lega = (t) => t.replace(/(?<=^|[\s*(“])(il|lo|la|i|gli|le|un|uno|una|di|a|da|in|con|su|per|tra|fra|e|o|che|non|del|dello|della|dei|degli|delle|al|allo|alla|ai|agli|alle|dal|dalla|nel|nella|sul|sulla) /giu, '$1\u00a0')
+  // Un numero resta con quello che conta: 4 gennaio, 499,99 euro, aprile 2027.
+  .replace(/(\d[\d.,]*°?) (?=\p{L})/gu, '$1\u00a0').replace(/(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|PC|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica) (?=\d|Windows)/giu, '$1\u00a0')
+  .replace(/(\p{Lu}[\p{L}’]+) (?=\d)/gu, '$1\u00a0');
+function aCapo(ctx, testo, size, larghezza, grassetto, stretto) {
   const sp = stretto ? STRETTO * size : 0;
   let bold = grassetto; const out = [[]]; let x = 0;
   for (const pezzo of lega(testo).split(/(\*\*|[ \t\r\n]+)/)) {
@@ -31,6 +34,20 @@ function righe(ctx, testo, size, larghezza, grassetto, stretto) {
     out.at(-1).push({ t: pezzo, bold, w }); x += w;
   }
   return out;
+}
+// Righe di lunghezza simile: a parità di righe si stringe la colonna, così in fondo non resta una parola sola.
+const giaFatte = new Map();
+function righe(ctx, testo, size, larghezza, grassetto, stretto) {
+  const chiave = [testo, size, larghezza, grassetto, stretto].join('|');
+  if (giaFatte.has(chiave)) return giaFatte.get(chiave);
+  const pari = (t) => {
+    const larghe = aCapo(ctx, t, size, larghezza, grassetto, stretto); if (larghe.length < 2) return larghe;
+    let lo = larghezza * 0.6, hi = larghezza, meglio = larghe;
+    for (let n = 0; n < 7; n++) { const m = (lo + hi) / 2, r = aCapo(ctx, t, size, m, grassetto, stretto); if (r.length === larghe.length) { hi = m; meglio = r; } else lo = m; }
+    return meglio;
+  };
+  const pezzi = testo.split('\n'), r = pezzi.every((t) => t.split('**').length % 2) ? pezzi.flatMap(pari) : aCapo(ctx, testo, size, larghezza, grassetto, stretto);
+  if (giaFatte.size > 800) giaFatte.clear(); giaFatte.set(chiave, r); return r;
 }
 // Scrive un blocco; se è troppo alto riduce il corpo fino al minimo.
 function blocco(ctx, testo, { y, size = 56, altezza = 600, grassetto = false, centro = false, colore, stretto = false, evidenzia }) {
@@ -54,9 +71,18 @@ const GIALLO = '#ffbd59', VERDE = '#5b8a72', ROSSO = '#ea6358';
 const CON_FOTO = ['piena', 'flash', 'scheda', 'apertura', 'testo', 'lista', 'fonti'];
 const testataDi = (r) => r.testata || (r.id.startsWith('news') ? 'FRIGO NEWS' : r.nome.toUpperCase());
 
+// Lo spazio della foto finché Luca non ne mette una sua. A tutta slide la scritta sta sopra i testi.
+function ingombro(ctx, x, y, w, h) {
+  const piena = h === H, cy = piena ? 420 : y + h / 2;
+  ctx.fillStyle = '#9c9386'; ctx.fillRect(x, y, w, h);
+  ctx.font = '700 64px Poppins'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5; ctx.setLineDash([22, 16]); ctx.strokeRect(x + w / 2 - 170, cy - 75, 340, 150); ctx.setLineDash([]);
+  ctx.fillStyle = '#ffffff'; ctx.fillText('FOTO', x + w / 2, cy + 5);
+}
 // Mette la foto nel riquadro. fx e fy (da 0 a 1) dicono quale parte resta in vista, zoom la ingrandisce:
 // li sceglie Luca con il tasto "Sposta". "intera": foto di prodotto, per intero su fondo bianco.
 function metti(ctx, f, x, y, w, h) {
+  if (f.vuota) return ingombro(ctx, x, y, w, h);
   const base = f.intera ? Math.min((w - 60) / f.img.width, (h - 60) / f.img.height) : Math.max(w / f.img.width, h / f.img.height);
   const k = base * (f.zoom || 1), a = f.img.width * k, b = f.img.height * k;
   ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
@@ -132,8 +158,10 @@ function disegna(card, rubrica, i, tot, ed) {
   const ctx = c.getContext('2d');
   const fondo = rubrica.colore, chiaro = fondo === GIALLO;
   const ink = chiaro ? '#111111' : '#ffffff';
-  const f = card.foto?.img ? card.foto : null;
+  const f = card.foto?.img || card.foto?.vuota ? card.foto : null;
   ctx.fillStyle = fondo; ctx.fillRect(0, 0, W, H);
+  // Frigo News e Approfondimento portano la testatina anche sulle card di testo.
+  const sopra = testataDi(rubrica) === 'FRIGO NEWS' ? 156 : 0;
   const data = new Date(ed.data + 'T12:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
 
   if (card.tipo === 'cover') {
@@ -161,7 +189,7 @@ function disegna(card, rubrica, i, tot, ed) {
     const t = misura(ctx, testo, 58, 400, false);
     let n = 0;
     if (card.numero) { n = 180; ctx.font = `700 ${n}px Poppins`; while (largo(ctx, card.numero, STRETTO * n) > W - 2 * M) ctx.font = `700 ${n -= 4}px Poppins`; }
-    const hn = n * 1.15, hc = card.chi ? 24 + misura(ctx, card.chi, CORPO, 140, false).h : 0, alto = 1300 - t.h - hc - hn - 90;
+    const hn = n * 1.15, hc = card.chi ? 24 + misura(ctx, card.chi, CORPO, 140, false).h : 0, alto = Math.round(1300 - t.h - hc - hn - 90); // numero intero: niente riga sottile tra le due sfumature
     filo(ctx, rubrica); sfuma(ctx, 0, 280, .75, 0); sfuma(ctx, alto - 240, alto + 40, 0, .82); ctx.fillStyle = '#000000d1'; ctx.fillRect(0, alto + 40, W, H - alto - 40);
     titolo(ctx, testataDi(rubrica), 90, 96, '#fff');
     blocco(ctx, card.titoletto, { y: alto, size: 56, altezza: 80, grassetto: true, stretto: true, colore: GIALLO });
@@ -172,21 +200,26 @@ function disegna(card, rubrica, i, tot, ed) {
   } else if (card.tipo === 'chiusa') {
     // Ultima slide: la lettura di Frigogames, una domanda precisa e le fonti.
     fascia(ctx, rubrica);
+    let fine = 960;
     if (card.posizione) {
       let y = blocco(ctx, 'La nostra opinione', { y: 220, size: 56, grassetto: true, stretto: true, colore: chiaro ? '#b3362b' : GIALLO });
       y = blocco(ctx, card.posizione, { y: y + 20, size: 70, altezza: 430, grassetto: true, stretto: true, colore: ink }) + 50;
       ctx.fillStyle = ink; ctx.fillRect(M, y, 120, 12);
-      blocco(ctx, card.domanda, { y: y + 60, size: 62, altezza: 320, colore: ink });
+      fine = blocco(ctx, card.domanda, { y: y + 60, size: 62, altezza: 320, colore: ink });
     } else {
       // Slide frigo di "Dal Frigo": solo la domanda.
       const m = misura(ctx, card.domanda, 104, 620, true, true);
       blocco(ctx, card.domanda, { y: 260 + (700 - m.h) / 2, size: m.size, altezza: 640, grassetto: true, stretto: true, colore: ink });
     }
-    blocco(ctx, 'Fonti: ' + card.fonti.map((x) => x.nome).join(', '), { y: 1140, size: 36, altezza: 150, colore: ink });
+    // Le fonti stanno in basso, grandi quanto lo spazio permette.
+    const fonti = 'Fonti: ' + card.fonti.map((x) => x.nome).join(', ');
+    let sf = 46; const altoFonti = () => righe(ctx, fonti, sf, W - 2 * M, false).length * sf * 1.3;
+    while (altoFonti() > 1300 - fine - 50 && sf > 34) sf -= 2;
+    blocco(ctx, fonti, { y: 1300 - altoFonti(), size: sf, altezza: 600, colore: ink });
     ctx.font = '700 40px Poppins'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = ink; ctx.fillText('@frigogames', M, 1368);
   } else if (card.tipo === 'testo' && (card.numero || card.fatti)) {
     const hf = card.fatti ? 540 : 640;
-    if (f) foto(ctx, f, 0, 0, W, hf);
+    if (f) foto(ctx, f, 0, sopra, W, hf - sopra); if (sopra) fascia(ctx, rubrica);
     let y = (f ? hf : 200) + 40;
     if (card.numero) {
       ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; let s = 190; ctx.font = `700 ${s}px Poppins`;
@@ -206,7 +239,7 @@ function disegna(card, rubrica, i, tot, ed) {
     }
   } else if (card.tipo === 'apertura') {
     fascia(ctx, rubrica);
-    const testo = `**${card.titolo}** ${card.sotto || ''}`;
+    const testo = `**${card.titolo}**\n${(card.sotto || '').trim()}`.trim();
     if (f) { foto(ctx, f, 0, 165, W, 720); blocco(ctx, testo, { y: 935, size: 74, altezza: 360, stretto: true, colore: ink }); }
     else {
       const m = misura(ctx, testo, 92, 640, false, true);
@@ -214,35 +247,43 @@ function disegna(card, rubrica, i, tot, ed) {
       ctx.drawImage(frigo, (W - 360) / 2, 880, 360, 360 * frigo.height / frigo.width);
     }
   } else if (card.tipo === 'testo') {
-    const testo = attacco(card.testo);
+    const testo = attacco(senzaPrefisso(card.testo));
     const titoletto = card.titolo ? 120 : 0;
     const scriviTitolo = (y) => { if (!titoletto) return; let s = 84; ctx.font = `700 ${s}px Poppins`; while (largo(ctx, card.titolo, STRETTO * s) > W - 2 * M) ctx.font = `700 ${s -= 2}px Poppins`; ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; scritta(ctx, card.titolo, M, y, STRETTO * s); };
     if (f) {
-      const m = misura(ctx, testo, CORPO, 1100 - titoletto - 420, false);
-      const alto = m.h + titoletto, hf = Math.min(820, 1280 - alto);
-      if (i % 2) { foto(ctx, f, 0, 0, W, hf); scriviTitolo(hf + 45); blocco(ctx, testo, { y: hf + 45 + titoletto, size: m.size, altezza: m.h + 1, colore: ink }); }
-      else { scriviTitolo(70); blocco(ctx, testo, { y: 70 + titoletto, size: m.size, altezza: m.h + 1, colore: ink }); foto(ctx, f, 0, 120 + alto, W, 1310 - 120 - alto); }
+      const m = misura(ctx, testo, CORPO, 1245 - sopra - 330 - titoletto, false);
+      const alto = m.h + titoletto, parola = !card.senzaEtichetta && etichettaDi(card, rubrica, i);
+      if (sopra) fascia(ctx, rubrica);
+      let yf = sopra;
+      if (i % 2) { const hf = Math.min(820 - sopra, 1245 - sopra - alto), y = sopra + hf + 45; foto(ctx, f, 0, sopra, W, hf); scriviTitolo(y); blocco(ctx, testo, { y: y + titoletto, size: m.size, altezza: m.h + 1, colore: ink }); }
+      else { const y = sopra + (sopra ? 40 : 70); yf = y + alto + 50; scriviTitolo(y); blocco(ctx, testo, { y: y + titoletto, size: m.size, altezza: m.h + 1, colore: ink }); foto(ctx, f, 0, yf, W, 1310 - yf); }
+      if (parola) riquadro(ctx, parola, yf + 40);
     } else {
       const m = misura(ctx, testo, 62, 1020, false), y = Math.max(90, (1310 - m.h - titoletto) / 2);
       scriviTitolo(y); blocco(ctx, testo, { y: y + titoletto, size: m.size, altezza: 1020, colore: ink });
     }
     // Il filo resta sopra la foto; sul fondo dello stesso colore serve un segno chiaro.
-    ctx.fillStyle = f && !(i % 2 === 0) ? rubrica.colore : ink; ctx.fillRect(0, 0, W, 10);
+    if (!sopra) { ctx.fillStyle = f && !(i % 2 === 0) ? rubrica.colore : ink; ctx.fillRect(0, 0, W, 10); }
   } else if (card.tipo === 'scheda') {
     // Un gioco per slide: quando, dove, quanto costa, se c'è l'italiano.
     // La foto si accorcia quanto serve perché il testo stia nella card.
     const alta = (t, size, max) => misura(ctx, t, size, max, false).h;
+    // Bandierina solo se c'è l'italiano, prezzo solo se è pubblicato: altrimenti la riga non esiste.
+    const italiano = /^s[iì]/i.test(card.italiano || ''), prezzo = /\d/.test(card.prezzo || '') ? card.prezzo : '', riga = italiano || prezzo ? 88 : 0;
     const serve = 40 + misura(ctx, card.titolo, 76, 190, true, true).h + 16
-      + alta(`**${card.quando}** · ${card.dove}`, CORPO, 140) + 16
-      + alta(`Prezzo: **${card.prezzo}**\n\nItaliano: **${card.italiano}**`, CORPO, 210) + 34
+      + alta(`**${card.quando}** · ${card.dove}`, CORPO, 140) + 16 + riga + 18
       + alta(card.testo, CORPO, 400);
-    const hf = f ? Math.max(300, Math.min(600, 1310 - serve)) : 180;
+    const hf = f ? Math.max(300, Math.min(700, 1295 - serve)) : 180;
     if (f) foto(ctx, f, 0, 0, W, hf); else titolo(ctx, testataDi(rubrica), 84, 96, ink);
     filo(ctx, rubrica);
     let y = blocco(ctx, card.titolo, { y: hf + 40, size: 76, altezza: 190, grassetto: true, stretto: true, colore: ink }) + 16;
     y = blocco(ctx, `**${card.quando}** · ${card.dove}`, { y, size: CORPO, altezza: 140, colore: ink }) + 16;
-    y = blocco(ctx, `Prezzo: **${card.prezzo}**\n\nItaliano: **${card.italiano}**`, { y, size: CORPO, altezza: 210, colore: ink }) + 34;
-    blocco(ctx, card.testo, { y, size: CORPO, altezza: 1310 - y, colore: ink });
+    if (riga) {
+      if (italiano) ['#008c45', '#f4f5f0', '#cd212a'].forEach((c, n) => { ctx.fillStyle = c; ctx.fillRect(M + n * 28, y + 8, 28, 56); });
+      if (prezzo) { ctx.font = `700 ${CORPO}px Poppins`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = ink; ctx.fillText(prezzo, M + (italiano ? 112 : 0), y + 38); }
+      y += riga;
+    }
+    blocco(ctx, card.testo, { y: y + 18, size: CORPO, altezza: 1310 - y, colore: ink });
   } else if (card.tipo === 'lista') {
     const hf = f ? 620 : 200;
     if (f) foto(ctx, f, 0, 0, W, hf); else titolo(ctx, testataDi(rubrica), 84, 96, ink);
@@ -260,8 +301,8 @@ function disegna(card, rubrica, i, tot, ed) {
     if (f) foto(ctx, f, 0, 0, W, hf);
     titolo(ctx, 'FONTI', hf + 100, 100, ink);
     const elenco = card.fonti.length ? card.fonti.map((x) => x.nome) : ['Fonti non disponibili.'];
-    const corpo = elenco.length > 5 ? 36 : 46;
-    let y = hf + 200;
+    const corpo = elenco.length * 86 < 1080 - hf ? CORPO : 40;
+    let y = hf + 220;
     for (const nome of elenco) y = blocco(ctx, nome, { y, size: corpo, altezza: 140, centro: true, colore: ink }) + 10;
   }
 
@@ -274,7 +315,7 @@ function disegna(card, rubrica, i, tot, ed) {
     ctx.fillStyle = card.tipo === 'piena' || card.tipo === 'flash' ? '#ffffff' : ink; ctx.fillText(`${i + 1}/${tot}`, W - M, 1368);
   }
   c.setAttribute('role', 'img');
-  c.setAttribute('aria-label', [!card.senzaEtichetta && etichettaDi(card, rubrica, i), card.titolo, card.titoletto, card.numero, senzaPrefisso(card.sotto), card.quando, card.dove, card.prezzo && `Prezzo: ${card.prezzo}`, card.italiano && `Italiano: ${card.italiano}`, senzaPrefisso(card.testo), card.chi, card.posizione, card.domanda, card.voci?.join('. ')].filter(Boolean).join('. ').replaceAll('**', '') || rubrica.nome);
+  c.setAttribute('aria-label', [!card.senzaEtichetta && etichettaDi(card, rubrica, i), card.titolo, card.titoletto, card.numero, senzaPrefisso(card.sotto), card.quando, card.dove, /\d/.test(card.prezzo || '') && `Prezzo: ${card.prezzo}`, /^s[iì]/i.test(card.italiano || '') && 'In italiano', senzaPrefisso(card.testo), card.chi, card.posizione, card.domanda, card.voci?.join('. ')].filter(Boolean).join('. ').replaceAll('**', '') || rubrica.nome);
   return c;
 }
 
@@ -294,9 +335,13 @@ const leggi = (k) => { try { return localStorage.getItem(k); } catch { return nu
 const ricorda = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* vale fino alla chiusura */ } };
 
 // ---- A che punto è un carosello ----
-const mancaFoto = (c) => CON_FOTO.includes(c.tipo) && /segnaposto/.test(c.foto?.file || '');
+const mancaFoto = (c) => Boolean(c.foto?.vuota);
+const vuota = (c) => (CON_FOTO.includes(c.tipo) && c.tipo !== 'fonti' ? { vuota: true } : undefined);
 const senzaFoto = (r) => r.card.flatMap((c, i) => (mancaFoto(c) ? [i] : []));
+// Le rubriche interne servono solo a Luca: niente pubblicazione e niente foto da chiedere.
+const interna = (r) => r.interna || r.nome === 'Box uscite';
 function statoDi(ed, r) {
+  if (interna(r)) return { testo: 'Uso interno', tipo: 'pronto' };
   if (leggi(chiavePubblicato(ed, r))) return { testo: 'Pubblicato', tipo: 'fatto' };
   const n = senzaFoto(r).length;
   return n ? { testo: n === 1 ? '1 foto da mettere' : `${n} foto da mettere`, tipo: 'manca' } : { testo: 'Pronto', tipo: 'pronto' };
@@ -346,9 +391,9 @@ function paginaCarosello(rubrica, ed, scaricabile) {
   // La data del fatto si vede sopra la card: serve a Luca per controllare, non finisce nell'immagine.
   const aggiorna = () => {
     const n = Math.min(indice(), rubrica.card.length - 1), c = rubrica.card[n], d = c?.data_fatto || rubrica.data_fatto;
-    sotto.textContent = [base && 'Bozza', d && `fatto del ${new Date(d + 'T12:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })}`].filter(Boolean).join(' · ');
+    sotto.textContent = [base && 'Bozza', interna(rubrica) && 'uso interno', d && `fatto del ${new Date(d + 'T12:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })}`].filter(Boolean).join(' · ');
     [...punti.children].forEach((b, i) => {
-      const manca = mancaFoto(rubrica.card[i]); b.className = `${i === n ? 'qui' : ''}${manca ? ' manca' : ''}`;
+      const manca = !interna(rubrica) && mancaFoto(rubrica.card[i]); b.className = `${i === n ? 'qui' : ''}${manca ? ' manca' : ''}`;
       b.ariaLabel = `Slide ${i + 1}${manca ? ', manca la foto' : ''}`; b.ariaCurrent = i === n ? 'true' : null;
     });
     if (!scaricabile) return;
@@ -371,6 +416,10 @@ function paginaCarosello(rubrica, ed, scaricabile) {
       card.foto.credito = credito; cambiata(n); iniziaSposta(n);
       try { const blob = await ridotta(img); await archivio('readwrite', (s) => s.put({ blob, credito }, chiaveFoto(ed, rubrica, n))); }
       catch { avvisa('La foto è nella card ma non sono riuscito a salvarla: pubblica prima di chiudere.'); }
+    };
+    const togliFoto = async (n) => {
+      rubrica.card[n].foto = vuota(rubrica.card[n]); ricorda(chiavePosto(ed, rubrica, n), null); cambiata(n);
+      try { for (const k of [chiaveFoto(ed, rubrica, n), vecchia(ed, rubrica, n)]) if (k) await archivio('readwrite', (s) => s.delete(k)); } catch { /* niente da togliere */ }
     };
     const cambiaCredito = async (n) => {
       const f = rubrica.card[n].foto, credito = await chiediCredito(f.credito);
@@ -417,13 +466,13 @@ function paginaCarosello(rubrica, ed, scaricabile) {
       const n = bersaglio = indice(), c = rubrica.card[n];
       if (!c.foto?.img || mancaFoto(c)) return scegli.click();
       menu(`Foto della slide ${n + 1}`, [['Cambia foto', () => scegli.click()], ['Sposta e ingrandisci', () => iniziaSposta(n)],
-        ...(c.foto.mia ? [['Cambia il credito', () => cambiaCredito(n), c.foto.credito || 'Ora non c’è']] : [])]);
+        ...(c.foto.mia ? [['Cambia il credito', () => cambiaCredito(n), c.foto.credito || 'Ora non c’è'], ['Togli la foto', () => togliFoto(n), 'Torna lo spazio vuoto']] : [])]);
     };
     bTesti.onclick = () => { const n = indice(); apriTesti(rubrica, n, ed, () => cambiata(n)); };
     bSlide.onclick = () => {
       const n = indice(), c = rubrica.card[n], voci = [];
       // L'etichetta si toglie e si rimette card per card: la scelta resta sul telefono.
-      if ((c.tipo === 'piena' || c.tipo === 'flash') && etichettaDi(c, rubrica, n)) voci.push([c.senzaEtichetta ? 'Rimetti l’etichetta' : 'Togli l’etichetta', () => {
+      if (['piena', 'flash', 'testo'].includes(c.tipo) && etichettaDi(c, rubrica, n)) voci.push([c.senzaEtichetta ? 'Rimetti l’etichetta' : 'Togli l’etichetta', () => {
         c.senzaEtichetta = !c.senzaEtichetta; ricorda(chiaveEtichetta(ed, rubrica, n), c.senzaEtichetta ? '1' : null); cambiata(n);
       }, `“${etichettaDi(c, rubrica, n)}”, solo su questa slide`]);
       // L'ultima slide (opinione, domanda e fonti) è facoltativa: Luca la toglie e la rimette.
@@ -434,7 +483,7 @@ function paginaCarosello(rubrica, ed, scaricabile) {
       voci.push(['Manda solo questa slide', () => mandaUna(rubrica, pista, n), 'Per le storie o per farla vedere a qualcuno']);
       menu(`Slide ${n + 1} di ${rubrica.card.length}`, voci);
     };
-    bPubblica.onclick = () => apriFoglio(rubrica, pista, ed, vaiA);
+    bPubblica.onclick = () => apriFoglio(rubrica, pista, ed, vaiA); bPubblica.hidden = interna(rubrica);
     barra.append(bFoto, bTesti, bSlide, bPubblica, scegli); p.append(testata, pista, punti, barra, modo);
   } else p.append(testata, pista, barra);
   pista.addEventListener('scroll', aggiorna, { passive: true }); aggiorna();
@@ -491,9 +540,9 @@ const CAMPI = { piena: ['titolo', 'sotto'], apertura: ['titolo', 'sotto'], sched
   flash: ['titoletto', 'numero', 'testo', 'chi'], chiusa: ['posizione', 'domanda', 'fonti'], testo: ['titolo', 'numero', 'etichetta', 'testo', 'fatti'],
   lista: ['titolo', 'voci'], domanda: ['testo'], fonti: ['fonti'] };
 // Campi che possono mancare: si aggiungono scrivendoli e si tolgono svuotandoli.
-const FACOLTATIVI = { flash: ['numero', 'chi'] };
+const FACOLTATIVI = { flash: ['numero', 'chi'], scheda: ['prezzo', 'italiano'] };
 const NOMI = { titolo: 'Titolo', sotto: 'Sottotitolo', titoletto: 'Titoletto', testo: 'Testo', posizione: 'La nostra opinione', domanda: 'Domanda',
-  quando: 'Quando', dove: 'Dove', prezzo: 'Prezzo', italiano: 'Italiano', numero: 'Numero grande', chi: 'Chi lo dice', etichetta: 'Etichetta',
+  quando: 'Quando', dove: 'Dove', prezzo: 'Prezzo in € (vuoto se non è pubblicato)', italiano: 'Italiano (scrivi sì per la bandierina)', numero: 'Numero grande', chi: 'Chi lo dice', etichetta: 'Etichetta',
   fatti: 'Fatti (uno per riga)', voci: 'Voci (nome | quando, una per riga)', fonti: 'Fonti (nome | indirizzo, una per riga)' };
 const pieno = (v) => (Array.isArray(v) ? v.length > 0 : v != null && v !== '');
 const campiDi = (card) => (CAMPI[card?.tipo] || []).filter((k) => pieno(card[k]) || FACOLTATIVI[card.tipo]?.includes(k));
@@ -608,7 +657,12 @@ async function apriFoglio(rubrica, pista, ed, vaiA) {
   testo.value = leggi(chiaveCaption(ed, rubrica)) ?? captionDi(rubrica);
   const controlla = () => {
     avvisi.textContent = '';
-    for (const i of senzaFoto(rubrica)) { const b = el('button', 'riga', `Manca la foto nella slide ${i + 1}`); b.append(el('small', '', 'Tocca per andarci')); b.onclick = () => { d.close(); vaiA(i); }; avvisi.append(b); }
+const m = senzaFoto(rubrica);
+    if (m.length) {
+      const b = el('button', 'riga', m.length === 1 ? `Manca la foto nella slide ${m[0] + 1}` : `Mancano ${m.length} foto`);
+      b.append(el('small', '', m.length === 1 ? 'Tocca per andarci' : `Slide ${m.map((n) => n + 1).join(', ')}. Tocca per andare alla prima`));
+      b.onclick = () => { d.close(); vaiA(m[0]); }; avvisi.append(b);
+    }
     if (!rubrica.card.some((c) => c.fonti?.length) && !/^Font[ei]:/m.test(testo.value)) avvisi.append(el('p', '', 'Non ci sono fonti: né in una slide né nella caption.'));
     const n = hashtagDi(testo.value).length; if (n > 3) avvisi.append(el('p', '', `Ci sono ${n} hashtag oltre a #frigonews: il massimo è 3.`));
   };
@@ -704,16 +758,8 @@ async function avvia() {
   const ed = await leggiEdizione(), pubblicata = JSON.stringify(ed);
   await Promise.all([document.fonts.load('80px Knewave'), document.fonts.load('400 40px Poppins'), document.fonts.load('700 40px Poppins')]);
   frigo = new Image(); frigo.src = 'img/frigo.png'; await frigo.decode();
-  await Promise.all(ed.rubriche.flatMap((r) => r.card).filter((k) => k.foto?.file).map(async (k) => {
-    const img = new Image(); if (base) img.crossOrigin = 'anonymous'; // serve per poter scaricare la card
-    img.src = k.foto.url = base + k.foto.file;
-    try { await img.decode(); k.foto.img = img; } catch { /* senza foto resta la card di solo testo */ }
-  }));
-  for (const r of ed.rubriche) {
-    let ultima = r.card.find((k) => k.foto?.img)?.foto;
-    // Ogni card ha la sua copia, così spostare la foto in una non la sposta nelle altre.
-    for (const k of r.card) { if (k.foto?.img) ultima = k.foto; else if (ultima && CON_FOTO.includes(k.tipo)) k.foto = { ...ultima }; }
-  }
+  // Le foto le mette solo Luca: quelle scritte nell'edizione non si usano, al loro posto c'è l'ingombro.
+  for (const r of ed.rubriche) for (const k of r.card) k.foto = vuota(k);
   try { await ripristinaFoto(ed); } catch { /* senza memoria restano le foto dell'edizione */ }
   for (const r of ed.rubriche) r.card.forEach((k, i) => {
     if (k.foto) try { Object.assign(k.foto, JSON.parse(localStorage.getItem(chiavePosto(ed, r, i)) || '{}')); } catch { /* resta centrata */ }
@@ -754,12 +800,12 @@ async function avvia() {
     const prima = r.card[0], b = el('button', scelti.length ? (i < scelti.length ? 'riquadro grande' : 'riquadro') : i ? 'riquadro' : 'riquadro grande');
     b.style.setProperty('--c', r.colore); b.style.setProperty('--t', scuroSu(r.colore) ? '#111' : '#fff');
     const stato = el('em'), titolo = el('span');
-    b.append(stato, el('small', '', testataDi(r)), titolo); if (r.consigliato) b.append(el('p', '', `Consigliato: ${r.consigliato}`));
+    b.append(stato, el('small', '', r.id === 'approfondimento' ? 'APPROFONDIMENTO' : testataDi(r)), titolo); if (r.consigliato) b.append(el('p', '', `Consigliato: ${r.consigliato}`));
     b.onclick = () => vai(rubriche[ed.rubriche.indexOf(r)]); griglia.append(b);
     return () => {
-      const s = statoDi(ed, r), anteprima = prima.foto?.img?.src || prima.foto?.url;
+      const s = statoDi(ed, r), anteprima = prima.foto?.img?.src;
       stato.textContent = s.testo; stato.className = s.tipo; titolo.textContent = (prima.titolo || r.nome).replaceAll('\n', ' ');
-      if (anteprima) b.style.setProperty('--f', `url("${anteprima}")`);
+      b.classList.toggle('con-foto', Boolean(anteprima)); if (anteprima) b.style.setProperty('--f', `url("${anteprima}")`);
     };
   });
   aggiornaSommario = () => riquadri.forEach((f) => f()); aggiornaSommario();
