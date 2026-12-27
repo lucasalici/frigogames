@@ -418,7 +418,10 @@
      "italiano": "no",
      "testo": "Mistero in un palazzo cinese che sta per essere demolito. La lanterna di tuo padre riporta una notte di vent’anni prima.",
      "foto": {
-      "da": "cerca:hand crank lantern|kerosene lantern night|paper lantern dark"
+      "da": "cerca:hand crank lantern|kerosene lantern night|paper lantern dark",
+      "file": "img/foto/2026-12-27/uscite-2-5ebdcf.jpg",
+      "credito": "Richard Ash · CC BY-SA 2.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Bioscope_35mm_cine-projector_(45618121845).jpg"
      }
     },
     {
@@ -430,7 +433,10 @@
      "italiano": "sì",
      "testo": "Costruisci stanze per ospiti animali con un mazzo di carte, mentre le prenotazioni superano i posti.",
      "foto": {
-      "da": "cerca:hotel reception desk bell|hotel room keys|hotel reception"
+      "da": "cerca:hotel reception desk bell|hotel room keys|hotel reception",
+      "file": "img/foto/2026-12-27/uscite-3-5c0226.jpg",
+      "credito": "Jorge Royan · CC BY-SA 3.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:A_hotel_concierge_handing_room_keys,_Rome_-_3566.jpg"
      }
     },
     {
@@ -442,7 +448,10 @@
      "italiano": "no",
      "testo": "Fondi una casa automobilistica in pixel art, la guidi per 80 anni di gioco e ti allarghi in Europa.",
      "foto": {
-      "da": "cerca:vintage car assembly line|car factory assembly line"
+      "da": "cerca:vintage car assembly line|car factory assembly line",
+      "file": "img/foto/2026-12-27/uscite-4-4319b0.jpg",
+      "credito": "Sicnag · CC BY 2.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:1913_Ford_Model_T_T1_Tourer_(19830968119).jpg"
      }
     },
     {
@@ -454,7 +463,10 @@
      "italiano": "no",
      "testo": "Picchiaduro amatoriale su Touhou, fatto da una persona sola. La versione gratis ha due personaggi e il primo episodio.",
      "foto": {
-      "da": "cerca:arcade cabinet joystick|arcade game machines"
+      "da": "cerca:arcade cabinet joystick|arcade game machines",
+      "file": "img/foto/2026-12-27/uscite-5-379fa8.jpg",
+      "credito": "PattayaPatrol · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:DFC_0798_Close-up_of_illuminated_arcade_claw_machines_with_glowing_joysticks_and_neon_accents.jpg"
      }
     },
     {
@@ -701,7 +713,10 @@
      "titolo": "Virtual Boy",
      "sotto": "Ma che roba era?",
      "foto": {
-      "da": "cerca:Virtual Boy Nintendo console Evan-Amos|Nintendo Virtual Boy set"
+      "da": "cerca:Virtual Boy Nintendo console Evan-Amos|Nintendo Virtual Boy set",
+      "file": "img/foto/2026-12-27/roba-1-bfb9f2.jpg",
+      "credito": "Evan-Amos · Public domain",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo-Virtual-Boy-Motherboard-Flat.jpg"
      }
     },
     {
