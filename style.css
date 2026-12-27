@@ -102,6 +102,10 @@ textarea,.campo{width:100%;border:1px solid #8a8a8a;font:16px Poppins,system-ui,
 .strumenti button{font-size:14px}
 #campi label{display:block;font-weight:700;font-size:14px}
 #campi textarea{font-weight:400}
+.nome-scelte{font-size:14px}
+.scelte{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.scelte button{font-size:14px;padding:8px 14px}
+.troppo:empty{display:none}
 .troppo{color:#b3362b;margin-left:8px}
 
 .attesa{text-align:center;padding-top:40vh}

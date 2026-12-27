@@ -388,6 +388,7 @@ const senzaFoto = (r) => r.card.flatMap((c, i) => (mancaFoto(c) ? [i] : []));
 const interna = (r) => r.interna || r.nome === 'Box uscite';
 // ---- Gioco Adesso: sezione fissa, fuori dall'edizione. Le schede stanno sul telefono e ognuna è un post da una sola immagine ----
 const eGioco = (r) => r.id === 'gioco';
+const ETICHETTE = ['Demo', 'Early access', 'Anteprima', 'Beta'];
 const nuovaScheda = () => ({ tipo: 'gioco', id: `${oggi()}:gioco:${Date.now()}`, foto: { vuota: true } });
 const salvaSchede = (r) => ricorda('schede-gioco', JSON.stringify(r.card.map((c) => c.id)));
 const singola = (r, n) => ({ ...r, chiave: r.card[n].id, card: [r.card[n]] });
@@ -549,7 +550,7 @@ function paginaCarosello(rubrica, ed, scaricabile) {
           if (v) c[k] = t[k] = v; else { delete c[k]; delete t[k]; }
           ricorda(chiaveCapo(ed, rubrica, n), Object.keys(t).length ? JSON.stringify(t) : null); cambiata(n);
         };
-        const etichette = () => menu('Etichetta', [...['Demo', 'Early access', 'Anteprima', 'Beta'].map((e) => [e, () => imposta('etichetta', e)]),
+        const etichette = () => menu('Etichetta', [...ETICHETTE.map((e) => [e, () => imposta('etichetta', e)]),
           ['Un’altra', () => bTesti.click(), 'La scrivi tu in “Testi”'], ...(c.etichetta ? [['Togli l’etichetta', () => imposta('etichetta')]] : [])]);
         return menu(`Scheda ${n + 1} di ${rubrica.card.length}`, [
           ['Etichetta', etichette, c.etichetta || 'Demo, Early access, Anteprima, Beta o un’altra'],
@@ -681,6 +682,12 @@ function apriTesti(rubrica, n, ed, finito) {
       t.oninput = () => { conta(t); if (inAttesa) return; inAttesa = true; requestAnimationFrame(() => { inAttesa = false; if (d.open) ridisegna(); }); };
       t.onfocus = () => { ultimo = t; };
       l.append(el('small', 'troppo'), t); box.append(l); conta(t);
+      if (eGioco(rubrica) && k === 'etichetta') { // le più usate con un tocco: un secondo tocco la toglie
+        const scelte = el('div', 'scelte'); t.rows = 1; t.placeholder = 'Oppure scrivila qui';
+        for (const e of ETICHETTE) { const b = el('button', '', e); b.type = 'button'; b.onclick = () => { t.value = t.value.trim() === e ? '' : e; t.oninput(); }; scelte.append(b); }
+        const segna = () => { for (const b of scelte.children) { const si = b.textContent === t.value.trim(); b.classList.toggle('forte', si); b.ariaPressed = String(si); } };
+        const prima = t.oninput; t.oninput = () => { prima(); segna(); }; segna(); l.before(scelte); scelte.before(el('b', 'nome-scelte', 'Etichetta')); l.firstChild.textContent = ''; t.ariaLabel = 'Etichetta';
+      }
     }
     ultimo = box.querySelector('textarea');
   };
