@@ -34,10 +34,14 @@
     "Multiplayer.it",
     "Everyeye",
     "IGN Italia",
-    "IIDEA"
+    "IIDEA",
+    "Commissione europea",
+    "AGCOM",
+    "PEGI"
   ],
   "privilegia": [
     "angolo italiano",
+    "angolo europeo",
     "proteste o movimenti della community",
     "autori con un seguito",
     "numeri davvero grandi"
@@ -46,5 +50,7 @@
   "max_ricerche_per_edizione": 40,
   "fonti_foto": [
     "upload.wikimedia.org"
-  ]
+  ],
+  "punto_di_vista": "italiano ed europeo",
+  "valuta": "euro"
 }

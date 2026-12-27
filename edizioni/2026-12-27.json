@@ -10,7 +10,7 @@
     {
      "tipo": "piena",
      "titolo": "73 pagine di GoldenEye",
-     "sotto": "Confermato. Appunti, fax e mappe dal 1995 sono arrivati in anonimo alla Video Game History Foundation.",
+     "sotto": "Confermato. Appunti, fax e mappe dal 1995 arrivano dal Regno Unito, dove Rare fece il gioco. Li ha ricevuti in anonimo la Video Game History Foundation.",
      "foto": {
       "da": "cerca:Nintendo 64 cartridges|Nintendo 64 controller",
       "file": "img/foto/2026-12-27/prima-1-9d9709.jpg",
@@ -21,7 +21,7 @@
     {
      "tipo": "piena",
      "titolo": "Switch 2, 87.138 in sette giorni",
-     "sotto": "Confermato. In Giappone dal 14 al 20 dicembre, secondo Famitsu. Dal lancio sono 6.935.745.",
+     "sotto": "Confermato. Console vendute in Giappone dal 14 al 20 dicembre, secondo Famitsu. In Italia il listino è di 499,99 euro.",
      "foto": {
       "da": "cerca:Nintendo Switch 2 console|Nintendo Switch 2",
       "file": "img/foto/2026-12-27/prima-2-4c3c36.jpg",
@@ -33,7 +33,7 @@
     {
      "tipo": "piena",
      "titolo": "Saldi Steam fino al 4 gennaio",
-     "sotto": "Confermato. Si chiude alle 19 italiane. Per votare gli Steam Awards c'è tempo fino al 2.",
+     "sotto": "Confermato. Si chiude alle 19 italiane. Per votare gli Steam Awards c’è tempo fino al 2.",
      "foto": {
       "da": "cerca:Steam Deck",
       "file": "img/foto/2026-12-27/prima-3-4bf303.png",
@@ -73,6 +73,10 @@
        "url": "https://nintendoeverything.com/famitsu-sales-12-14-26-12-20-26-big-sales-for-nintendo-switch-2/"
       },
       {
+       "nome": "Multiplayer.it",
+       "url": "https://multiplayer.it/notizie/nintendo-switch-2-aumenta-di-prezzo-ecco-quanto-costera-a-partire-da-settembre.html"
+      },
+      {
        "nome": "PC Gamer",
        "url": "https://www.pcgamer.com/games/steam-winter-sale-2026-live/"
       },
@@ -100,6 +104,96 @@
     "frigogames"
    ],
    "testata": "PRIMA PAGINA"
+  },
+  {
+   "id": "news3",
+   "nome": "Frigo News",
+   "colore": "#ffbd59",
+   "card": [
+    {
+     "tipo": "apertura",
+     "titolo": "Roblox sotto le regole più dure dell’UE",
+     "sotto": "Entro fine dicembre deve adeguarsi. Intanto paga in Texas",
+     "foto": {
+      "da": "cerca:Texas State Capitol Austin",
+      "file": "img/foto/2026-12-27/news3-1.jpg",
+      "credito": "LoneStarMike · CC BY 3.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:TexasStateCapitol-2010-01.JPG"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "45 milioni",
+     "etichetta": "di utenti al mese nell’UE: la soglia che Roblox supera",
+     "testo": "**Confermato.** Dal 31 agosto è tra le grandi piattaforme del Digital Services Act (DSA). Ora deve valutare e ridurre i rischi, anche per i minori.",
+     "foto": {
+      "da": "cerca:Texas Capitol rotunda|Texas Capitol",
+      "file": "img/foto/2026-12-27/news3-2-41b3d8.jpg",
+      "credito": "Farragutful · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:2025_Texas_State_Capitol_Rotunda_floor.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "70 milioni",
+     "etichetta": "di euro circa: l’accordo in Texas",
+     "testo": "Sono 75 milioni di dollari, al cambio BCE del 24 dicembre. La causa è di novembre 2025 e Roblox non ammette responsabilità. L’accordo riguarda il Texas.",
+     "foto": {
+      "da": "cerca:tablet computer on table",
+      "file": "img/foto/2026-12-27/news3-3-9af5b4.jpg",
+      "credito": "KK IN HK · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Tablet_computer.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Per chi gioca in Italia",
+     "fatti": [
+      "Valgono le regole europee del DSA",
+      "L’Autorità olandese per consumatori e mercati (ACM) indaga da gennaio 2026 sui rischi per i minori",
+      "Chi non rispetta il DSA rischia multe fino al 6% del fatturato mondiale"
+     ],
+     "foto": {
+      "da": "cerca:computer keyboard hands typing",
+      "file": "img/foto/2026-12-27/news3-4-478978.jpg",
+      "credito": "Colin · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Backlit_keyboard.jpg"
+     }
+    },
+    {
+     "tipo": "fonti",
+     "fonti": [
+      {
+       "nome": "Commissione europea",
+       "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_1772/IP_26_1772_EN.pdf"
+      },
+      {
+       "nome": "ACM",
+       "url": "https://www.acm.nl/en/publications/acm-launches-investigation-roblox-connection-risks-minors-are-facing"
+      },
+      {
+       "nome": "Procura generale del Texas",
+       "url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-paxton-secures-75-million-settlement-roblox-protect-children-online-exploitation"
+      },
+      {
+       "nome": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit/"
+      },
+      {
+       "nome": "BCE (cambi del 24 dicembre)",
+       "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
+      }
+     ]
+    }
+   ],
+   "caption": "Roblox in Europa deve adeguarsi alle regole del Digital Services Act. In Texas chiude una causa con circa 70 milioni di euro.",
+   "hashtag": [
+    "roblox",
+    "sicurezzaonline",
+    "videogiochi",
+    "frigogames"
+   ],
+   "testata": "FRIGO NEWS"
   },
   {
    "id": "news1",
@@ -168,7 +262,7 @@
        "url": "https://www.siliconera.com/monster-hunter-rise-mobile-leaving-netflix-games/"
       },
       {
-       "nome": "What's on Netflix",
+       "nome": "What’s on Netflix",
        "url": "https://www.whats-on-netflix.com/news/netflix-games/monster-hunter-rise-leaving-netflix-games-after-just-five-weeks-with-wwe-2k25-also-on-the-way-out/"
       },
       {
@@ -178,7 +272,7 @@
      ]
     }
    ],
-   "caption": "Monster Hunter Rise lascia Netflix il 29 dicembre, cinque settimane dopo l'arrivo.",
+   "caption": "Monster Hunter Rise lascia Netflix il 29 dicembre, cinque settimane dopo l’arrivo.",
    "hashtag": [
     "monsterhunter",
     "netflixgames",
@@ -207,7 +301,7 @@
      "tipo": "testo",
      "numero": "70%",
      "etichetta": "di PUX in mano a Nintendo",
-     "testo": "**Confermato.** L'annuncio è del 24 dicembre. Prima Nintendo aveva il 49,22%. Il 30% resta a Panasonic.",
+     "testo": "**Confermato.** L’annuncio è del 24 dicembre. Prima Nintendo aveva il 49,22%. Il 30% resta a Panasonic.",
      "foto": {
       "da": "cerca:Nintendo building Japan|Nintendo store Tokyo",
       "file": "img/foto/2026-12-27/news2-2-38580c.jpg",
@@ -217,9 +311,9 @@
     },
     {
      "tipo": "testo",
-     "numero": "210 milioni",
-     "etichetta": "di yen per le quote di Morpho",
-     "testo": "Sono 374 azioni. La chiusura è prevista il 1° aprile 2027, salvo le consuete condizioni.",
+     "numero": "1,2 milioni",
+     "etichetta": "di euro circa per le quote di Morpho",
+     "testo": "Sono 210 milioni di yen al cambio BCE del 24 dicembre, per 374 azioni. La chiusura è prevista il 1° aprile 2027, salvo le consuete condizioni.",
      "foto": {
       "da": "cerca:Japanese yen banknotes",
       "file": "img/foto/2026-12-27/news2-3-0ade7f.jpg",
@@ -256,6 +350,10 @@
       {
        "nome": "The Escapist",
        "url": "https://www.escapistmagazine.com/nintendo-buys-morphos-pux-stake-taking-70-of-the-firm-that-builds-its-dev-systems/"
+      },
+      {
+       "nome": "BCE (cambi del 24 dicembre)",
+       "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
       }
      ]
     }
@@ -270,88 +368,6 @@
    "testata": "FRIGO NEWS"
   },
   {
-   "id": "news3",
-   "nome": "Frigo News",
-   "colore": "#ffbd59",
-   "card": [
-    {
-     "tipo": "apertura",
-     "titolo": "Roblox pagherà 75 milioni al Texas",
-     "sotto": "per la causa sulla sicurezza dei minori",
-     "foto": {
-      "da": "cerca:Texas State Capitol Austin",
-      "file": "img/foto/2026-12-27/news3-1.jpg",
-      "credito": "LoneStarMike · CC BY 3.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:TexasStateCapitol-2010-01.JPG"
-     }
-    },
-    {
-     "tipo": "testo",
-     "numero": "75 milioni",
-     "etichetta": "di dollari da Roblox al Texas",
-     "testo": "**Confermato.** L'annuncio è del 23 dicembre, la causa di novembre 2025. Roblox non ammette responsabilità.",
-     "foto": {
-      "da": "cerca:Texas Capitol rotunda|Texas Capitol",
-      "file": "img/foto/2026-12-27/news3-2-41b3d8.jpg",
-      "credito": "Farragutful · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:2025_Texas_State_Capitol_Rotunda_floor.jpg"
-     }
-    },
-    {
-     "tipo": "testo",
-     "numero": "13 anni",
-     "etichetta": "sotto, limiti di tempo già attivi",
-     "testo": "Il tempo di schermo avrà un tetto impostato in partenza. Arrivano anche verifiche dell'età più severe e più controlli per i genitori.",
-     "foto": {
-      "da": "cerca:tablet computer on table",
-      "file": "img/foto/2026-12-27/news3-3-9af5b4.jpg",
-      "credito": "KK IN HK · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Tablet_computer.jpg"
-     }
-    },
-    {
-     "tipo": "testo",
-     "titolo": "Cosa cambia",
-     "fatti": [
-      "Limiti ai contatti tra adulti e bambini",
-      "Avvisi ai genitori sulle interazioni potenzialmente pericolose",
-      "Verifiche indipendenti sul rispetto dell'accordo"
-     ],
-     "foto": {
-      "da": "cerca:computer keyboard hands typing",
-      "file": "img/foto/2026-12-27/news3-4-478978.jpg",
-      "credito": "Colin · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Backlit_keyboard.jpg"
-     }
-    },
-    {
-     "tipo": "fonti",
-     "fonti": [
-      {
-       "nome": "Procura generale del Texas",
-       "url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-paxton-secures-75-million-settlement-roblox-protect-children-online-exploitation"
-      },
-      {
-       "nome": "TechCrunch",
-       "url": "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit/"
-      },
-      {
-       "nome": "Inven Global",
-       "url": "https://www.invenglobal.com/articles/30427/roblox-to-pay-texas-75-million-to-settle-child-safety-lawsuit"
-      }
-     ]
-    }
-   ],
-   "caption": "Roblox e Texas, accordo da 75 milioni di dollari sulla sicurezza dei minori.",
-   "hashtag": [
-    "roblox",
-    "sicurezzaonline",
-    "videogiochi",
-    "frigogames"
-   ],
-   "testata": "FRIGO NEWS"
-  },
-  {
    "id": "uscite",
    "nome": "Box uscite",
    "colore": "#ffbd59",
@@ -359,7 +375,7 @@
     {
      "tipo": "apertura",
      "titolo": "Le uscite della settimana",
-     "sotto": "da lunedì 28 a giovedì 31 dicembre",
+     "sotto": "da lunedì 28 a giovedì 31 dicembre. Su Steam mancano ancora i prezzi",
      "foto": {
       "da": "cerca:gaming keyboard mouse",
       "file": "img/foto/2026-12-27/uscite-1.jpg",
@@ -373,11 +389,11 @@
      "voci": [
       [
        "Borrowed Glow",
-       "lun 28 · PC, Mac, Linux"
+       "lun 28 · PC, Mac, Linux · senza italiano"
       ],
       [
        "Overbooked",
-       "mar 29 · PC"
+       "mar 29 · PC · con italiano"
       ]
      ],
      "foto": {
@@ -393,7 +409,7 @@
      "voci": [
       [
        "Epic Car Factory 2",
-       "gio 31 · PC, accesso anticipato"
+       "gio 31 · accesso anticipato · senza italiano"
       ],
       [
        "Touhou Niku Danmaku",
@@ -435,7 +451,7 @@
      }
     }
    ],
-   "caption": "Settimana corta di uscite. Un mistero in un palazzo cinese degli anni Novanta, un panda rosso alla reception, fabbriche d'auto e botte tra personaggi di Touhou.",
+   "caption": "Settimana corta di uscite. Un mistero in un palazzo cinese degli anni Novanta, un panda rosso alla reception, fabbriche d’auto e botte tra personaggi di Touhou.",
    "hashtag": [
     "indiegame",
     "uscite",
@@ -474,7 +490,7 @@
     {
      "tipo": "testo",
      "titolo": "Chi promette",
-     "testo": "Tai Yasue di Square Enix dice che il 2027 sarà l'anno in cui finiranno lo sviluppo di Kingdom Hearts IV. Katsura Hashino di Atlus lavora a un nuovo GdR, ancora lontano. Takuma Endou di ACQUIRE ha una parola sola, rinascita, e pensa ai vecchi titoli dello studio.",
+     "testo": "Tai Yasue di Square Enix dice che il 2027 sarà l’anno in cui finiranno lo sviluppo di Kingdom Hearts IV. Katsura Hashino di Atlus lavora a un nuovo GdR, ancora lontano. Takuma Endou di ACQUIRE ha una parola sola (rinascita) e pensa ai vecchi titoli dello studio.",
      "foto": {
       "da": "cerca:Shibuya night|Tokyo neon",
       "file": "img/foto/2026-12-27/giappone-3-fd2f65.jpg",
@@ -485,7 +501,7 @@
     {
      "tipo": "testo",
      "titolo": "Gli anniversari",
-     "testo": "Il 2027 porta i 40 anni di Final Fantasy. La serie Atelier ne compie 30, come il team Omega Force. Preparate lo spazio sugli scaffali (e un po' di pazienza).",
+     "testo": "Il 2027 porta i 40 anni di Final Fantasy. La serie Atelier ne compie 30, come il team Omega Force. Preparate lo spazio sugli scaffali (e un po’ di pazienza).",
      "foto": {
       "da": "cerca:Square Enix",
       "file": "img/foto/2026-12-27/giappone-4-c5ac72.jpg",
@@ -541,7 +557,7 @@
     {
      "tipo": "testo",
      "titolo": "Un catalogo",
-     "testo": "**Confermato.** C'è un posto dove cercare i videogiochi fatti in Italia. Si chiama Games in Italy, lo cura l'associazione di categoria IIDEA ed è diventato un database di studi e titoli.",
+     "testo": "**Confermato.** C’è un posto dove cercare i videogiochi fatti in Italia. Si chiama Games in Italy, lo cura l’associazione di categoria IIDEA ed è diventato un database di studi e titoli.",
      "foto": {
       "da": "cerca:Milan Duomo square",
       "file": "img/foto/2026-12-27/italy-2-8dda67.jpg",
@@ -552,7 +568,7 @@
     {
      "tipo": "testo",
      "titolo": "I numeri",
-     "testo": "A fine novembre la promozione Steam di Games in Italy raccoglieva oltre 900 giochi e contenuti aggiuntivi italiani. Secondo il censimento IIDEA del 2025, il 42% del fatturato degli studi arriva dall'Europa, il 37% dal Nord America e il 12% dall'Italia.",
+     "testo": "A fine novembre la promozione Steam di Games in Italy raccoglieva oltre 900 giochi e contenuti aggiuntivi italiani. Secondo il censimento IIDEA del 2025, il 42% del fatturato degli studi arriva dall’Europa, il 37% dal Nord America e il 12% dall’Italia.",
      "foto": {
       "da": "cerca:gaming computer setup",
       "file": "img/foto/2026-12-27/uscite-2-87faab.jpg",
@@ -563,7 +579,7 @@
     {
      "tipo": "testo",
      "titolo": "Da dove partire",
-     "testo": "Tra i nomi grandi c'è Ubisoft Milan, che ha lavorato con Montpellier a Rayman Legends Retold. Poi ci sono gli studi piccoli, quelli che in quel catalogo si trovano scorrendo con calma.",
+     "testo": "Tra i nomi grandi c’è Ubisoft Milan, che ha lavorato con Montpellier a Rayman Legends Retold. Poi ci sono gli studi piccoli, quelli che in quel catalogo si trovano scorrendo con calma.",
      "foto": {
       "da": "cerca:Milano skyline",
       "file": "img/foto/2026-12-27/italy-4-b958e8.jpg",
