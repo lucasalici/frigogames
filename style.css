@@ -1,4 +1,4 @@
-@font-face{font-family:Knewave;src:url(fonts/Knewave-Regular.ttf)}
+@font-face{font-family:Londrina;font-weight:900;src:url(fonts/LondrinaSolid-Black.woff2)}
 @font-face{font-family:Poppins;src:url(fonts/Poppins-Regular.ttf)}
 @font-face{font-family:Poppins;font-weight:700;src:url(fonts/Poppins-Bold.ttf)}
 *{box-sizing:border-box}
@@ -48,7 +48,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 /* Sommario */
 .sommario{gap:12px;padding:12px;overflow-y:auto}
 .sommario header{text-align:center;flex:none}
-.sommario h2{font:400 34px Knewave,cursive;margin:0;color:#ffbd59}
+.sommario h2{font:900 40px/1.1 Londrina,system-ui;margin:0;color:#ffbd59}
 .sommario p{margin:0}
 .sommario header button{margin:6px 2px 0;padding:8px 13px;font-size:15px}
 .sommario .bozza{color:#ffbd59;font-weight:700}

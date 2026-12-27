@@ -63,7 +63,8 @@ function blocco(ctx, testo, { y, size = 56, altezza = 600, grassetto = false, ce
 }
 function titolo(ctx, t, y, size, colore) {
   ctx.fillStyle = colore; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  do { ctx.font = `${size}px Knewave`; size -= 2; } while (ctx.measureText(t).width > W - 2 * M);
+  size = Math.round(size * 1.22); // Londrina è stretta: più grande, per tenere la stessa presenza
+  do { ctx.font = `900 ${size}px Londrina`; size -= 2; } while (ctx.measureText(t).width > W - 2 * M);
   ctx.fillText(t, W / 2, y);
 }
 // ---- Impaginazione come i caroselli Instagram di Frigogames ----
@@ -746,7 +747,7 @@ async function cercaBozza(pubblicata, dove) {
 
 async function avvia() {
   const ed = await leggiEdizione(), pubblicata = JSON.stringify(ed);
-  await Promise.all([document.fonts.load('80px Knewave'), document.fonts.load('400 40px Poppins'), document.fonts.load('700 40px Poppins')]);
+  await Promise.all([document.fonts.load('900 80px Londrina'), document.fonts.load('400 40px Poppins'), document.fonts.load('700 40px Poppins')]);
   frigo = new Image(); frigo.src = 'img/frigo.png'; await frigo.decode();
   // Le foto le mette solo Luca: quelle scritte nell'edizione non si usano, al loro posto c'è l'ingombro.
   for (const r of ed.rubriche) for (const k of r.card) k.foto = vuota(k);

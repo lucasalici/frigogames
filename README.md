@@ -36,6 +36,6 @@ Le AI mi servono per provare, discutere e costruire.
 
 ## Licenza
 
-Tutti i diritti riservati. Il codice si può leggere su GitHub, ma codice, testi e grafica non si possono copiare né riutilizzare senza il mio permesso. I caratteri (Knewave e Poppins, OFL) hanno le licenze dei loro autori. Nomi e marchi di console e giochi restano dei rispettivi proprietari.
+Tutti i diritti riservati. Il codice si può leggere su GitHub, ma codice, testi e grafica non si possono copiare né riutilizzare senza il mio permesso. I caratteri (Londrina Solid e Poppins, OFL) hanno le licenze dei loro autori. Nomi e marchi di console e giochi restano dei rispettivi proprietari.
 
 Un progetto di [Luca Salici](https://www.lucasalici.it/).
