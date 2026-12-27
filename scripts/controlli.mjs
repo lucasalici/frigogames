@@ -48,13 +48,13 @@ if (ed.data >= '2026-12-28') {
   for (const [nome, giorni] of Object.entries(calendario)) {
     const ce = ed.rubriche.some((r) => (nome === 'Dal Frigo' ? r.testata === 'DAL FRIGO' : r.nome === nome));
     if (ce && !giorni.includes(giorno)) errori.push(`${nome} non esce di ${giorno}`);
-    if (!ce && giorni.includes(giorno) && nome !== 'Made in Italy') errori.push(`manca ${nome}: esce di ${giorno}`);
+    if (!ce && giorni.includes(giorno) && nome !== 'Fatti in Italia') errori.push(`manca ${nome}: esce di ${giorno}`);
   }
 }
 // Notizie recenti (richiesta di Luca): ogni notizia dice quando è successo il fatto.
 if (ed.data >= '2026-12-28') {
   if (!ed.rubriche.some((r) => r.id === 'approfondimento')) errori.push('manca Approfondimento: esce ogni giorno');
-  // Approfondimento e Frigo News: 3 giorni. Made in Italy: un mese. Retrogaming ("retro": true): nessun limite.
+  // Approfondimento e Frigo News: 3 giorni. Fatti in Italia: un mese. Retrogaming ("retro": true): nessun limite.
   const controlla = (dove, data, limite = 3, retro = false) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(data || '')) return errori.push(`${dove}: manca data_fatto (AAAA-MM-GG)`);
     const giorni = Math.round((Date.parse(ed.data) - Date.parse(data)) / 864e5);
@@ -62,7 +62,7 @@ if (ed.data >= '2026-12-28') {
   };
   for (const r of ed.rubriche) {
     if (r.id.startsWith('news') || r.id === 'approfondimento') controlla(r.id, r.data_fatto, 3, r.retro);
-    if (r.nome === 'Made in Italy') controlla(r.id, r.data_fatto, 31);
+    if (r.nome === 'Fatti in Italia') controlla(r.id, r.data_fatto, 31);
   }
 }
 console.log(errori.join('\n') || 'Controlli superati');

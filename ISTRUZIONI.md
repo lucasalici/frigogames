@@ -15,7 +15,7 @@ Leggi `config.json`, `storico.json` e l'ultima edizione in `edizioni/`.
 - Notizie delle ultime 24 ore. Ogni notizia principale ha due fonti e una data di pubblicazione controllata.
 - Recenti davvero (richiesta di Luca, 27 dicembre). Conta la data del fatto, non quella dell'articolo che lo racconta: un annuncio di un mese fa ripreso oggi è vecchio. Cerca la fonte originale (comunicato, post, pagina dello store) e leggi lì la data. Se non la trovi, la notizia non entra.
 - Scrivi la data del fatto in `data_fatto` (AAAA-MM-GG): nella rubrica, per l'Approfondimento e le Frigo News. Fino a 3 giorni si può, dichiarandolo nel registro. Oltre non entra: `scripts/controlli.mjs` la blocca. Meglio un carosello in meno che una notizia vecchia.
-- Limiti per rubrica (decisione di Luca, 27 dicembre): Approfondimento e Frigo News 3 giorni; Made in Italy al massimo un mese (`data_fatto` nella rubrica: il fatto più vecchio che cita); retrogaming nessun limite (`"retro": true` nella rubrica, con `data_fatto` lo stesso). Retrogaming vuol dire che il soggetto è un gioco o una console di una volta: non si usa per far passare una notizia vecchia su giochi di oggi. Dal Frigo e Box uscite seguono le loro regole.
+- Limiti per rubrica (decisione di Luca, 27 dicembre): Approfondimento e Frigo News 3 giorni; Fatti in Italia al massimo un mese (`data_fatto` nella rubrica: il fatto più vecchio che cita); retrogaming nessun limite (`"retro": true` nella rubrica, con `data_fatto` lo stesso). Retrogaming vuol dire che il soggetto è un gioco o una console di una volta: non si usa per far passare una notizia vecchia su giochi di oggi. Dal Frigo e Box uscite seguono le loro regole.
 - Etichetta (decisione di Luca, 27 dicembre): una notizia confermata non porta etichetta, è scontato. Rumor, Leak e Stima si vedono sempre: l'app li disegna in un riquadro rosso in copertina, dal campo `tipo_notizia` della rubrica (`confermato`, `rumor`, `leak`, `stima`). Il campo si scrive sempre, anche quando è `confermato`. Non ripetere la parola nei testi.
 - Mai inventare cifre, date, nomi, citazioni o esperienze di Luca.
 - Una notizia già data torna solo con una novità vera, segnata come "Aggiornamento".
@@ -27,7 +27,7 @@ Leggi `config.json`, `storico.json` e l'ultima edizione in `edizioni/`.
 Vale su ogni regola di rotazione precedente. Il giorno è quello di Roma e sta anche in `config.calendario`.
 - Tutti i giorni: Approfondimento e tre Frigo News.
 - Martedì e giovedì: anche Dal Frigo.
-- Venerdì: anche Box uscite con i giochi della settimana successiva (da lunedì a domenica) e Made in Italy come riepilogo degli ultimi 7 giorni, con fatti di un mese al massimo. Per queste due rubriche non vale il limite delle 24 ore: ogni voce porta la sua data. Se in settimana non c’è materiale italiano verificato, Made in Italy salta e lo scrivi nel registro.
+- Venerdì: anche Box uscite con i giochi della settimana successiva (da lunedì a domenica) e Fatti in Italia come riepilogo degli ultimi 7 giorni, con fatti di un mese al massimo. Per queste due rubriche non vale il limite delle 24 ore: ogni voce porta la sua data. Se in settimana non c’è materiale italiano verificato, Fatti in Italia salta e lo scrivi nel registro.
 
 ## Punto di vista italiano ed europeo (richiesta di Luca)
 - Si sceglie in base a quanto conta per chi gioca in Italia: esce qui, costa qui, è in italiano, c'è di mezzo uno studio italiano o europeo, o una regola europea (DSA, PEGI, tutela dei consumatori). Una notizia solo americana o giapponese entra se cambia qualcosa anche qui, o se è troppo grossa per saltarla.
@@ -95,7 +95,7 @@ Prima di salvare: `node scripts/controlli.mjs` deve dire “Controlli superati�
 | Modello | Rubriche | Slide |
 |---|---|---|
 | Flash, 30 parole | Frigo News, Il numero del giorno, Accadde oggi, Rumor alla prova, Ma che roba era?, Dentro l’industria | 5-7 |
-| Approfondimento, 70 parole in due paragrafi | Un gioco, una storia; Chi l’ha fatto; Lettera dal Giappone; Made in Italy; Duello | fino a 8 |
+| Approfondimento, 70 parole in due paragrafi | Un gioco, una storia; Chi l’ha fatto; Lettera dal Giappone; Fatti in Italia; Duello | fino a 8 |
 | Schede, un gioco per slide | Box uscite, 3 da giocare, Tutto d’un fiato | copertina, schede, `chiusa` (Box uscite: `fonti`) |
 
 - Rubriche in modello approfondimento (diverse dall'Approfondimento quotidiano): `apertura`, poi card `testo` con `titolo` di 3-5 parole e `testo` di due paragrafi separati da `\n\n`, tesi entro la seconda slide, `chiusa`. Se i fatti controllati bastano per 6 slide, si fanno 6.
@@ -108,7 +108,7 @@ Vale su ogni altra regola di rotazione. Nell’ordine:
 2. Tre Frigo News, stesso giallo.
 3. Una Dal Frigo (`testata`: "DAL FRIGO", verde `#5b8a72`), solo il martedì e il giovedì. Sotto-rubrica diversa ogni volta, non ripetuta prima di 4 uscite di Dal Frigo.
 4. Box uscite, blu `#4a76a8`, solo il venerdì. È per uso interno (decisione di Luca, 27 dicembre): `"interna": true`, niente caption e hashtag, niente opinione e domanda, mai tra i consigliati. Copertina, schede e in fondo una card `fonti`.
-5. Made in Italy, viola `#8a5d8f`, solo il venerdì e solo se c’è materiale.
+5. Fatti in Italia, viola `#8a5d8f`, solo il venerdì e solo se c’è materiale.
 Le rubriche in `rubriche_in_pausa` di `config.json` (tra cui Lettera dal Giappone) non si usano finché Luca non le richiama.
 
 ## Dal Frigo e colori

@@ -485,7 +485,7 @@
   },
   {
    "id": "italy",
-   "nome": "Made in Italy",
+   "nome": "Fatti in Italia",
    "colore": "#8a5d8f",
    "card": [
     {
@@ -558,7 +558,7 @@
     "madeinitaly",
     "indiegame"
    ],
-   "testata": "MADE IN ITALY"
+   "testata": "FATTI IN ITALIA"
   }
  ]
 }

@@ -9,7 +9,7 @@
   "calendario": {
     "Dal Frigo": ["martedì", "giovedì"],
     "Box uscite": ["venerdì"],
-    "Made in Italy": ["venerdì"]
+    "Fatti in Italia": ["venerdì"]
   },
   "rubriche_a_rotazione": [
     "Un gioco, una storia",
@@ -69,7 +69,7 @@
     "Approfondimento": "#ffbd59",
     "Frigo News": "#ffbd59",
     "Box uscite": "#4a76a8",
-    "Made in Italy": "#8a5d8f",
+    "Fatti in Italia": "#8a5d8f",
     "Lettera dal Giappone": "#7a4fa3",
     "Ma che roba era?": "#5b8a72",
     "Un gioco, una storia": "#5b8a72",
@@ -92,7 +92,7 @@
     "Pagine Steam"
   ],
   "rubriche_occasionali": [
-    "Made in Italy"
+    "Fatti in Italia"
   ],
   "rubriche_in_pausa": [
     "Il numero del giorno",
