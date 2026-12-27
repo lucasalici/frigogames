@@ -29,13 +29,13 @@ function righe(ctx, testo, size, larghezza, grassetto, stretto) {
   return out;
 }
 // Scrive un blocco; se è troppo alto riduce il corpo (minimo 44 px).
-function blocco(ctx, testo, { y, size = 56, altezza = 600, grassetto = false, centro = false, colore, stretto = false }) {
+function blocco(ctx, testo, { y, size = 56, altezza = 600, grassetto = false, centro = false, colore, stretto = false, evidenzia }) {
   let r = righe(ctx, testo, size, W - 2 * M, grassetto, stretto);
   while (r.length * size * 1.3 > altezza && size > 34) { size -= 2; r = righe(ctx, testo, size, W - 2 * M, grassetto, stretto); }
   ctx.fillStyle = colore; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
   r.forEach((riga, i) => {
     let x = centro ? (W - riga.reduce((s, p) => s + p.w, 0)) / 2 : M;
-    for (const p of riga) { ctx.font = `${p.bold ? 700 : 400} ${size}px Poppins`; scritta(ctx, p.t, x, y + i * size * 1.3, stretto ? STRETTO * size : 0); x += p.w; }
+    for (const p of riga) { ctx.font = `${p.bold ? 700 : 400} ${size}px Poppins`; ctx.fillStyle = evidenzia && p.bold ? evidenzia : colore; scritta(ctx, p.t, x, y + i * size * 1.3, stretto ? STRETTO * size : 0); x += p.w; }
   });
   return y + r.length * size * 1.3;
 }
@@ -46,7 +46,7 @@ function titolo(ctx, t, y, size, colore) {
 }
 // ---- Impaginazione come i caroselli Instagram di Frigogames ----
 const GIALLO = '#ffbd59', VERDE = '#5b8a72', ROSSO = '#ea6358';
-const CON_FOTO = ['piena', 'apertura', 'testo', 'lista', 'fonti'];
+const CON_FOTO = ['piena', 'flash', 'apertura', 'testo', 'lista', 'fonti'];
 const testataDi = (r) => r.testata || (r.id.startsWith('news') ? 'FRIGO NEWS' : r.nome.toUpperCase());
 
 // Foto ritagliata per riempire il riquadro, con il credito in basso.
@@ -74,18 +74,20 @@ function misura(ctx, testo, size, altezza, grassetto, stretto) {
 // La prima frase va in grassetto, come nei post pubblicati.
 const attacco = (t) => t.includes('**') ? t : t.replace(/^(.+?[.?])(\s|$)/, '**$1**$2');
 
-function segui(ctx, fondo) {
-  ctx.drawImage(frigo, 790, 60, 210, 210 * frigo.height / frigo.width);
-  const scrivi = (t, x, y, size, colore, peso = 700) => { ctx.font = `${peso} ${size}px Poppins`; ctx.fillStyle = colore; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(t, x, y); return ctx.measureText(t).width; };
-  scrivi('segui', M, 230, 130, '#fff'); scrivi('@frigogames', M, 380, 130, '#fff');
-  ctx.font = '400 78px Poppins';
-  ctx.fillStyle = fondo === VERDE ? GIALLO : VERDE; ctx.fillRect(M + ctx.measureText('per ').width, 492, ctx.measureText('approfondimenti,').width, 66);
-  ctx.fillStyle = ROSSO; ctx.fillRect(M + ctx.measureText('sui ').width, 678, ctx.measureText('videogiochi').width, 66);
-  ['per approfondimenti,', 'riflessioni e memoria', 'sui videogiochi come', 'cultura'].forEach((t, n) => scrivi(t, M, 550 + n * 93, 78, '#111', 400));
-  scrivi('e magari condividi', 290, 1190, 48, '#fff');
-  scrivi('il carosello storia', 290, 1250, 48, '#fff'); scrivi('o ripubblica!', 290, 1310, 48, '#fff');
-  ctx.strokeStyle = ROSSO; ctx.lineWidth = 9; ctx.lineJoin = 'round'; ctx.beginPath();
-  ctx.moveTo(110, 1230); ctx.lineTo(250, 1170); ctx.lineTo(200, 1320); ctx.lineTo(170, 1255); ctx.closePath(); ctx.moveTo(170, 1255); ctx.lineTo(250, 1170); ctx.stroke();
+// Sfondo a tutta slide. "intera": le foto di prodotto restano per intero su fondo bianco.
+function sfondo(ctx, f) {
+  if (f?.intera) {
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+    const k = Math.min((W - 60) / f.img.width, 680 / f.img.height), w = f.img.width * k, h = f.img.height * k;
+    ctx.drawImage(f.img, (W - w) / 2, 180 + (680 - h) / 2, w, h);
+  } else if (f) foto(ctx, { img: f.img }, 0, 0, W, H);
+}
+function sfuma(ctx, y0, y1, a0, a1) {
+  const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, `rgba(0,0,0,${a0})`); g.addColorStop(1, `rgba(0,0,0,${a1})`); ctx.fillStyle = g; ctx.fillRect(0, y0, W, y1 - y0);
+}
+function credito(ctx, f) {
+  if (!f?.credito) return;
+  ctx.font = '400 22px Poppins'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#ffffffb0'; ctx.fillText(f.credito, W - 20, H - 14, W - 40);
 }
 
 function disegna(card, rubrica, i, tot, ed) {
@@ -106,21 +108,37 @@ function disegna(card, rubrica, i, tot, ed) {
     titolo(ctx, 'A DOMANI', 420, 180, ink);
     ctx.drawImage(frigo, (W - 500) / 2, 660, 500, 500 * frigo.height / frigo.width);
   } else if (card.tipo === 'piena') {
-    // "intera": le foto di prodotto restano per intero su fondo bianco, invece di essere ritagliate.
-    if (f?.intera) {
-      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
-      const k = Math.min((W - 60) / f.img.width, 680 / f.img.height), w = f.img.width * k, h = f.img.height * k;
-      ctx.drawImage(f.img, (W - w) / 2, 200 + (680 - h) / 2, w, h);
-    } else if (f) foto(ctx, { img: f.img }, 0, 0, W, H);
-    const sfuma = (y0, y1, a0, a1) => { const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, `rgba(0,0,0,${a0})`); g.addColorStop(1, `rgba(0,0,0,${a1})`); ctx.fillStyle = g; ctx.fillRect(0, y0, W, y1 - y0); };
-    sfuma(0, 280, .75, 0); sfuma(620, H, 0, .93);
+    sfondo(ctx, f); sfuma(ctx, 0, 280, .75, 0); sfuma(ctx, 620, H, 0, .93);
     titolo(ctx, testataDi(rubrica), 90, 96, '#fff');
     const t = misura(ctx, card.titolo, 86, 330, true, true), s = misura(ctx, card.sotto, 46, 250, false);
     const y = 1300 - s.h - t.h - 24;
     ctx.fillStyle = GIALLO; ctx.fillRect(M, y - 34, 120, 12);
     blocco(ctx, card.titolo, { y, size: t.size, altezza: t.h + 1, grassetto: true, stretto: true, colore: '#fff' });
     blocco(ctx, card.sotto, { y: y + t.h + 24, size: s.size, altezza: s.h + 1, colore: '#fff' });
-    if (f?.credito) { ctx.font = '400 22px Poppins'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#ffffffb0'; ctx.fillText(f.credito, W - 20, H - 14, W - 40); }
+    credito(ctx, f);
+  } else if (card.tipo === 'flash') {
+    // Modello "flash": foto piena, un titoletto, un solo fatto (numero o citazione).
+    ctx.fillStyle = '#1c1a17'; ctx.fillRect(0, 0, W, H); sfondo(ctx, f);
+    const t = misura(ctx, card.testo, 58, 400, false);
+    let n = 0;
+    if (card.numero) { n = 180; ctx.font = `700 ${n}px Poppins`; while (largo(ctx, card.numero, STRETTO * n) > W - 2 * M) ctx.font = `700 ${n -= 4}px Poppins`; }
+    const hn = n * 1.15, hc = card.chi ? 120 : 0, alto = 1300 - t.h - hc - hn - 90;
+    sfuma(ctx, 0, 280, .75, 0); sfuma(ctx, alto - 240, alto + 40, 0, .82); ctx.fillStyle = '#000000d1'; ctx.fillRect(0, alto + 40, W, H - alto - 40);
+    titolo(ctx, testataDi(rubrica), 90, 96, '#fff');
+    blocco(ctx, card.titoletto, { y: alto, size: 56, altezza: 80, grassetto: true, stretto: true, colore: GIALLO });
+    if (n) { ctx.font = `700 ${n}px Poppins`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; scritta(ctx, card.numero, M, alto + 90, STRETTO * n); }
+    const y = blocco(ctx, card.testo, { y: alto + 90 + hn, size: t.size, altezza: t.h + 1, colore: '#fff', evidenzia: GIALLO });
+    if (card.chi) blocco(ctx, card.chi, { y: y + 24, size: 40, altezza: 110, colore: '#ffffffc0' });
+    credito(ctx, f);
+  } else if (card.tipo === 'chiusa') {
+    // Ultima slide: la lettura di Frigogames, una domanda precisa e le fonti.
+    titolo(ctx, testataDi(rubrica), 90, 96, ink);
+    let y = blocco(ctx, 'La nostra', { y: 220, size: 56, grassetto: true, stretto: true, colore: chiaro ? '#b3362b' : GIALLO });
+    y = blocco(ctx, card.posizione, { y: y + 20, size: 70, altezza: 430, grassetto: true, stretto: true, colore: ink }) + 50;
+    ctx.fillStyle = ink; ctx.fillRect(M, y, 120, 12);
+    blocco(ctx, card.domanda, { y: y + 60, size: 62, altezza: 320, colore: ink });
+    blocco(ctx, 'Fonti: ' + card.fonti.map((x) => x.nome).join(', '), { y: 1140, size: 36, altezza: 150, colore: ink });
+    ctx.font = '700 40px Poppins'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = ink; ctx.fillText('@frigogames', M, 1368);
   } else if (card.tipo === 'testo' && (card.numero || card.fatti)) {
     const hf = card.fatti ? 540 : 640;
     if (f) foto(ctx, f, 0, 0, W, hf);
@@ -183,11 +201,15 @@ function disegna(card, rubrica, i, tot, ed) {
     const corpo = elenco.length > 5 ? 36 : 46;
     let y = hf + 200;
     for (const nome of elenco) y = blocco(ctx, nome, { y, size: corpo, altezza: 140, centro: true, colore: ink }) + 10;
-  } else if (card.tipo === 'segui') segui(ctx, fondo);
+  }
 
   if (i < tot - 1) freccia(ctx, '#ffffff');
+  if (tot > 1) { // contatore di percorso
+    ctx.font = '700 34px Poppins'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = card.tipo === 'piena' || card.tipo === 'flash' ? '#ffffff' : ink; ctx.fillText(`${i + 1}/${tot}`, W - M, 1368);
+  }
   c.setAttribute('role', 'img');
-  c.setAttribute('aria-label', [card.titolo, card.sotto, card.testo, card.voci?.join('. '), card.tipo === 'segui' && 'Segui @frigogames'].filter(Boolean).join('. ').replaceAll('**', '') || rubrica.nome);
+  c.setAttribute('aria-label', [card.titolo, card.titoletto, card.numero, card.sotto, card.testo, card.chi, card.posizione, card.domanda, card.voci?.join('. ')].filter(Boolean).join('. ').replaceAll('**', '') || rubrica.nome);
   return c;
 }
 
@@ -198,7 +220,7 @@ function paginaCarosello(rubrica, ed, scaricabile) {
   const p = el('section', 'pagina'); p.append(el('div', 'testata', rubrica.nome));
   const pista = el('div', 'pista');
   rubrica.card.forEach((card, i) => { const s = el('div', 'slide'); s.append(disegna(card, rubrica, i, rubrica.card.length, ed)); pista.append(s);
-    if (card.tipo === 'fonti' && card.fonti.length) {
+    if ((card.tipo === 'fonti' || card.tipo === 'chiusa') && card.fonti.length) {
       const nav = el('nav', 'link');
       for (const f of card.fonti) { const a = el('a', '', f.nome); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; nav.append(a); }
       s.classList.add('con-link'); s.append(nav);
@@ -255,13 +277,13 @@ async function apriFoglio(rubrica, pista) {
   const share = $('#condividi');
   share.hidden = !navigator.canShare?.({ files: file });
   share.onclick = () => navigator.share({ files: file }).catch((e) => { if (e.name !== 'AbortError') dici('Qui la condivisione non è disponibile: usa i tasti Salva.'); });
-  $('#caption').value = `${rubrica.caption}\n\n${rubrica.hashtag.slice(0, 5).map((h) => '#' + h).join(' ')}`;
+  $('#caption').value = `${rubrica.caption}\n\n${rubrica.hashtag.slice(0, 3).map((h) => '#' + h).join(' ')}`;
   $('#foglio').showModal();
 }
 $('#chiudi').onclick = () => $('#foglio').close();
 $('#copia').onclick = () => {
   const n = hashtagDi($('#caption').value).length;
-  if (n > 5) return dici(`Ci sono ${n} hashtag: togline ${n - 5}.`);
+  if (n > 3) return dici(`Ci sono ${n} hashtag: togline ${n - 3}.`);
   navigator.clipboard.writeText($('#caption').value).then(() => dici('Caption copiata.')).catch(() => { $('#caption').select(); dici('Copia a mano il testo selezionato.'); });
 };
 addEventListener('keydown', (e) => {
@@ -282,7 +304,6 @@ async function avvia() {
   for (const r of ed.rubriche) {
     let ultima = r.card.find((k) => k.foto?.img)?.foto;
     for (const k of r.card) { if (k.foto?.img) ultima = k.foto; else if (ultima && CON_FOTO.includes(k.tipo)) k.foto = ultima; }
-    r.card.push({ tipo: 'segui' });
   }
   const giallo = (nome, tipo) => ({ id: tipo, nome, colore: '#ffbd59', card: [{ tipo }] });
   const cover = paginaCarosello(giallo('Scorri in su ↑', 'cover'), ed, false);

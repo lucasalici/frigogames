@@ -95,13 +95,11 @@
      ]
     }
    ],
-   "caption": "Quattro notizie da guardare: GoldenEye, Switch 2 in Giappone, i saldi Steam e una settimana di speedrun per beneficenza.",
+   "caption": "Quattro notizie da guardare: GoldenEye, Switch 2 in Giappone, i saldi Steam e una settimana di speedrun per beneficenza.\n\nFonte: Video Game History Foundation, Gematsu, PC Gamer, Games Press.",
    "hashtag": [
     "videogiochi",
     "retrogaming",
-    "switch2",
-    "steam",
-    "frigogames"
+    "switch2"
    ],
    "testata": "PRIMA PAGINA"
   },
@@ -111,9 +109,9 @@
    "colore": "#ffbd59",
    "card": [
     {
-     "tipo": "apertura",
-     "titolo": "Roblox sotto le regole più dure dell’UE",
-     "sotto": "Entro fine dicembre deve adeguarsi. Intanto paga in Texas",
+     "tipo": "piena",
+     "titolo": "Roblox, in Europa regole più dure",
+     "sotto": "Entro fine dicembre deve adeguarsi",
      "foto": {
       "da": "cerca:Texas State Capitol Austin",
       "file": "img/foto/2026-12-27/news3-1.jpg",
@@ -122,37 +120,45 @@
      }
     },
     {
-     "tipo": "testo",
-     "numero": "45 milioni",
-     "etichetta": "di utenti al mese nell’UE: la soglia che Roblox supera",
-     "testo": "**Confermato.** Dal 31 agosto è tra le grandi piattaforme del Digital Services Act (DSA). Ora deve valutare e ridurre i rischi, anche per i minori.",
+     "tipo": "flash",
+     "titoletto": "Cosa chiede l’Europa",
+     "testo": "**Confermato.** Di utenti al mese nell’UE: è la soglia che Roblox supera. Ora deve valutare e ridurre i rischi, anche per i **minori**.",
      "foto": {
       "da": "cerca:Texas Capitol rotunda|Texas Capitol",
       "file": "img/foto/2026-12-27/news3-2-41b3d8.jpg",
       "credito": "Farragutful · CC BY-SA 4.0",
       "pagina": "https://commons.wikimedia.org/wiki/File:2025_Texas_State_Capitol_Rotunda_floor.jpg"
-     }
+     },
+     "numero": "45 milioni"
     },
     {
-     "tipo": "testo",
-     "numero": "70 milioni",
-     "etichetta": "di euro circa: l’accordo in Texas",
-     "testo": "Sono 75 milioni di dollari, al cambio BCE del 24 dicembre. La causa è di novembre 2025 e Roblox non ammette responsabilità. L’accordo riguarda il Texas.",
+     "tipo": "flash",
+     "titoletto": "La frase dal Texas",
+     "testo": "“Chi guadagna dai bambini che usano le sue piattaforme ha il dovere di **proteggerli**”",
      "foto": {
       "da": "cerca:tablet computer on table",
       "file": "img/foto/2026-12-27/news3-3-9af5b4.jpg",
       "credito": "KK IN HK · CC BY-SA 4.0",
       "pagina": "https://commons.wikimedia.org/wiki/File:Tablet_computer.jpg"
-     }
+     },
+     "chi": "Ken Paxton, procuratore generale del Texas (dal comunicato, tradotto)"
     },
     {
-     "tipo": "testo",
-     "titolo": "Per chi gioca in Italia",
-     "fatti": [
-      "Valgono le regole europee del DSA",
-      "L’Autorità olandese per consumatori e mercati (ACM) indaga da gennaio 2026 sui rischi per i minori",
-      "Chi non rispetta il DSA rischia multe fino al 6% del fatturato mondiale"
-     ],
+     "tipo": "flash",
+     "titoletto": "Il conto in Texas",
+     "testo": "Di euro circa: 75 milioni di dollari al cambio BCE del 24 dicembre. Roblox **non ammette responsabilità**.",
+     "foto": {
+      "da": "cerca:computer keyboard hands typing",
+      "file": "img/foto/2026-12-27/news3-4-478978.jpg",
+      "credito": "Colin · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Backlit_keyboard.jpg"
+     },
+     "numero": "70 milioni"
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Per chi gioca in Italia",
+     "testo": "Valgono le regole europee del DSA. L’Autorità olandese ACM indaga sui rischi per i minori **da gennaio 2026**.",
      "foto": {
       "da": "cerca:computer keyboard hands typing",
       "file": "img/foto/2026-12-27/news3-4-478978.jpg",
@@ -161,7 +167,9 @@
      }
     },
     {
-     "tipo": "fonti",
+     "tipo": "chiusa",
+     "posizione": "Per noi le protezioni per i minori devono esserci dal primo giorno, senza aspettare una causa.",
+     "domanda": "A casa tua chi controlla le impostazioni di Roblox?",
      "fonti": [
       {
        "nome": "Commissione europea",
@@ -186,14 +194,14 @@
      ]
     }
    ],
-   "caption": "Roblox in Europa deve adeguarsi alle regole del Digital Services Act. In Texas chiude una causa con circa 70 milioni di euro.",
+   "caption": "Roblox in Europa gioca con regole nuove.\n\nDal 31 agosto è tra le grandi piattaforme del Digital Services Act e ha tempo fino a fine dicembre per adeguarsi.\n\nIntanto in Texas chiude una causa sui minori con 75 milioni di dollari, circa 70 milioni di euro, senza ammettere responsabilità. Tra le misure: limiti di tempo predefiniti sotto i 13 anni e più controlli per i genitori.\n\nFonte: Commissione europea, Procura generale del Texas.\n\nManda questa #frigonews a chi diceva “ultimo obby e spengo”.",
    "hashtag": [
     "roblox",
     "sicurezzaonline",
-    "videogiochi",
-    "frigogames"
+    "videogiochi"
    ],
-   "testata": "FRIGO NEWS"
+   "testata": "FRIGO NEWS",
+   "tipo_notizia": "confermato"
   },
   {
    "id": "news1",
@@ -201,9 +209,9 @@
    "colore": "#ffbd59",
    "card": [
     {
-     "tipo": "apertura",
+     "tipo": "piena",
      "titolo": "Monster Hunter Rise lascia Netflix",
-     "sotto": "il 29 dicembre, dopo cinque settimane",
+     "sotto": "dopo appena cinque settimane",
      "foto": {
       "da": "cerca:playing game smartphone",
       "file": "img/foto/2026-12-27/news1-1.jpg",
@@ -212,10 +220,44 @@
      }
     },
     {
-     "tipo": "testo",
-     "numero": "29",
-     "etichetta": "dicembre, ultimo giorno per giocarlo",
-     "testo": "**Confermato.** Era arrivato su Netflix il 24 novembre. In alcuni fusi orari la data indicata è il 30.",
+     "tipo": "flash",
+     "titoletto": "L’ultimo giorno",
+     "testo": "**Confermato.** Si gioca fino al 29 dicembre, in alcuni fusi orari fino al 30. Era arrivato il 24 novembre.",
+     "foto": {
+      "da": "cerca:Nintendo Switch handheld game",
+      "file": "img/foto/2026-12-27/news1-2-377b2c.jpg",
+      "credito": "Evan-Amos · Public domain",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg"
+     },
+     "numero": "29"
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Cosa se ne va",
+     "testo": "Sparisce la versione **iOS e Android** inclusa in Netflix. Su console e PC il gioco resta in vendita.",
+     "foto": {
+      "da": "cerca:playing game smartphone",
+      "file": "img/foto/2026-12-27/news1-1.jpg",
+      "credito": "Santeri Viinamäki · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Playing_with_smartphone.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Un gioco grosso",
+     "testo": "Di copie vendute nel mondo, annunciate da Capcom in ottobre. Uscì nel **2021** su Switch.",
+     "foto": {
+      "da": "cerca:Capcom headquarters|Capcom",
+      "file": "img/foto/2026-12-27/news1-3-15fa63.jpg",
+      "credito": "Tokumeigakarinoaoshima · CC0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:CAPCOM%E6%9C%AC%E7%A4%BE.jpg"
+     },
+     "numero": "20 milioni"
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Se lo stai giocando",
+     "testo": "Hai pochi giorni. Per continuare su console o PC bisogna **comprare il gioco**.",
      "foto": {
       "da": "cerca:Nintendo Switch handheld game",
       "file": "img/foto/2026-12-27/news1-2-377b2c.jpg",
@@ -224,34 +266,9 @@
      }
     },
     {
-     "tipo": "testo",
-     "numero": "20 milioni",
-     "etichetta": "di copie vendute nel mondo",
-     "testo": "Capcom ha annunciato il traguardo in ottobre. Il gioco è uscito nel 2021 su Switch ed è poi arrivato su PC, PlayStation e Xbox.",
-     "foto": {
-      "da": "cerca:Capcom headquarters|Capcom",
-      "file": "img/foto/2026-12-27/news1-3-15fa63.jpg",
-      "credito": "Tokumeigakarinoaoshima · CC0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:CAPCOM%E6%9C%AC%E7%A4%BE.jpg"
-     }
-    },
-    {
-     "tipo": "testo",
-     "titolo": "Da sapere",
-     "fatti": [
-      "Se ne va la versione per iOS e Android inclusa in Netflix",
-      "Le versioni per console e PC restano in vendita",
-      "Anche WWE 2K25 è segnato in uscita, ancora senza data"
-     ],
-     "foto": {
-      "da": "cerca:playing game smartphone",
-      "file": "img/foto/2026-12-27/news1-1.jpg",
-      "credito": "Santeri Viinamäki · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Playing_with_smartphone.jpg"
-     }
-    },
-    {
-     "tipo": "fonti",
+     "tipo": "chiusa",
+     "posizione": "Un gioco in abbonamento resta in prestito. Cinque settimane sono poche per finire le cacce.",
+     "domanda": "Quale gioco hai perso perché è sparito da un abbonamento?",
      "fonti": [
       {
        "nome": "RPG Site",
@@ -272,14 +289,14 @@
      ]
     }
    ],
-   "caption": "Monster Hunter Rise lascia Netflix il 29 dicembre, cinque settimane dopo l’arrivo.",
+   "caption": "Monster Hunter Rise lascia Netflix dopo cinque settimane.\n\nLa versione mobile inclusa nell’abbonamento era arrivata il 24 novembre. Si gioca fino al 29 dicembre.\n\nSu console e PC resta in vendita: Capcom in ottobre ha annunciato 20 milioni di copie.\n\nFonte: RPG Site, Siliconera, What’s on Netflix.\n\nManda questa #frigonews a chi si è affezionato al suo Palamute più che al cacciatore.",
    "hashtag": [
     "monsterhunter",
     "netflixgames",
-    "mobilegaming",
-    "frigogames"
+    "mobilegaming"
    ],
-   "testata": "FRIGO NEWS"
+   "testata": "FRIGO NEWS",
+   "tipo_notizia": "confermato"
   },
   {
    "id": "news2",
@@ -287,9 +304,9 @@
    "colore": "#ffbd59",
    "card": [
     {
-     "tipo": "apertura",
+     "tipo": "piena",
      "titolo": "Nintendo sale al 70% di PUX",
-     "sotto": "e si porta in casa chi le testa il software",
+     "sotto": "e si porta in casa chi testa il software",
      "foto": {
       "da": "cerca:Nintendo headquarters",
       "file": "img/foto/2026-12-27/news2-1.jpg",
@@ -298,37 +315,33 @@
      }
     },
     {
-     "tipo": "testo",
-     "numero": "70%",
-     "etichetta": "di PUX in mano a Nintendo",
-     "testo": "**Confermato.** L’annuncio è del 24 dicembre. Prima Nintendo aveva il 49,22%. Il 30% resta a Panasonic.",
+     "tipo": "flash",
+     "titoletto": "La quota",
+     "testo": "**Confermato.** Prima Nintendo aveva il 49,22%. Il **30%** resta a Panasonic.",
      "foto": {
       "da": "cerca:Nintendo building Japan|Nintendo store Tokyo",
       "file": "img/foto/2026-12-27/news2-2-38580c.jpg",
       "credito": "Nagomijirap · CC BY-SA 4.0",
       "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo_Museum_Entrance.jpg"
-     }
+     },
+     "numero": "70%"
     },
     {
-     "tipo": "testo",
-     "numero": "1,2 milioni",
-     "etichetta": "di euro circa per le quote di Morpho",
-     "testo": "Sono 210 milioni di yen al cambio BCE del 24 dicembre, per 374 azioni. La chiusura è prevista il 1° aprile 2027, salvo le consuete condizioni.",
+     "tipo": "flash",
+     "titoletto": "Il prezzo",
+     "testo": "Di euro circa: 210 milioni di yen al cambio BCE del 24 dicembre. Chiusura prevista il **1° aprile 2027**.",
      "foto": {
       "da": "cerca:Japanese yen banknotes",
       "file": "img/foto/2026-12-27/news2-3-0ade7f.jpg",
       "credito": "National Museum of American History · Public domain",
       "pagina": "https://commons.wikimedia.org/wiki/File:JAPAN-10-Constitutional_Monarchy-One_Yen_(1873).jpg"
-     }
+     },
+     "numero": "1,2 milioni"
     },
     {
-     "tipo": "testo",
-     "titolo": "Chi è PUX",
-     "fatti": [
-      "Società di Osaka nata il 2 aprile 2012",
-      "Nintendo ci era entrata nel 2013 con il 27%",
-      "Lavora su riconoscimento delle immagini, sistemi di sviluppo e test del software"
-     ],
+     "tipo": "flash",
+     "titoletto": "Chi è PUX",
+     "testo": "Società di Osaka nata nel 2012. Lavora su **riconoscimento delle immagini**, strumenti di sviluppo e test del software.",
      "foto": {
       "da": "cerca:Osaka skyline",
       "file": "img/foto/2026-12-27/news2-4-3b4bac.jpg",
@@ -337,7 +350,20 @@
      }
     },
     {
-     "tipo": "fonti",
+     "tipo": "flash",
+     "titoletto": "Cosa cambia per te",
+     "testo": "Sullo scaffale oggi niente. Nintendo si tiene più vicino chi **controlla il software** prima che arrivi a te.",
+     "foto": {
+      "da": "cerca:Nintendo headquarters",
+      "file": "img/foto/2026-12-27/news2-1.jpg",
+      "credito": "Insightwm · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo_Headquarters_in_Kyoto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "È la notizia meno rumorosa della settimana. Per noi dice dove Nintendo vuole mettere le mani: sugli strumenti.",
+     "domanda": "Cosa vorresti che funzionasse meglio sui giochi Nintendo?",
      "fonti": [
       {
        "nome": "Nintendo",
@@ -358,14 +384,14 @@
      ]
     }
    ],
-   "caption": "Nintendo sale al 70% di PUX, studio di Osaka che la aiuta a sviluppare e testare.",
+   "caption": "Nintendo compra un altro pezzo della sua officina.\n\nSale al 70% di PUX, società di Osaka che lavora su immagini, strumenti di sviluppo e test. Ci era entrata nel 2013 con il 27%.\n\nPer le quote di Morpho paga 210 milioni di yen, circa 1,2 milioni di euro.\n\nFonte: Nintendo, Gematsu.\n\nManda questa #frigonews a chi soffia ancora nelle cartucce.",
    "hashtag": [
     "nintendo",
     "industria",
-    "videogiochi",
-    "frigogames"
+    "videogiochi"
    ],
-   "testata": "FRIGO NEWS"
+   "testata": "FRIGO NEWS",
+   "tipo_notizia": "confermato"
   },
   {
    "id": "uscite",
@@ -424,7 +450,9 @@
      }
     },
     {
-     "tipo": "fonti",
+     "tipo": "chiusa",
+     "posizione": "Settimana corta, buona per chi cerca cose piccole tra un pranzo e l’altro.",
+     "domanda": "Quale dei quattro proveresti per primo?",
      "fonti": [
       {
        "nome": "Steam: Borrowed Glow",
@@ -442,21 +470,14 @@
        "nome": "AREA-ZERO",
        "url": "https://area-zero.net/product/ndm/en.html"
       }
-     ],
-     "foto": {
-      "da": "cerca:gaming keyboard mouse",
-      "file": "img/foto/2026-12-27/uscite-1.jpg",
-      "credito": "Jean-Marc Trappler · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Xbox_One_gamepads,_gaming_keyboard_and_mouse.jpg"
-     }
+     ]
     }
    ],
-   "caption": "Settimana corta di uscite. Un mistero in un palazzo cinese degli anni Novanta, un panda rosso alla reception, fabbriche d’auto e botte tra personaggi di Touhou.",
+   "caption": "Settimana corta di uscite. Un mistero in un palazzo cinese degli anni Novanta, un panda rosso alla reception, fabbriche d’auto e botte tra personaggi di Touhou.\n\nFonte: Pagine Steam e AREA-ZERO.",
    "hashtag": [
     "indiegame",
     "uscite",
-    "pcgaming",
-    "frigogames"
+    "pcgaming"
    ],
    "testata": "BOX USCITE"
   },
@@ -510,7 +531,9 @@
      }
     },
     {
-     "tipo": "fonti",
+     "tipo": "chiusa",
+     "posizione": "Tra tanti auguri ci teniamo la parola di Endou: rinascita.",
+     "domanda": "Quale serie ferma da anni vorresti rivedere nel 2027?",
      "fonti": [
       {
        "nome": "Gematsu",
@@ -520,21 +543,14 @@
        "nome": "Gaming Route",
        "url": "https://gamingroute.com/gaming-news-today-december-26-2026/"
       }
-     ],
-     "foto": {
-      "da": "cerca:Japanese video game store",
-      "file": "img/foto/2026-12-27/giappone-5-a33972.jpg",
-      "credito": "Ominae · CC BY-SA 4.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Retro_Game_Camp_Satellite_Store_Entrance.jpg"
-     }
+     ]
     }
    ],
-   "caption": "182 autori giapponesi raccontano il loro 2027 a Famitsu.",
+   "caption": "182 autori giapponesi raccontano il loro 2027 a Famitsu.\n\nFonte: Gematsu, Gaming Route.",
    "hashtag": [
     "famitsu",
     "jrpg",
-    "kingdomhearts",
-    "frigogames"
+    "kingdomhearts"
    ],
    "testata": "LETTERA DAL GIAPPONE"
   },
@@ -588,7 +604,9 @@
      }
     },
     {
-     "tipo": "fonti",
+     "tipo": "chiusa",
+     "posizione": "Per noi i giochi italiani vanno cercati per nome, uno alla volta.",
+     "domanda": "Qual è l’ultimo gioco italiano che hai finito?",
      "fonti": [
       {
        "nome": "IIDEA",
@@ -606,21 +624,14 @@
        "nome": "Games in Italy",
        "url": "https://www.gamesinitaly.it"
       }
-     ],
-     "foto": {
-      "da": "cerca:Milan Games Week",
-      "file": "img/foto/2026-12-27/italy-1.jpg",
-      "credito": "Iodaviron · Public domain",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Milan_Games_Week_2015_IMG.jpg"
-     }
+     ]
     }
    ],
-   "caption": "Dove cercare i videogiochi italiani, con qualche numero sugli studi.",
+   "caption": "Dove cercare i videogiochi italiani, con qualche numero sugli studi.\n\nFonte: IIDEA, Vgmag, Multiplayer.it.",
    "hashtag": [
     "gamesinitaly",
     "madeinitaly",
-    "indiegame",
-    "frigogames"
+    "indiegame"
    ],
    "testata": "MADE IN ITALY"
   }

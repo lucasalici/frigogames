@@ -3,7 +3,7 @@
 Leggi `config.json`, `storico.json` e l'ultima edizione in `edizioni/`.
 
 ## Rubriche
-- Fisse: Prima pagina (4 notizie molto fotografiche, una card `piena` ciascuna, poi le fonti), Frigo News (3 notizie, ognuna con apertura, due card con un numero, una card di fatti utili, fonti), Box uscite (giochi della settimana con data e piattaforme).
+- Fisse: Prima pagina (4 notizie molto fotografiche, una card `piena` ciascuna, poi le fonti), Frigo News (3 notizie, ognuna un carosello di 5-7 slide: vedi “Modello dei caroselli”), Box uscite (giochi della settimana con data e piattaforme).
 - A rotazione: 2 o 3 al giorno. Nessuna ricompare prima di 4 giorni, mai la stessa combinazione di due giorni fa.
 - Una volta a settimana proponi una rubrica nuova con un numero di prova. Entra solo con il sì di Luca.
 
@@ -25,9 +25,9 @@ Leggi `config.json`, `storico.json` e l'ultima edizione in `edizioni/`.
 - Nelle uscite, segnala se c'è l'italiano (dalla pagina dello store).
 
 ## Scrittura
-- Italiano sobrio e concreto, ironia leggera. Titoli brevi, massimo 450 caratteri di testo per card.
+- Italiano sobrio e concreto, ironia leggera. Titoli brevi, massimo 350 caratteri di testo per card (le slide flash sono a 30 parole).
 - Vietati: metafore belliche, "non è X, è Y", triplette automatiche, domande retoriche con risposta, chiusure con la morale, punti esclamativi, trattino lungo, iconico, leggendario, rivoluzionario, imperdibile.
-- Nessuna CTA nel testo delle card (l'unica è la slide finale "segui").
+- Nessuna CTA nel testo delle card. La domanda finale è una domanda vera, l’invito a condividere sta solo nella caption.
 
 ## Forma (norme redazionali di Luca, richiesta del 27 dicembre)
 Se le skill `norme-redazionali-italiano` e `scrittura-lucasalici` sono disponibili, caricale prima di scrivere e rileggere. In ogni caso:
@@ -37,7 +37,7 @@ Se le skill `norme-redazionali-italiano` e `scrittura-lucasalici` sono disponibi
 - Numeri con il punto delle migliaia e la virgola per i decimali, "1° aprile", ore come 17.30.
 - Sigle senza punti, sciolte la prima volta se poco note: Digital Services Act (DSA).
 - Accenti corretti (perché, né, sé, È), "un po’", "qual è".
-Eccezioni volute nelle card: la prima frase in grassetto, "o ripubblica!" nella slide "segui", titoli dei giochi senza corsivo.
+Eccezioni volute nelle card: la prima frase in grassetto, titoli dei giochi senza corsivo.
 
 ## Immagini
 Solo licenze libere di Wikimedia Commons, press kit o pagine ufficiali che ne consentono l'uso, con il credito. Ogni card ha una foto (se una card non ne ha, l'app ripete quella precedente della rubrica). Niente persone riconoscibili scelte solo come riempitivo, né foto che non c'entrano.
@@ -48,14 +48,26 @@ Dopo il push del ramo `bozza-…` l'azione GitHub "Foto dell'edizione" scarica l
 - I titoli hanno spaziatura tra le lettere -40 (richiesta di Luca): lo fa l'app, non serve nulla nel JSON.
 - Prima pagina: card `piena` (foto a tutto schermo, `titolo` breve, `sotto` che inizia con Confermato, Rumor o Leak). Per le foto di prodotto su fondo bianco o trasparente aggiungi `"intera": true` dentro `foto`.
 - Card con un numero: `testo` con `numero` (la cifra grande), `etichetta` (cosa conta) e `testo`. Card di fatti: `testo` con `titolo` e `fatti` (3 righe brevi). Solo numeri e fatti controllati sulle fonti.
-- Ogni rubrica inizia con `apertura`: `titolo` (grassetto, breve), `sotto` (continua la frase), foto. Poi le card `testo`, poi `fonti`. La slide "segui @frigogames" la aggiunge l'app.
-- `testata` è la scritta in alto: "FRIGO NEWS" per le notizie, "DAL FRIGO" per retro, duelli e giochi da riscoprire (colore verde #5b8a72), altrimenti il nome della rubrica.
-- Nelle notizie le card `testo` non hanno `titolo`. Nelle rubriche Dal frigo sì ("La storia", "La cosa geniale").
-- Testi tra 250 e 450 caratteri, con la prima frase che regge da sola (l'app la mette in grassetto).
+- Ogni carosello chiude con la slide `chiusa`: `posizione` (la lettura di Frigogames in una o due frasi), `domanda` (precisa), `fonti`. In tutto al massimo 30 parole. La posizione è una proposta: in bozza la approva Luca.
+- Rubriche diverse dalle notizie (modello approfondimento): `apertura`, card `testo` con titoletto di 3-5 parole e al massimo 70 parole, `chiusa`. Il contatore lo mette l’app.
+- `testata`: "FRIGO NEWS" per le notizie, "DAL FRIGO" per retro, duelli e giochi da riscoprire (colore verde #5b8a72), altrimenti il nome della rubrica.
+
+## Modello dei caroselli (benchmark del 27 dicembre)
+Notizia singola, modello flash, 6 slide (da 5 a 7):
+1. `piena`: copertina, `titolo` + `sotto` in 16 parole al massimo, con un numero o un contrasto.
+2. `flash`: il fatto più forte, non la premessa.
+3-4. `flash`: un solo elemento per slide. Numero (`numero`), citazione (`testo` tra “ ”, `chi` con nome, ruolo e testata) o contesto.
+5. `flash`: cosa cambia per chi gioca.
+6. `chiusa`.
+Ogni `flash` ha `titoletto` (5 parole al massimo), `testo` (30 parole al massimo, parole chiave tra `**`: l’app le colora) e `foto`.
+Citazioni solo se lette nella fonte, tradotte fedelmente. Se la notizia è una stima o una voce (`tipo_notizia` nella rubrica), una slide lo dice.
+Caption: prima riga che regge da sola, 2-3 paragrafi con il contesto, “Fonte: …”, “Manda questa #frigonews a chi…” con un riferimento da giocatori, 3 hashtag.
+Tema: a parità di peso, vince quello che tutti stanno guardando questa settimana.
+Prima di salvare: `node scripts/controlli.mjs` deve dire “Controlli superati”.
 
 ## File
-Salva in `edizioni/AAAA-MM-GG.json` e copia lo stesso contenuto in `edizioni/ultima.json` (è il file che legge il sito): `data`, `numero`, `rubriche[]` con `id`, `nome`, `colore`, `card[]`, `caption`, `hashtag[]` (massimo 5).
-Tipi di card: `piena` (titolo, sotto, foto), `apertura` (titolo, sotto, foto), `testo` (titolo facoltativo, testo, oppure numero/etichetta/testo, oppure titolo/fatti, foto), `lista` (titolo, voci), `domanda` (testo), `fonti` (fonti[] con nome e url). `**così**` è grassetto.
+Salva in `edizioni/AAAA-MM-GG.json` e copia lo stesso contenuto in `edizioni/ultima.json` (è il file che legge il sito): `data`, `numero`, `rubriche[]` con `id`, `nome`, `colore`, `card[]`, `caption`, `hashtag[]` (massimo 3).
+Tipi di card: `piena` (titolo, sotto, foto), `flash` (titoletto, numero o chi facoltativi, testo, foto), `chiusa` (posizione, domanda, fonti), `apertura` (titolo, sotto, foto), `testo` (titolo facoltativo, testo, oppure numero/etichetta/testo, oppure titolo/fatti, foto), `lista` (titolo, voci), `domanda` (testo), `fonti` (fonti[] con nome e url). `**così**` è grassetto.
 Aggiorna `storico.json` (rubriche, argomenti e tipi di attacco degli ultimi 14 giorni).
 Registra rubriche, fonti e card scartate in `registri/AAAA-MM-GG.md`.
 In modalità "bozza" l'edizione va su un ramo `bozza-AAAA-MM-GG` e aspetta l'ok di Luca prima di passare su `main`.
