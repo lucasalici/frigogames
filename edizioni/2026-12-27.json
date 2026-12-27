@@ -1,612 +1,612 @@
 {
-  "data": "2026-12-27",
-  "numero": "1",
-  "rubriche": [
+ "data": "2026-12-27",
+ "numero": "1",
+ "rubriche": [
+  {
+   "id": "prima",
+   "nome": "Prima pagina",
+   "colore": "#ea6358",
+   "card": [
     {
-      "id": "prima",
-      "nome": "Prima pagina",
-      "colore": "#ea6358",
-      "card": [
-        {
-          "tipo": "piena",
-          "titolo": "73 pagine di GoldenEye",
-          "sotto": "Confermato. Appunti, fax e mappe dal 1995 sono arrivati in anonimo alla Video Game History Foundation.",
-          "foto": {
-            "da": "cerca:Nintendo 64 cartridges|Nintendo 64 controller",
-            "file": "img/foto/2026-12-27/prima-1-9d9709.jpg",
-            "credito": "Evan-Amos · Public domain",
-            "pagina": "https://commons.wikimedia.org/wiki/File:N64-Game-Cartridge.jpg"
-          }
-        },
-        {
-          "tipo": "piena",
-          "titolo": "Switch 2, 87.138 in sette giorni",
-          "sotto": "Confermato. In Giappone dal 14 al 20 dicembre, secondo Famitsu. Dal lancio sono 6.935.745.",
-          "foto": {
-            "da": "cerca:Nintendo Switch 2 console|Nintendo Switch 2",
-            "file": "img/foto/2026-12-27/prima-2-4c3c36.jpg",
-            "credito": "Crisco 1492 · CC BY-SA 4.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_in_Docking_Console.jpg",
-            "intera": true
-          }
-        },
-        {
-          "tipo": "piena",
-          "titolo": "Saldi Steam fino al 4 gennaio",
-          "sotto": "Confermato. Si chiude alle 19 italiane. Per votare gli Steam Awards c'è tempo fino al 2.",
-          "foto": {
-            "da": "cerca:Steam Deck",
-            "file": "img/foto/2026-12-27/prima-3-4bf303.png",
-            "credito": "Liam Dawe/GamingOnLinux, PNG version by VulcanSphe · CC BY-SA 4.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Steam_Deck_(front).png",
-            "intera": true
-          }
-        },
-        {
-          "tipo": "piena",
-          "titolo": "Speedrun per beneficenza",
-          "sotto": "Confermato. Awesome Games Done Quick va in onda dal 3 al 10 gennaio da Atlanta, per la Prevent Cancer Foundation.",
-          "foto": {
-            "da": "cerca:Games Done Quick|speedrun marathon|retro gaming event players",
-            "file": "img/foto/2026-12-27/prima-4-bd948b.jpg",
-            "credito": "Gage Skidmore from Peoria, AZ, United States of Am · CC BY-SA 2.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Summer_Games_Done_Quick_attendees_(48149404692).jpg"
-          }
-        },
-        {
-          "tipo": "fonti",
-          "fonti": [
-            {
-              "nome": "Video Game History Foundation",
-              "url": "https://gamehistory.org/goldeneye-007/"
-            },
-            {
-              "nome": "Kotaku",
-              "url": "https://kotaku.com/newly-uncovered-design-documents-reveal-that-goldeneye-007s-original-pitch-was-a-virtua-cop-knock-off-2001013703"
-            },
-            {
-              "nome": "Gematsu (dati Famitsu)",
-              "url": "https://www.gematsu.com/2026/12/famitsu-sales-12-14-26-12-20-26"
-            },
-            {
-              "nome": "Nintendo Everything",
-              "url": "https://nintendoeverything.com/famitsu-sales-12-14-26-12-20-26-big-sales-for-nintendo-switch-2/"
-            },
-            {
-              "nome": "PC Gamer",
-              "url": "https://www.pcgamer.com/games/steam-winter-sale-2026-live/"
-            },
-            {
-              "nome": "Player One",
-              "url": "https://www.player.one/steam-winter-sale-2026-starts-december-17-discounts-steam-awards-voting-164873"
-            },
-            {
-              "nome": "Games Press",
-              "url": "https://www.gamespress.com/Games-Done-Quick-Reveals-Awesome-Games-Done-Quick-2027-Schedule-Ahead-"
-            },
-            {
-              "nome": "Shacknews",
-              "url": "https://www.shacknews.com/article/151410/agdq-2027-schedule-legend-of-zelda-ocarina-of-time"
-            }
-          ]
-        }
-      ],
-      "caption": "Quattro notizie da guardare: GoldenEye, Switch 2 in Giappone, i saldi Steam e una settimana di speedrun per beneficenza.",
-      "hashtag": [
-        "videogiochi",
-        "retrogaming",
-        "switch2",
-        "steam",
-        "frigogames"
-      ],
-      "testata": "PRIMA PAGINA"
+     "tipo": "piena",
+     "titolo": "73 pagine di GoldenEye",
+     "sotto": "Confermato. Appunti, fax e mappe dal 1995 sono arrivati in anonimo alla Video Game History Foundation.",
+     "foto": {
+      "da": "cerca:Nintendo 64 cartridges|Nintendo 64 controller",
+      "file": "img/foto/2026-12-27/prima-1-9d9709.jpg",
+      "credito": "Evan-Amos · Public domain",
+      "pagina": "https://commons.wikimedia.org/wiki/File:N64-Game-Cartridge.jpg"
+     }
     },
     {
-      "id": "news1",
-      "nome": "Frigo News",
-      "colore": "#ffbd59",
-      "card": [
-        {
-          "tipo": "apertura",
-          "titolo": "Monster Hunter Rise lascia Netflix",
-          "sotto": "il 29 dicembre, dopo cinque settimane",
-          "foto": {
-            "da": "cerca:playing game smartphone",
-            "file": "img/foto/2026-12-27/news1-1.jpg",
-            "credito": "Santeri Viinamäki · CC BY-SA 4.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Playing_with_smartphone.jpg"
-          }
-        },
-        {
-          "tipo": "testo",
-          "numero": "29",
-          "etichetta": "dicembre, ultimo giorno per giocarlo",
-          "testo": "**Confermato.** Era arrivato su Netflix il 24 novembre. In alcuni fusi orari la data indicata è il 30.",
-          "foto": {
-            "da": "cerca:Nintendo Switch handheld game",
-            "file": "img/foto/2026-12-27/news1-2-377b2c.jpg",
-            "credito": "Evan-Amos · Public domain",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg"
-          }
-        },
-        {
-          "tipo": "testo",
-          "numero": "20 milioni",
-          "etichetta": "di copie vendute nel mondo",
-          "testo": "Capcom ha annunciato il traguardo in ottobre. Il gioco è uscito nel 2021 su Switch ed è poi arrivato su PC, PlayStation e Xbox.",
-          "foto": {
-            "da": "cerca:Capcom headquarters|Capcom",
-            "file": "img/foto/2026-12-27/news1-3-15fa63.jpg",
-            "credito": "Tokumeigakarinoaoshima · CC0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:CAPCOM%E6%9C%AC%E7%A4%BE.jpg"
-          }
-        },
-        {
-          "tipo": "testo",
-          "titolo": "Da sapere",
-          "fatti": [
-            "Se ne va la versione per iOS e Android inclusa in Netflix",
-            "Le versioni per console e PC restano in vendita",
-            "Anche WWE 2K25 è segnato in uscita, ancora senza data"
-          ],
-          "foto": {
-            "da": "cerca:playing game smartphone",
-            "file": "img/foto/2026-12-27/news1-1.jpg",
-            "credito": "Santeri Viinamäki · CC BY-SA 4.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Playing_with_smartphone.jpg"
-          }
-        },
-        {
-          "tipo": "fonti",
-          "fonti": [
-            {
-              "nome": "RPG Site",
-              "url": "https://www.rpgsite.net/news/21999-monster-hunter-rise-netflix-delisting-date-mobile-iphone-android"
-            },
-            {
-              "nome": "Siliconera",
-              "url": "https://www.siliconera.com/monster-hunter-rise-mobile-leaving-netflix-games/"
-            },
-            {
-              "nome": "What's on Netflix",
-              "url": "https://www.whats-on-netflix.com/news/netflix-games/monster-hunter-rise-leaving-netflix-games-after-just-five-weeks-with-wwe-2k25-also-on-the-way-out/"
-            },
-            {
-              "nome": "Inven Global",
-              "url": "https://www.invenglobal.com/articles/26910/monster-hunter-rise-passes-20-millions-units-sold"
-            }
-          ]
-        }
-      ],
-      "caption": "Monster Hunter Rise lascia Netflix il 29 dicembre, cinque settimane dopo l'arrivo.",
-      "hashtag": [
-        "monsterhunter",
-        "netflixgames",
-        "mobilegaming",
-        "frigogames"
-      ],
-      "testata": "FRIGO NEWS"
+     "tipo": "piena",
+     "titolo": "Switch 2, 87.138 in sette giorni",
+     "sotto": "Confermato. In Giappone dal 14 al 20 dicembre, secondo Famitsu. Dal lancio sono 6.935.745.",
+     "foto": {
+      "da": "cerca:Nintendo Switch 2 console|Nintendo Switch 2",
+      "file": "img/foto/2026-12-27/prima-2-4c3c36.jpg",
+      "credito": "Crisco 1492 · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_in_Docking_Console.jpg",
+      "intera": true
+     }
     },
     {
-      "id": "news2",
-      "nome": "Frigo News",
-      "colore": "#ffbd59",
-      "card": [
-        {
-          "tipo": "apertura",
-          "titolo": "Nintendo sale al 70% di PUX",
-          "sotto": "e si porta in casa chi le testa il software",
-          "foto": {
-            "da": "cerca:Nintendo headquarters",
-            "file": "img/foto/2026-12-27/news2-1.jpg",
-            "credito": "Insightwm · CC BY-SA 4.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo_Headquarters_in_Kyoto.jpg"
-          }
-        },
-        {
-          "tipo": "testo",
-          "numero": "70%",
-          "etichetta": "di PUX in mano a Nintendo",
-          "testo": "**Confermato.** L'annuncio è del 24 dicembre. Prima Nintendo aveva il 49,22%. Il 30% resta a Panasonic.",
-          "foto": {
-            "da": "cerca:Nintendo building Japan|Nintendo store Tokyo",
-            "file": "img/foto/2026-12-27/news2-2-38580c.jpg",
-            "credito": "Nagomijirap · CC BY-SA 4.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo_Museum_Entrance.jpg"
-          }
-        },
-        {
-          "tipo": "testo",
-          "numero": "210 milioni",
-          "etichetta": "di yen per le quote di Morpho",
-          "testo": "Sono 374 azioni. La chiusura è prevista il 1° aprile 2027, salvo le consuete condizioni.",
-          "foto": {
-            "da": "cerca:Japanese yen banknotes",
-            "file": "img/foto/2026-12-27/news2-3-0ade7f.jpg",
-            "credito": "National Museum of American History · Public domain",
-            "pagina": "https://commons.wikimedia.org/wiki/File:JAPAN-10-Constitutional_Monarchy-One_Yen_(1873).jpg"
-          }
-        },
-        {
-          "tipo": "testo",
-          "titolo": "Chi è PUX",
-          "fatti": [
-            "Società di Osaka nata il 2 aprile 2012",
-            "Nintendo ci era entrata nel 2013 con il 27%",
-            "Lavora su riconoscimento delle immagini, sistemi di sviluppo e test del software"
-          ],
-          "foto": {
-            "da": "cerca:Osaka skyline",
-            "file": "img/foto/2026-12-27/news2-4-3b4bac.jpg",
-            "credito": "Martin Falbisoner · CC BY-SA 4.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_Outer_Moat_and_Osaka_Business_Park,_November_2016.jpg"
-          }
-        },
-        {
-          "tipo": "fonti",
-          "fonti": [
-            {
-              "nome": "Nintendo",
-              "url": "https://www.nintendo.co.jp/corporate/release/en/2026/261224.html"
-            },
-            {
-              "nome": "Gematsu",
-              "url": "https://www.gematsu.com/2026/12/nintendo-acquires-pux-corporation"
-            },
-            {
-              "nome": "The Escapist",
-              "url": "https://www.escapistmagazine.com/nintendo-buys-morphos-pux-stake-taking-70-of-the-firm-that-builds-its-dev-systems/"
-            }
-          ]
-        }
-      ],
-      "caption": "Nintendo sale al 70% di PUX, studio di Osaka che la aiuta a sviluppare e testare.",
-      "hashtag": [
-        "nintendo",
-        "industria",
-        "videogiochi",
-        "frigogames"
-      ],
-      "testata": "FRIGO NEWS"
+     "tipo": "piena",
+     "titolo": "Saldi Steam fino al 4 gennaio",
+     "sotto": "Confermato. Si chiude alle 19 italiane. Per votare gli Steam Awards c'è tempo fino al 2.",
+     "foto": {
+      "da": "cerca:Steam Deck",
+      "file": "img/foto/2026-12-27/prima-3-4bf303.png",
+      "credito": "Liam Dawe/GamingOnLinux, PNG version by VulcanSphe · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Steam_Deck_(front).png",
+      "intera": true
+     }
     },
     {
-      "id": "news3",
-      "nome": "Frigo News",
-      "colore": "#ffbd59",
-      "card": [
-        {
-          "tipo": "apertura",
-          "titolo": "Roblox pagherà 75 milioni al Texas",
-          "sotto": "per la causa sulla sicurezza dei minori",
-          "foto": {
-            "da": "cerca:Texas State Capitol Austin",
-            "file": "img/foto/2026-12-27/news3-1.jpg",
-            "credito": "LoneStarMike · CC BY 3.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:TexasStateCapitol-2010-01.JPG"
-          }
-        },
-        {
-          "tipo": "testo",
-          "numero": "75 milioni",
-          "etichetta": "di dollari da Roblox al Texas",
-          "testo": "**Confermato.** L'annuncio è del 23 dicembre, la causa di novembre 2025. Roblox non ammette responsabilità.",
-          "foto": {
-            "da": "cerca:Texas Capitol rotunda|Texas Capitol",
-            "file": "img/foto/2026-12-27/news3-2-41b3d8.jpg",
-            "credito": "Farragutful · CC BY-SA 4.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:2025_Texas_State_Capitol_Rotunda_floor.jpg"
-          }
-        },
-        {
-          "tipo": "testo",
-          "numero": "13 anni",
-          "etichetta": "sotto, limiti di tempo già attivi",
-          "testo": "Il tempo di schermo avrà un tetto impostato in partenza. Arrivano anche verifiche dell'età più severe e più controlli per i genitori.",
-          "foto": {
-            "da": "cerca:tablet computer on table",
-            "file": "img/foto/2026-12-27/news3-3-9af5b4.jpg",
-            "credito": "KK IN HK · CC BY-SA 4.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Tablet_computer.jpg"
-          }
-        },
-        {
-          "tipo": "testo",
-          "titolo": "Cosa cambia",
-          "fatti": [
-            "Limiti ai contatti tra adulti e bambini",
-            "Avvisi ai genitori sulle interazioni potenzialmente pericolose",
-            "Verifiche indipendenti sul rispetto dell'accordo"
-          ],
-          "foto": {
-            "da": "cerca:computer keyboard hands typing",
-            "file": "img/foto/2026-12-27/news3-4-478978.jpg",
-            "credito": "Colin · CC BY-SA 4.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Backlit_keyboard.jpg"
-          }
-        },
-        {
-          "tipo": "fonti",
-          "fonti": [
-            {
-              "nome": "Procura generale del Texas",
-              "url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-paxton-secures-75-million-settlement-roblox-protect-children-online-exploitation"
-            },
-            {
-              "nome": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit/"
-            },
-            {
-              "nome": "Inven Global",
-              "url": "https://www.invenglobal.com/articles/30427/roblox-to-pay-texas-75-million-to-settle-child-safety-lawsuit"
-            }
-          ]
-        }
-      ],
-      "caption": "Roblox e Texas, accordo da 75 milioni di dollari sulla sicurezza dei minori.",
-      "hashtag": [
-        "roblox",
-        "sicurezzaonline",
-        "videogiochi",
-        "frigogames"
-      ],
-      "testata": "FRIGO NEWS"
+     "tipo": "piena",
+     "titolo": "Speedrun per beneficenza",
+     "sotto": "Confermato. Awesome Games Done Quick va in onda dal 3 al 10 gennaio da Atlanta, per la Prevent Cancer Foundation.",
+     "foto": {
+      "da": "cerca:Games Done Quick|speedrun marathon|retro gaming event players",
+      "file": "img/foto/2026-12-27/prima-4-bd948b.jpg",
+      "credito": "Gage Skidmore from Peoria, AZ, United States of Am · CC BY-SA 2.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Summer_Games_Done_Quick_attendees_(48149404692).jpg"
+     }
     },
     {
-      "id": "uscite",
-      "nome": "Box uscite",
-      "colore": "#ffbd59",
-      "card": [
-        {
-          "tipo": "apertura",
-          "titolo": "Le uscite della settimana",
-          "sotto": "da lunedì 28 a giovedì 31 dicembre",
-          "foto": {
-            "da": "cerca:gaming keyboard mouse",
-            "file": "img/foto/2026-12-27/uscite-1.jpg",
-            "credito": "Jean-Marc Trappler · CC BY-SA 4.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Xbox_One_gamepads,_gaming_keyboard_and_mouse.jpg"
-          }
-        },
-        {
-          "tipo": "lista",
-          "titolo": "Questa settimana",
-          "voci": [
-            [
-              "Borrowed Glow",
-              "lun 28 · PC, Mac, Linux"
-            ],
-            [
-              "Overbooked",
-              "mar 29 · PC"
-            ]
-          ],
-          "foto": {
-            "da": "cerca:gaming computer setup",
-            "file": "img/foto/2026-12-27/uscite-2-87faab.jpg",
-            "credito": "Brian Wong · CC BY-SA 2.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Gaming_PC-Setup_-_Astaroth-_The_Completed_System.jpg"
-          }
-        },
-        {
-          "tipo": "lista",
-          "titolo": "Fine anno",
-          "voci": [
-            [
-              "Epic Car Factory 2",
-              "gio 31 · PC, accesso anticipato"
-            ],
-            [
-              "Touhou Niku Danmaku",
-              "gio 31 (Giappone) · PC"
-            ]
-          ],
-          "foto": {
-            "da": "cerca:arcade joystick buttons",
-            "file": "img/foto/2026-12-27/uscite-3-571adb.jpg",
-            "credito": "bucklava · CC BY 2.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Joystick_Maquina_Arcade.jpg"
-          }
-        },
-        {
-          "tipo": "fonti",
-          "fonti": [
-            {
-              "nome": "Steam: Borrowed Glow",
-              "url": "https://store.steampowered.com/app/5783710/Borrowed_Glow"
-            },
-            {
-              "nome": "Steam: Overbooked",
-              "url": "https://store.steampowered.com/app/4482970"
-            },
-            {
-              "nome": "Steam: Epic Car Factory 2",
-              "url": "https://store.steampowered.com/app/4503200/Epic_Car_Factory_2/"
-            },
-            {
-              "nome": "AREA-ZERO",
-              "url": "https://area-zero.net/product/ndm/en.html"
-            }
-          ],
-          "foto": {
-            "da": "cerca:gaming keyboard mouse",
-            "file": "img/foto/2026-12-27/uscite-1.jpg",
-            "credito": "Jean-Marc Trappler · CC BY-SA 4.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Xbox_One_gamepads,_gaming_keyboard_and_mouse.jpg"
-          }
-        }
-      ],
-      "caption": "Settimana corta di uscite. Un mistero in un palazzo cinese degli anni Novanta, un panda rosso alla reception, fabbriche d'auto e botte tra personaggi di Touhou.",
-      "hashtag": [
-        "indiegame",
-        "uscite",
-        "pcgaming",
-        "frigogames"
-      ],
-      "testata": "BOX USCITE"
-    },
-    {
-      "id": "giappone",
-      "nome": "Lettera dal Giappone",
-      "colore": "#5b8a72",
-      "card": [
-        {
-          "tipo": "apertura",
-          "titolo": "Caro 2027",
-          "sotto": "182 autori giapponesi scrivono a Famitsu",
-          "foto": {
-            "da": "cerca:Akihabara street",
-            "file": "img/foto/2026-12-27/giappone-1.jpg",
-            "credito": "othree · CC BY 2.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Akihabara_TX_street,_view_from_Akihabara_Washington_Hotel_(2017-06-29_19.00.53_by_othree).jpg"
-          }
-        },
-        {
-          "tipo": "testo",
-          "titolo": "Caro 2027",
-          "testo": "**Confermato.** Come ogni fine anno, la rivista Famitsu ha chiesto agli autori giapponesi che cosa si aspettano dai prossimi mesi. Hanno risposto in 182.",
-          "foto": {
-            "da": "cerca:Tokyo Game Show",
-            "file": "img/foto/2026-12-27/giappone-2.jpg",
-            "credito": "No machine-readable author provided. Calton assume · CC BY-SA 3.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Sega_booth,_Tokyo_Game_Show_20040926b.jpg"
-          }
-        },
-        {
-          "tipo": "testo",
-          "titolo": "Chi promette",
-          "testo": "Tai Yasue di Square Enix dice che il 2027 sarà l'anno in cui finiranno lo sviluppo di Kingdom Hearts IV. Katsura Hashino di Atlus lavora a un nuovo GdR, ancora lontano. Takuma Endou di ACQUIRE ha una parola sola, rinascita, e pensa ai vecchi titoli dello studio.",
-          "foto": {
-            "da": "cerca:Shibuya night|Tokyo neon",
-            "file": "img/foto/2026-12-27/giappone-3-fd2f65.jpg",
-            "credito": "Benh LIEU SONG (Flickr) · CC BY-SA 2.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg"
-          }
-        },
-        {
-          "tipo": "testo",
-          "titolo": "Gli anniversari",
-          "testo": "Il 2027 porta i 40 anni di Final Fantasy. La serie Atelier ne compie 30, come il team Omega Force. Preparate lo spazio sugli scaffali (e un po' di pazienza).",
-          "foto": {
-            "da": "cerca:Square Enix",
-            "file": "img/foto/2026-12-27/giappone-4-c5ac72.jpg",
-            "credito": "Wirtz · CC BY-SA 3.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Square_Enix_HQ_(Shinjuku_Eastside_Square).jpg"
-          }
-        },
-        {
-          "tipo": "fonti",
-          "fonti": [
-            {
-              "nome": "Gematsu",
-              "url": "https://www.gematsu.com/2026/12/japanese-game-creators-discuss-2027-ambitions"
-            },
-            {
-              "nome": "Gaming Route",
-              "url": "https://gamingroute.com/gaming-news-today-december-26-2026/"
-            }
-          ],
-          "foto": {
-            "da": "cerca:Japanese video game store",
-            "file": "img/foto/2026-12-27/giappone-5-a33972.jpg",
-            "credito": "Ominae · CC BY-SA 4.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Retro_Game_Camp_Satellite_Store_Entrance.jpg"
-          }
-        }
-      ],
-      "caption": "182 autori giapponesi raccontano il loro 2027 a Famitsu.",
-      "hashtag": [
-        "famitsu",
-        "jrpg",
-        "kingdomhearts",
-        "frigogames"
-      ],
-      "testata": "LETTERA DAL GIAPPONE"
-    },
-    {
-      "id": "italy",
-      "nome": "Made in Italy",
-      "colore": "#5b8a72",
-      "card": [
-        {
-          "tipo": "apertura",
-          "titolo": "Quanti fanno giochi in Italia",
-          "sotto": "e a che punto sono gli studi",
-          "foto": {
-            "da": "cerca:Milan Games Week",
-            "file": "img/foto/2026-12-27/italy-1.jpg",
-            "credito": "Iodaviron · Public domain",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Milan_Games_Week_2015_IMG.jpg"
-          }
-        },
-        {
-          "tipo": "testo",
-          "titolo": "Un catalogo",
-          "testo": "**Confermato.** C'è un posto dove cercare i videogiochi fatti in Italia. Si chiama Games in Italy, lo cura l'associazione di categoria IIDEA ed è diventato un database di studi e titoli.",
-          "foto": {
-            "da": "cerca:Milan Duomo square",
-            "file": "img/foto/2026-12-27/italy-2-8dda67.jpg",
-            "credito": "Steffen Schmitz · CC BY-SA 4.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Milano,_Duomo_with_Milan_Cathedral_and_Galleria_Vittorio_Emanuele_II,_2016.jpg"
-          }
-        },
-        {
-          "tipo": "testo",
-          "titolo": "I numeri",
-          "testo": "A fine novembre la promozione Steam di Games in Italy raccoglieva oltre 900 giochi e contenuti aggiuntivi italiani. Secondo il censimento IIDEA del 2025, il 42% del fatturato degli studi arriva dall'Europa, il 37% dal Nord America e il 12% dall'Italia.",
-          "foto": {
-            "da": "cerca:gaming computer setup",
-            "file": "img/foto/2026-12-27/uscite-2-87faab.jpg",
-            "credito": "Brian Wong · CC BY-SA 2.0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Gaming_PC-Setup_-_Astaroth-_The_Completed_System.jpg"
-          }
-        },
-        {
-          "tipo": "testo",
-          "titolo": "Da dove partire",
-          "testo": "Tra i nomi grandi c'è Ubisoft Milan, che ha lavorato con Montpellier a Rayman Legends Retold. Poi ci sono gli studi piccoli, quelli che in quel catalogo si trovano scorrendo con calma.",
-          "foto": {
-            "da": "cerca:Milano skyline",
-            "file": "img/foto/2026-12-27/italy-4-b958e8.jpg",
-            "credito": "Michael Raimondo 02 · CC0",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Skyline_di_Milano,_visto_dal_tetto_della_stazione_centrale.jpg"
-          }
-        },
-        {
-          "tipo": "fonti",
-          "fonti": [
-            {
-              "nome": "IIDEA",
-              "url": "https://iideassociation.com/videogiochi-iidea-porta-il-made-in-italy-a-milan-games-weekcartoomics-2026/"
-            },
-            {
-              "nome": "Vgmag",
-              "url": "https://www.vgmag.it/455606/milan-games-week-2026-iidea-celebra-il-made-in-italy-oltre-900-giochi-su-steam-sconti-e-tante-novita-in-anteprima/"
-            },
-            {
-              "nome": "Multiplayer.it",
-              "url": "https://multiplayer.it/articoli/i-migliori-indie-italiani-alla-milan-games-week.html"
-            },
-            {
-              "nome": "Games in Italy",
-              "url": "https://www.gamesinitaly.it"
-            }
-          ],
-          "foto": {
-            "da": "cerca:Milan Games Week",
-            "file": "img/foto/2026-12-27/italy-1.jpg",
-            "credito": "Iodaviron · Public domain",
-            "pagina": "https://commons.wikimedia.org/wiki/File:Milan_Games_Week_2015_IMG.jpg"
-          }
-        }
-      ],
-      "caption": "Dove cercare i videogiochi italiani, con qualche numero sugli studi.",
-      "hashtag": [
-        "gamesinitaly",
-        "madeinitaly",
-        "indiegame",
-        "frigogames"
-      ],
-      "testata": "MADE IN ITALY"
+     "tipo": "fonti",
+     "fonti": [
+      {
+       "nome": "Video Game History Foundation",
+       "url": "https://gamehistory.org/goldeneye-007/"
+      },
+      {
+       "nome": "Kotaku",
+       "url": "https://kotaku.com/newly-uncovered-design-documents-reveal-that-goldeneye-007s-original-pitch-was-a-virtua-cop-knock-off-2001013703"
+      },
+      {
+       "nome": "Gematsu (dati Famitsu)",
+       "url": "https://www.gematsu.com/2026/12/famitsu-sales-12-14-26-12-20-26"
+      },
+      {
+       "nome": "Nintendo Everything",
+       "url": "https://nintendoeverything.com/famitsu-sales-12-14-26-12-20-26-big-sales-for-nintendo-switch-2/"
+      },
+      {
+       "nome": "PC Gamer",
+       "url": "https://www.pcgamer.com/games/steam-winter-sale-2026-live/"
+      },
+      {
+       "nome": "Player One",
+       "url": "https://www.player.one/steam-winter-sale-2026-starts-december-17-discounts-steam-awards-voting-164873"
+      },
+      {
+       "nome": "Games Press",
+       "url": "https://www.gamespress.com/Games-Done-Quick-Reveals-Awesome-Games-Done-Quick-2027-Schedule-Ahead-"
+      },
+      {
+       "nome": "Shacknews",
+       "url": "https://www.shacknews.com/article/151410/agdq-2027-schedule-legend-of-zelda-ocarina-of-time"
+      }
+     ]
     }
-  ]
+   ],
+   "caption": "Quattro notizie da guardare: GoldenEye, Switch 2 in Giappone, i saldi Steam e una settimana di speedrun per beneficenza.",
+   "hashtag": [
+    "videogiochi",
+    "retrogaming",
+    "switch2",
+    "steam",
+    "frigogames"
+   ],
+   "testata": "PRIMA PAGINA"
+  },
+  {
+   "id": "news1",
+   "nome": "Frigo News",
+   "colore": "#ffbd59",
+   "card": [
+    {
+     "tipo": "apertura",
+     "titolo": "Monster Hunter Rise lascia Netflix",
+     "sotto": "il 29 dicembre, dopo cinque settimane",
+     "foto": {
+      "da": "cerca:playing game smartphone",
+      "file": "img/foto/2026-12-27/news1-1.jpg",
+      "credito": "Santeri Viinamäki · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Playing_with_smartphone.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "29",
+     "etichetta": "dicembre, ultimo giorno per giocarlo",
+     "testo": "**Confermato.** Era arrivato su Netflix il 24 novembre. In alcuni fusi orari la data indicata è il 30.",
+     "foto": {
+      "da": "cerca:Nintendo Switch handheld game",
+      "file": "img/foto/2026-12-27/news1-2-377b2c.jpg",
+      "credito": "Evan-Amos · Public domain",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "20 milioni",
+     "etichetta": "di copie vendute nel mondo",
+     "testo": "Capcom ha annunciato il traguardo in ottobre. Il gioco è uscito nel 2021 su Switch ed è poi arrivato su PC, PlayStation e Xbox.",
+     "foto": {
+      "da": "cerca:Capcom headquarters|Capcom",
+      "file": "img/foto/2026-12-27/news1-3-15fa63.jpg",
+      "credito": "Tokumeigakarinoaoshima · CC0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:CAPCOM%E6%9C%AC%E7%A4%BE.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Da sapere",
+     "fatti": [
+      "Se ne va la versione per iOS e Android inclusa in Netflix",
+      "Le versioni per console e PC restano in vendita",
+      "Anche WWE 2K25 è segnato in uscita, ancora senza data"
+     ],
+     "foto": {
+      "da": "cerca:playing game smartphone",
+      "file": "img/foto/2026-12-27/news1-1.jpg",
+      "credito": "Santeri Viinamäki · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Playing_with_smartphone.jpg"
+     }
+    },
+    {
+     "tipo": "fonti",
+     "fonti": [
+      {
+       "nome": "RPG Site",
+       "url": "https://www.rpgsite.net/news/21999-monster-hunter-rise-netflix-delisting-date-mobile-iphone-android"
+      },
+      {
+       "nome": "Siliconera",
+       "url": "https://www.siliconera.com/monster-hunter-rise-mobile-leaving-netflix-games/"
+      },
+      {
+       "nome": "What's on Netflix",
+       "url": "https://www.whats-on-netflix.com/news/netflix-games/monster-hunter-rise-leaving-netflix-games-after-just-five-weeks-with-wwe-2k25-also-on-the-way-out/"
+      },
+      {
+       "nome": "Inven Global",
+       "url": "https://www.invenglobal.com/articles/26910/monster-hunter-rise-passes-20-millions-units-sold"
+      }
+     ]
+    }
+   ],
+   "caption": "Monster Hunter Rise lascia Netflix il 29 dicembre, cinque settimane dopo l'arrivo.",
+   "hashtag": [
+    "monsterhunter",
+    "netflixgames",
+    "mobilegaming",
+    "frigogames"
+   ],
+   "testata": "FRIGO NEWS"
+  },
+  {
+   "id": "news2",
+   "nome": "Frigo News",
+   "colore": "#ffbd59",
+   "card": [
+    {
+     "tipo": "apertura",
+     "titolo": "Nintendo sale al 70% di PUX",
+     "sotto": "e si porta in casa chi le testa il software",
+     "foto": {
+      "da": "cerca:Nintendo headquarters",
+      "file": "img/foto/2026-12-27/news2-1.jpg",
+      "credito": "Insightwm · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo_Headquarters_in_Kyoto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "70%",
+     "etichetta": "di PUX in mano a Nintendo",
+     "testo": "**Confermato.** L'annuncio è del 24 dicembre. Prima Nintendo aveva il 49,22%. Il 30% resta a Panasonic.",
+     "foto": {
+      "da": "cerca:Nintendo building Japan|Nintendo store Tokyo",
+      "file": "img/foto/2026-12-27/news2-2-38580c.jpg",
+      "credito": "Nagomijirap · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Nintendo_Museum_Entrance.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "210 milioni",
+     "etichetta": "di yen per le quote di Morpho",
+     "testo": "Sono 374 azioni. La chiusura è prevista il 1° aprile 2027, salvo le consuete condizioni.",
+     "foto": {
+      "da": "cerca:Japanese yen banknotes",
+      "file": "img/foto/2026-12-27/news2-3-0ade7f.jpg",
+      "credito": "National Museum of American History · Public domain",
+      "pagina": "https://commons.wikimedia.org/wiki/File:JAPAN-10-Constitutional_Monarchy-One_Yen_(1873).jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Chi è PUX",
+     "fatti": [
+      "Società di Osaka nata il 2 aprile 2012",
+      "Nintendo ci era entrata nel 2013 con il 27%",
+      "Lavora su riconoscimento delle immagini, sistemi di sviluppo e test del software"
+     ],
+     "foto": {
+      "da": "cerca:Osaka skyline",
+      "file": "img/foto/2026-12-27/news2-4-3b4bac.jpg",
+      "credito": "Martin Falbisoner · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_Outer_Moat_and_Osaka_Business_Park,_November_2016.jpg"
+     }
+    },
+    {
+     "tipo": "fonti",
+     "fonti": [
+      {
+       "nome": "Nintendo",
+       "url": "https://www.nintendo.co.jp/corporate/release/en/2026/261224.html"
+      },
+      {
+       "nome": "Gematsu",
+       "url": "https://www.gematsu.com/2026/12/nintendo-acquires-pux-corporation"
+      },
+      {
+       "nome": "The Escapist",
+       "url": "https://www.escapistmagazine.com/nintendo-buys-morphos-pux-stake-taking-70-of-the-firm-that-builds-its-dev-systems/"
+      }
+     ]
+    }
+   ],
+   "caption": "Nintendo sale al 70% di PUX, studio di Osaka che la aiuta a sviluppare e testare.",
+   "hashtag": [
+    "nintendo",
+    "industria",
+    "videogiochi",
+    "frigogames"
+   ],
+   "testata": "FRIGO NEWS"
+  },
+  {
+   "id": "news3",
+   "nome": "Frigo News",
+   "colore": "#ffbd59",
+   "card": [
+    {
+     "tipo": "apertura",
+     "titolo": "Roblox pagherà 75 milioni al Texas",
+     "sotto": "per la causa sulla sicurezza dei minori",
+     "foto": {
+      "da": "cerca:Texas State Capitol Austin",
+      "file": "img/foto/2026-12-27/news3-1.jpg",
+      "credito": "LoneStarMike · CC BY 3.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:TexasStateCapitol-2010-01.JPG"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "75 milioni",
+     "etichetta": "di dollari da Roblox al Texas",
+     "testo": "**Confermato.** L'annuncio è del 23 dicembre, la causa di novembre 2025. Roblox non ammette responsabilità.",
+     "foto": {
+      "da": "cerca:Texas Capitol rotunda|Texas Capitol",
+      "file": "img/foto/2026-12-27/news3-2-41b3d8.jpg",
+      "credito": "Farragutful · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:2025_Texas_State_Capitol_Rotunda_floor.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "13 anni",
+     "etichetta": "sotto, limiti di tempo già attivi",
+     "testo": "Il tempo di schermo avrà un tetto impostato in partenza. Arrivano anche verifiche dell'età più severe e più controlli per i genitori.",
+     "foto": {
+      "da": "cerca:tablet computer on table",
+      "file": "img/foto/2026-12-27/news3-3-9af5b4.jpg",
+      "credito": "KK IN HK · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Tablet_computer.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Cosa cambia",
+     "fatti": [
+      "Limiti ai contatti tra adulti e bambini",
+      "Avvisi ai genitori sulle interazioni potenzialmente pericolose",
+      "Verifiche indipendenti sul rispetto dell'accordo"
+     ],
+     "foto": {
+      "da": "cerca:computer keyboard hands typing",
+      "file": "img/foto/2026-12-27/news3-4-478978.jpg",
+      "credito": "Colin · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Backlit_keyboard.jpg"
+     }
+    },
+    {
+     "tipo": "fonti",
+     "fonti": [
+      {
+       "nome": "Procura generale del Texas",
+       "url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-paxton-secures-75-million-settlement-roblox-protect-children-online-exploitation"
+      },
+      {
+       "nome": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit/"
+      },
+      {
+       "nome": "Inven Global",
+       "url": "https://www.invenglobal.com/articles/30427/roblox-to-pay-texas-75-million-to-settle-child-safety-lawsuit"
+      }
+     ]
+    }
+   ],
+   "caption": "Roblox e Texas, accordo da 75 milioni di dollari sulla sicurezza dei minori.",
+   "hashtag": [
+    "roblox",
+    "sicurezzaonline",
+    "videogiochi",
+    "frigogames"
+   ],
+   "testata": "FRIGO NEWS"
+  },
+  {
+   "id": "uscite",
+   "nome": "Box uscite",
+   "colore": "#ffbd59",
+   "card": [
+    {
+     "tipo": "apertura",
+     "titolo": "Le uscite della settimana",
+     "sotto": "da lunedì 28 a giovedì 31 dicembre",
+     "foto": {
+      "da": "cerca:gaming keyboard mouse",
+      "file": "img/foto/2026-12-27/uscite-1.jpg",
+      "credito": "Jean-Marc Trappler · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Xbox_One_gamepads,_gaming_keyboard_and_mouse.jpg"
+     }
+    },
+    {
+     "tipo": "lista",
+     "titolo": "Questa settimana",
+     "voci": [
+      [
+       "Borrowed Glow",
+       "lun 28 · PC, Mac, Linux"
+      ],
+      [
+       "Overbooked",
+       "mar 29 · PC"
+      ]
+     ],
+     "foto": {
+      "da": "cerca:gaming computer setup",
+      "file": "img/foto/2026-12-27/uscite-2-87faab.jpg",
+      "credito": "Brian Wong · CC BY-SA 2.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Gaming_PC-Setup_-_Astaroth-_The_Completed_System.jpg"
+     }
+    },
+    {
+     "tipo": "lista",
+     "titolo": "Fine anno",
+     "voci": [
+      [
+       "Epic Car Factory 2",
+       "gio 31 · PC, accesso anticipato"
+      ],
+      [
+       "Touhou Niku Danmaku",
+       "gio 31 (Giappone) · PC"
+      ]
+     ],
+     "foto": {
+      "da": "cerca:arcade joystick buttons",
+      "file": "img/foto/2026-12-27/uscite-3-571adb.jpg",
+      "credito": "bucklava · CC BY 2.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Joystick_Maquina_Arcade.jpg"
+     }
+    },
+    {
+     "tipo": "fonti",
+     "fonti": [
+      {
+       "nome": "Steam: Borrowed Glow",
+       "url": "https://store.steampowered.com/app/5783710/Borrowed_Glow"
+      },
+      {
+       "nome": "Steam: Overbooked",
+       "url": "https://store.steampowered.com/app/4482970"
+      },
+      {
+       "nome": "Steam: Epic Car Factory 2",
+       "url": "https://store.steampowered.com/app/4503200/Epic_Car_Factory_2/"
+      },
+      {
+       "nome": "AREA-ZERO",
+       "url": "https://area-zero.net/product/ndm/en.html"
+      }
+     ],
+     "foto": {
+      "da": "cerca:gaming keyboard mouse",
+      "file": "img/foto/2026-12-27/uscite-1.jpg",
+      "credito": "Jean-Marc Trappler · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Xbox_One_gamepads,_gaming_keyboard_and_mouse.jpg"
+     }
+    }
+   ],
+   "caption": "Settimana corta di uscite. Un mistero in un palazzo cinese degli anni Novanta, un panda rosso alla reception, fabbriche d'auto e botte tra personaggi di Touhou.",
+   "hashtag": [
+    "indiegame",
+    "uscite",
+    "pcgaming",
+    "frigogames"
+   ],
+   "testata": "BOX USCITE"
+  },
+  {
+   "id": "giappone",
+   "nome": "Lettera dal Giappone",
+   "colore": "#5b8a72",
+   "card": [
+    {
+     "tipo": "apertura",
+     "titolo": "Caro 2027",
+     "sotto": "182 autori giapponesi scrivono a Famitsu",
+     "foto": {
+      "da": "cerca:Akihabara street",
+      "file": "img/foto/2026-12-27/giappone-1.jpg",
+      "credito": "othree · CC BY 2.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Akihabara_TX_street,_view_from_Akihabara_Washington_Hotel_(2017-06-29_19.00.53_by_othree).jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Caro 2027",
+     "testo": "**Confermato.** Come ogni fine anno, la rivista Famitsu ha chiesto agli autori giapponesi che cosa si aspettano dai prossimi mesi. Hanno risposto in 182.",
+     "foto": {
+      "da": "cerca:Tokyo Game Show",
+      "file": "img/foto/2026-12-27/giappone-2.jpg",
+      "credito": "No machine-readable author provided. Calton assume · CC BY-SA 3.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Sega_booth,_Tokyo_Game_Show_20040926b.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Chi promette",
+     "testo": "Tai Yasue di Square Enix dice che il 2027 sarà l'anno in cui finiranno lo sviluppo di Kingdom Hearts IV. Katsura Hashino di Atlus lavora a un nuovo GdR, ancora lontano. Takuma Endou di ACQUIRE ha una parola sola, rinascita, e pensa ai vecchi titoli dello studio.",
+     "foto": {
+      "da": "cerca:Shibuya night|Tokyo neon",
+      "file": "img/foto/2026-12-27/giappone-3-fd2f65.jpg",
+      "credito": "Benh LIEU SONG (Flickr) · CC BY-SA 2.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Gli anniversari",
+     "testo": "Il 2027 porta i 40 anni di Final Fantasy. La serie Atelier ne compie 30, come il team Omega Force. Preparate lo spazio sugli scaffali (e un po' di pazienza).",
+     "foto": {
+      "da": "cerca:Square Enix",
+      "file": "img/foto/2026-12-27/giappone-4-c5ac72.jpg",
+      "credito": "Wirtz · CC BY-SA 3.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Square_Enix_HQ_(Shinjuku_Eastside_Square).jpg"
+     }
+    },
+    {
+     "tipo": "fonti",
+     "fonti": [
+      {
+       "nome": "Gematsu",
+       "url": "https://www.gematsu.com/2026/12/japanese-game-creators-discuss-2027-ambitions"
+      },
+      {
+       "nome": "Gaming Route",
+       "url": "https://gamingroute.com/gaming-news-today-december-26-2026/"
+      }
+     ],
+     "foto": {
+      "da": "cerca:Japanese video game store",
+      "file": "img/foto/2026-12-27/giappone-5-a33972.jpg",
+      "credito": "Ominae · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Retro_Game_Camp_Satellite_Store_Entrance.jpg"
+     }
+    }
+   ],
+   "caption": "182 autori giapponesi raccontano il loro 2027 a Famitsu.",
+   "hashtag": [
+    "famitsu",
+    "jrpg",
+    "kingdomhearts",
+    "frigogames"
+   ],
+   "testata": "LETTERA DAL GIAPPONE"
+  },
+  {
+   "id": "italy",
+   "nome": "Made in Italy",
+   "colore": "#5b8a72",
+   "card": [
+    {
+     "tipo": "apertura",
+     "titolo": "Quanti fanno giochi in Italia",
+     "sotto": "e a che punto sono gli studi",
+     "foto": {
+      "da": "cerca:Milan Games Week",
+      "file": "img/foto/2026-12-27/italy-1.jpg",
+      "credito": "Iodaviron · Public domain",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Milan_Games_Week_2015_IMG.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Un catalogo",
+     "testo": "**Confermato.** C'è un posto dove cercare i videogiochi fatti in Italia. Si chiama Games in Italy, lo cura l'associazione di categoria IIDEA ed è diventato un database di studi e titoli.",
+     "foto": {
+      "da": "cerca:Milan Duomo square",
+      "file": "img/foto/2026-12-27/italy-2-8dda67.jpg",
+      "credito": "Steffen Schmitz · CC BY-SA 4.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Milano,_Duomo_with_Milan_Cathedral_and_Galleria_Vittorio_Emanuele_II,_2016.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "I numeri",
+     "testo": "A fine novembre la promozione Steam di Games in Italy raccoglieva oltre 900 giochi e contenuti aggiuntivi italiani. Secondo il censimento IIDEA del 2025, il 42% del fatturato degli studi arriva dall'Europa, il 37% dal Nord America e il 12% dall'Italia.",
+     "foto": {
+      "da": "cerca:gaming computer setup",
+      "file": "img/foto/2026-12-27/uscite-2-87faab.jpg",
+      "credito": "Brian Wong · CC BY-SA 2.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Gaming_PC-Setup_-_Astaroth-_The_Completed_System.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Da dove partire",
+     "testo": "Tra i nomi grandi c'è Ubisoft Milan, che ha lavorato con Montpellier a Rayman Legends Retold. Poi ci sono gli studi piccoli, quelli che in quel catalogo si trovano scorrendo con calma.",
+     "foto": {
+      "da": "cerca:Milano skyline",
+      "file": "img/foto/2026-12-27/italy-4-b958e8.jpg",
+      "credito": "Michael Raimondo 02 · CC0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Skyline_di_Milano,_visto_dal_tetto_della_stazione_centrale.jpg"
+     }
+    },
+    {
+     "tipo": "fonti",
+     "fonti": [
+      {
+       "nome": "IIDEA",
+       "url": "https://iideassociation.com/videogiochi-iidea-porta-il-made-in-italy-a-milan-games-weekcartoomics-2026/"
+      },
+      {
+       "nome": "Vgmag",
+       "url": "https://www.vgmag.it/455606/milan-games-week-2026-iidea-celebra-il-made-in-italy-oltre-900-giochi-su-steam-sconti-e-tante-novita-in-anteprima/"
+      },
+      {
+       "nome": "Multiplayer.it",
+       "url": "https://multiplayer.it/articoli/i-migliori-indie-italiani-alla-milan-games-week.html"
+      },
+      {
+       "nome": "Games in Italy",
+       "url": "https://www.gamesinitaly.it"
+      }
+     ],
+     "foto": {
+      "da": "cerca:Milan Games Week",
+      "file": "img/foto/2026-12-27/italy-1.jpg",
+      "credito": "Iodaviron · Public domain",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Milan_Games_Week_2015_IMG.jpg"
+     }
+    }
+   ],
+   "caption": "Dove cercare i videogiochi italiani, con qualche numero sugli studi.",
+   "hashtag": [
+    "gamesinitaly",
+    "madeinitaly",
+    "indiegame",
+    "frigogames"
+   ],
+   "testata": "MADE IN ITALY"
+  }
+ ]
 }
