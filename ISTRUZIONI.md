@@ -13,6 +13,8 @@ Leggi `config.json`, `storico.json` e l'ultima edizione in `edizioni/`.
 
 ## Scelta e verifica
 - Notizie delle ultime 24 ore. Ogni notizia principale ha due fonti e una data di pubblicazione controllata.
+- Recenti davvero (richiesta di Luca, 27 dicembre). Conta la data del fatto, non quella dell'articolo che lo racconta: un annuncio di un mese fa ripreso oggi è vecchio. Cerca la fonte originale (comunicato, post, pagina dello store) e leggi lì la data. Se non la trovi, la notizia non entra.
+- Scrivi la data del fatto in `data_fatto` (AAAA-MM-GG): nella rubrica per le Frigo News, in ogni card `piena` della Prima pagina. Fino a 3 giorni si può, dichiarandolo nel registro. Oltre non entra: `scripts/controlli.mjs` la blocca. Meglio un carosello in meno che una notizia vecchia.
 - Etichetta visibile: Confermato, Rumor o Leak.
 - Mai inventare cifre, date, nomi, citazioni o esperienze di Luca.
 - Una notizia già data torna solo con una novità vera, segnata come "Aggiornamento".
