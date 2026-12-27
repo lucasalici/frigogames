@@ -15,6 +15,13 @@ for (const r of ed.rubriche) {
     if (r.card.length < 5 || r.card.length > 7) no('-', `${r.card.length} slide, ne servono da 5 a 7`);
     r.card.forEach((c, i) => { if (c.tipo === 'testo' && c.testo.replaceAll('**', '').length > 280) no(i + 1, `${c.testo.length} caratteri, massimo 280`); });
   }
+  // Slide = punti + 2 (regola in ISTRUZIONI.md, "Quante slide servono").
+  if ((notizia || r.id === 'approfondimento') && ed.data >= '2026-12-28') {
+    const ammessi = ['fatto', 'qui', 'numero', 'voce', 'antefatto', 'dubbio'], punti = Array.isArray(r.punti) ? r.punti : [];
+    if (!punti.length) no('-', `manca "punti": scegli tra ${ammessi.join(', ')}`);
+    else if (punti.some((x) => !ammessi.includes(x)) || new Set(punti).size !== punti.length) no('-', `"punti" sbagliati o ripetuti: ${punti.join(', ')}`);
+    else if (r.card.length !== punti.length + 2) no('-', `${r.card.length} slide con ${punti.length} punti: devono essere ${punti.length + 2}`);
+  }
   if (!r.card.some((c) => c.fonti?.length)) no('-', 'mancano le fonti');
   if (/(^|[^\p{L}])(noi|nostr[aoie]|abbiamo|sappiamo|siamo|vediamo)(?!\p{L})/iu.test((r.caption || '').replace(/“[^”]*”/g, ''))) no('-', 'plurale di redazione nella caption');
   if (r.hashtag.length > 3) no('-', 'più di 3 hashtag');

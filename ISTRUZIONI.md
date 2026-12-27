@@ -82,6 +82,20 @@ Valgono per la copertina (`titolo` e `sotto`) delle tre Frigo News. L'Approfondi
 
 ## Modello dei caroselli (benchmark del 27 dicembre)
 Lunghezza massima (decisione di Luca, 27 dicembre), senza contare la slide fissa “segui”: Approfondimento 7, prima Frigo News 5, seconda 4, terza 3. Le Frigo News vanno in ordine di peso: `news1` la più importante, `news3` la più breve. Meglio una slide in meno che una slide di riempimento.
+### Quante slide servono (ok di Luca, 27 dicembre)
+Prima di scrivere, conta un punto per ogni sì:
+1. `fatto`: c'è qualcosa da dire oltre al titolo?
+2. `qui`: per chi gioca in Italia cambia una data, un prezzo o una regola?
+3. `numero`: ce n'è uno che sorprende e merita una slide da solo?
+4. `voce`: c'è una persona con una frase o un ruolo verificato?
+5. `antefatto`: senza un pezzo di storia non si capisce?
+6. `dubbio`: c'è qualcosa di discusso o che ancora non si sa?
+Un punto non vale se il fatto non è verificato, se sta in 30 parole insieme a un altro o se togliendolo si capisce tutto lo stesso.
+- Slide = punti + 2 (copertina e `chiusa`), senza contare “segui”. 0 punti: non è un carosello, si scarta. 1 punto: 3 slide. 2: 4 slide. 3: 5 slide. 4 o 5: 6 o 7 slide, candidata ad Approfondimento.
+- I massimi restano 7, 5, 4 e 3. Se una notizia ha più punti dello spazio, sale di posto oppure il punto più debole va in caption. Non si aggiungono slide per arrivare al massimo.
+- L'Approfondimento è la notizia con più punti. Le Frigo News vanno dalla più ricca alla più breve; a parità di punti decide il peso.
+- Scrivi i punti che hanno una slide nel campo `punti` della rubrica, per esempio `"punti": ["fatto", "qui"]`. Nel registro metti una riga per notizia: punti trovati, slide e che cosa è finito in caption.
+
 Notizia singola, modello flash:
 - Sempre: `piena` di copertina (`titolo` + `sotto` in 16 parole al massimo, con un numero o un contrasto) e in fondo `chiusa`.
 - 5 slide: in mezzo tre `flash`, cioè cosa è successo, un numero o una citazione, cosa cambia per chi gioca qui.
