@@ -63,8 +63,7 @@ function blocco(ctx, testo, { y, size = 56, altezza = 600, grassetto = false, ce
 }
 function titolo(ctx, t, y, size, colore) {
   ctx.fillStyle = colore; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  size = Math.round(size * 1.22); // Londrina è stretta: più grande, per tenere la stessa presenza
-  do { ctx.font = `900 ${size}px Londrina`; size -= 2; } while (ctx.measureText(t).width > W - 2 * M);
+  do { ctx.font = `${size}px Knewave`; size -= 2; } while (ctx.measureText(t).width > W - 2 * M);
   ctx.fillText(t, W / 2, y);
 }
 // ---- Impaginazione come i caroselli Instagram di Frigogames ----
@@ -153,6 +152,40 @@ function riquadro(ctx, parola, y) {
   ctx.fillStyle = '#ffffff'; ctx.fillText(parola, M + 24, y + 34);
 }
 
+// La slide fissa "segui @frigogames", ridisegnata sul modello Canva di Luca. Misure prese dal post (532 px di larghezza).
+function segui(ctx, fondo) {
+  const verde = fondo === VERDE, uno = fondo === GIALLO ? VERDE : GIALLO, k = W / 532;
+  ctx.save(); ctx.scale(k, k); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // Corpo che fa entrare la parola nella larghezza del modello.
+  const corpo = (t, peso, largo_) => { ctx.font = `${peso} 100px Poppins`; return 100 * largo_ / largo(ctx, t, STRETTO * 100); };
+  const scrivi = (t, x, y, peso, s, colore) => { ctx.font = `${peso} ${s}px Poppins`; ctx.fillStyle = colore; scritta(ctx, t, x, y, STRETTO * s); return x + largo(ctx, t, STRETTO * s); };
+  const forma = (punti, colore) => { ctx.fillStyle = colore; ctx.beginPath(); punti.forEach(([x, y]) => ctx.lineTo(x, y)); ctx.closePath(); ctx.fill(); };
+  const grande = corpo('@frigogames', 700, 424), testo = corpo('riflessioni e memoria', 400, 366), piccolo = corpo('e magari condividi', 700, 172);
+  if (!verde) ctx.drawImage(frigo, 375, 27, 102, 102 * frigo.height / frigo.width);
+  scrivi('segui', 47, 117, 700, grande, '#fff'); scrivi('@frigogames', 47, 187, 700, grande, '#fff');
+  // Evidenziatori storti sotto le due parole.
+  ctx.font = `400 ${testo}px Poppins`; const lungo = (t) => largo(ctx, t, STRETTO * testo);
+  const a0 = 46 + lungo('per '), a1 = a0 + lungo('approfondimenti,'), b0 = 46 + lungo('sui '), b1 = b0 + lungo('videogiochi');
+  forma([[a0 - 2, 255], [a1 + 6, 248], [a1 + 6, 275], [a0, 286]], uno);
+  forma([[b0, 328], [b1 + 6, 334], [b1 + 5, 371], [b0 - 2, 361]], ROSSO);
+  ['per approfondimenti,', 'riflessioni e memoria', 'sui videogiochi come', 'cultura'].forEach((t, n) => scrivi(t, 46, 277 + n * 42.3, 400, testo, '#000'));
+  // Linee tratteggiate dalle parole alle icone.
+  const tratto = (colore, fai) => { ctx.strokeStyle = colore; ctx.beginPath(); fai(); ctx.stroke(); };
+  ctx.lineWidth = 2; ctx.setLineDash([3.5, 4]);
+  tratto(uno, () => { ctx.moveTo(a1 + 10, 264); ctx.arcTo(492, 264, 492, 280, 12); ctx.arcTo(492, 612, 470, 612, 12); ctx.lineTo(384, 612); });
+  const bx = (b0 + b1) / 2 + 40; tratto(ROSSO, () => { ctx.moveTo(bx, 372); ctx.arcTo(bx, 494, 200, 494, 12); ctx.arcTo(90, 494, 90, 520, 12); ctx.lineTo(90, 578); });
+  ctx.setLineDash([]); ctx.lineWidth = 4.2;
+  tratto(ROSSO, () => { ctx.moveTo(127, 583); ctx.lineTo(58, 608); ctx.lineTo(84, 623); ctx.lineTo(104, 652); ctx.closePath(); ctx.moveTo(127, 583); ctx.lineTo(84, 623); });
+  tratto(uno, () => {
+    ctx.moveTo(327, 607); ctx.arcTo(327, 590, 345, 590, 9); ctx.lineTo(369, 590); ctx.moveTo(360, 581); ctx.lineTo(370, 590); ctx.lineTo(360, 600);
+    ctx.moveTo(376, 612); ctx.arcTo(376, 630, 358, 630, 9); ctx.lineTo(336, 630); ctx.moveTo(345, 620); ctx.lineTo(335, 630); ctx.lineTo(345, 641);
+  });
+  scrivi('e magari condividi', 141, 602, 700, piccolo, '#fff');
+  scrivi('storia', scrivi('il carosello ', 141, 623.5, 700, piccolo, '#fff'), 623.5, 700, piccolo, ROSSO);
+  scrivi('!', scrivi('ripubblica', scrivi('o ', 141, 645, 700, piccolo, '#fff'), 645, 700, piccolo, uno), 645, 700, piccolo, '#fff');
+  ctx.restore();
+}
+
 function disegna(card, rubrica, i, tot, ed) {
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const ctx = c.getContext('2d');
@@ -163,7 +196,9 @@ function disegna(card, rubrica, i, tot, ed) {
   // Frigo News e Approfondimento portano la testatina anche sulle card di testo.
   const sopra = testataDi(rubrica) === 'FRIGO NEWS' ? 156 : 0;
 
-  if (card.tipo === 'piena') {
+  if (card.tipo === 'segui') {
+    segui(ctx, fondo);
+  } else if (card.tipo === 'piena') {
     sfondo(ctx, f); sfuma(ctx, 620, H, 0, .93);
     fascia(ctx, rubrica);
     const sotto = senzaPrefisso(card.sotto);
@@ -300,13 +335,14 @@ function disegna(card, rubrica, i, tot, ed) {
   const parola = (card.tipo === 'piena' || card.tipo === 'flash') && etichettaDi(card, rubrica, i);
   if (parola && !card.senzaEtichetta) riquadro(ctx, parola, 188);
 
-  if (i < tot - 1) freccia(ctx, '#ffffff');
-  if (tot > 1) { // contatore di percorso
+  // Come nel modello: niente freccia sulla slide della domanda e su "segui", che non ha neanche il contatore.
+  if (i < tot - 1 && card.tipo !== 'chiusa') freccia(ctx, '#ffffff');
+  if (tot > 1 && card.tipo !== 'segui') { // contatore di percorso
     ctx.font = '700 34px Poppins'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
     ctx.fillStyle = card.tipo === 'piena' || card.tipo === 'flash' ? '#ffffff' : ink; ctx.fillText(`${i + 1}/${tot}`, W - M, 1368);
   }
   c.setAttribute('role', 'img');
-  c.setAttribute('aria-label', [!card.senzaEtichetta && etichettaDi(card, rubrica, i), card.titolo, card.titoletto, card.numero, senzaPrefisso(card.sotto), card.quando, card.dove, /\d/.test(card.prezzo || '') && `Prezzo: ${card.prezzo}`, /^s[iì]/i.test(card.italiano || '') && 'In italiano', senzaPrefisso(card.testo), card.chi, card.posizione, card.domanda, card.voci?.join('. ')].filter(Boolean).join('. ').replaceAll('**', '') || rubrica.nome);
+  c.setAttribute('aria-label', card.tipo === 'segui' ? 'Segui @frigogames per approfondimenti, riflessioni e memoria sui videogiochi come cultura' : [!card.senzaEtichetta && etichettaDi(card, rubrica, i), card.titolo, card.titoletto, card.numero, senzaPrefisso(card.sotto), card.quando, card.dove, /\d/.test(card.prezzo || '') && `Prezzo: ${card.prezzo}`, /^s[iì]/i.test(card.italiano || '') && 'In italiano', senzaPrefisso(card.testo), card.chi, card.posizione, card.domanda, card.voci?.join('. ')].filter(Boolean).join('. ').replaceAll('**', '') || rubrica.nome);
   return c;
 }
 
@@ -355,6 +391,8 @@ function azione(nome, icona, cls) {
   const b = el('button', cls || ''), s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), t = document.createElementNS('http://www.w3.org/2000/svg', 'path');
   s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); t.setAttribute('d', ICONE[icona]); s.append(t); b.append(s, el('span', '', nome)); return b;
 }
+
+const primaDiSegui = (r) => (r.card.at(-1)?.tipo === 'segui' ? r.card.length - 1 : r.card.length);
 
 function paginaCarosello(rubrica, ed, scaricabile) {
   const p = el('section', 'pagina'), testata = el('div', 'testata');
@@ -466,11 +504,12 @@ function paginaCarosello(rubrica, ed, scaricabile) {
       if (['piena', 'flash', 'testo'].includes(c.tipo) && etichettaDi(c, rubrica, n)) voci.push([c.senzaEtichetta ? 'Rimetti l’etichetta' : 'Togli l’etichetta', () => {
         c.senzaEtichetta = !c.senzaEtichetta; ricorda(chiaveEtichetta(ed, rubrica, n), c.senzaEtichetta ? '1' : null); cambiata(n);
       }, `“${etichettaDi(c, rubrica, n)}”, solo su questa slide`]);
-      // L'ultima slide (opinione, domanda e fonti) è facoltativa: Luca la toglie e la rimette.
-      if (rubrica.tolta || (rubrica.card.length > 1 && rubrica.card.at(-1).tipo === 'chiusa')) voci.push([rubrica.tolta ? 'Rimetti l’ultima slide' : 'Togli l’ultima slide', () => {
-        if (rubrica.tolta) { rubrica.card.push(rubrica.tolta); delete rubrica.tolta; } else rubrica.tolta = rubrica.card.pop();
+      // La slide con opinione, domanda e fonti è facoltativa: Luca la toglie e la rimette. "Segui" resta sempre in fondo.
+const qc = rubrica.card.findIndex((x) => x.tipo === 'chiusa'), quale = (rubrica.tolta || rubrica.card[qc])?.posizione ? 'opinione' : 'domanda';
+      if (rubrica.tolta || qc > 0) voci.push([`${rubrica.tolta ? 'Rimetti' : 'Togli'} la slide ${quale}`, () => {
+        if (rubrica.tolta) { rubrica.card.splice(primaDiSegui(rubrica), 0, rubrica.tolta); delete rubrica.tolta; } else [rubrica.tolta] = rubrica.card.splice(qc, 1);
         ricorda(chiaveVia(ed, rubrica), rubrica.tolta ? '1' : null); p.rifai();
-      }, rubrica.tolta ? 'Opinione, domanda e fonti' : 'Opinione, domanda e fonti. Le fonti restano nella caption']);
+      }, rubrica.tolta ? 'Con la domanda e le fonti' : 'C’è anche la domanda. Le fonti restano nella caption']);
       voci.push(['Manda solo questa slide', () => mandaUna(rubrica, pista, n), 'Per le storie o per farla vedere a qualcuno']);
       menu(`Slide ${n + 1} di ${rubrica.card.length}`, voci);
     };
@@ -614,7 +653,7 @@ async function correzioni(ed) {
     }
     r.card.forEach((c, i) => { if (c.senzaEtichetta) righe.push(`- ${r.id}, card ${i + 1}, etichetta tolta`); });
     if (leggi(chiavePubblicato(ed, r))) righe.push(`- ${r.id}, pubblicato su Instagram`);
-    if (r.tolta) righe.push(`- ${r.id}, ultima slide tolta`);
+    if (r.tolta) righe.push(`- ${r.id}, slide con opinione, domanda e fonti tolta`);
     let c = null; try { c = localStorage.getItem(chiaveCaption(ed, r)); } catch { /* nessuna */ }
     if (c !== null) righe.push(`- ${r.id}, caption: ${JSON.stringify(c)}`);
   }
@@ -747,7 +786,7 @@ async function cercaBozza(pubblicata, dove) {
 
 async function avvia() {
   const ed = await leggiEdizione(), pubblicata = JSON.stringify(ed);
-  await Promise.all([document.fonts.load('900 80px Londrina'), document.fonts.load('400 40px Poppins'), document.fonts.load('700 40px Poppins')]);
+  await Promise.all([document.fonts.load('80px Knewave'), document.fonts.load('400 40px Poppins'), document.fonts.load('700 40px Poppins')]);
   frigo = new Image(); frigo.src = 'img/frigo.png'; await frigo.decode();
   // Le foto le mette solo Luca: quelle scritte nell'edizione non si usano, al loro posto c'è l'ingombro.
   for (const r of ed.rubriche) for (const k of r.card) k.foto = vuota(k);
@@ -760,6 +799,8 @@ async function avvia() {
   for (const r of ed.rubriche) {
     r.card.forEach((k, i) => { try { if (localStorage.getItem(chiaveEtichetta(ed, r, i))) k.senzaEtichetta = true; } catch { /* resta */ } });
     try { if (localStorage.getItem(chiaveVia(ed, r)) && r.card.at(-1)?.tipo === 'chiusa') r.tolta = r.card.pop(); } catch { /* resta */ }
+    // La slide fissa chiude ogni carosello da pubblicare: la mette l'app, nel file dell'edizione non c'è.
+    if (!interna(r)) r.card.push({ tipo: 'segui' });
   }
   const sommario = el('section', 'pagina sommario');
   const testa = el('header'); testa.append(el('h2', '', '@frigogames'), el('p', '', `${new Date(ed.data + 'T12:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })} · N. ${ed.numero}`));
@@ -787,7 +828,7 @@ async function avvia() {
     rubriche[i].rifai = () => {
       const vecchia = rubriche[i], nuova = paginaCarosello(ed.rubriche[i], ed, true);
       pagine[pagine.indexOf(vecchia)] = nuova; rubriche[i] = nuova; monta(i); vecchia.replaceWith(nuova);
-      const pista = nuova.querySelector('.pista'); pista.scrollLeft = pista.scrollWidth; pista.dispatchEvent(new Event('scroll'));
+      const pista = nuova.querySelector('.pista'); pista.scrollLeft = (primaDiSegui(ed.rubriche[i]) - 1) * pista.clientWidth; pista.dispatchEvent(new Event('scroll'));
     };
   };
   rubriche.forEach((_, i) => monta(i));

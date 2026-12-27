@@ -41,7 +41,8 @@ Vale su ogni regola di rotazione precedente. Il giorno è quello di Roma e sta a
 ## Scrittura
 - Italiano sobrio e concreto, ironia leggera. Titoli brevi, massimo 350 caratteri di testo per card (le slide flash sono a 30 parole).
 - Vietati: metafore belliche, "non è X, è Y", triplette automatiche, domande retoriche con risposta, chiusure con la morale, punti esclamativi, trattino lungo, iconico, leggendario, rivoluzionario, imperdibile.
-- Nessuna CTA nel testo delle card. La domanda finale è una domanda vera, l’invito a condividere sta solo nella caption.
+- Ogni carosello da pubblicare finisce con la slide fissa “segui @frigogames” (decisione di Luca, 27 dicembre). La aggiunge l'app da sola: non scriverla nel JSON e non contarla nel numero di slide. Box uscite, che è interno, non ce l'ha.
+- Nessuna altra CTA nel testo delle card. La domanda finale è una domanda vera, l’invito a condividere sta solo nella caption.
 
 ## Forma (norme redazionali di Luca, richiesta del 27 dicembre)
 Se le skill `norme-redazionali-italiano` e `scrittura-lucasalici` sono disponibili, caricale prima di scrivere e rileggere. In ogni caso:
@@ -62,7 +63,7 @@ Nel riepilogo ricorda a Luca che le sue foto restano sul telefono per 60 giorni:
 - I titoli hanno spaziatura tra le lettere -40 (richiesta di Luca): lo fa l'app, non serve nulla nel JSON.
 - Approfondimento (decisione di Luca, 27 dicembre: sostituisce la Prima pagina): una sola notizia, il carosello più lungo dell'edizione, da 8 a 10 slide. `id`: `approfondimento`, `nome`: `Approfondimento`, `testata`: sempre `FRIGO NEWS`, `tipo_notizia` e `data_fatto` nella rubrica. Copertina `piena`, poi card `testo` con `titolo` di 3-5 parole e `testo` di 280 caratteri al massimo, ognuna con un fatto nuovo, poi `chiusa`. Una slide dice che cosa non si sa ancora. Si sceglie la notizia con più materiale controllato: se i fatti non bastano per 8 slide, se ne sceglie un'altra. Non può essere la stessa di una Frigo News del giorno.
 - Card con un numero: `testo` con `numero` (la cifra grande), `etichetta` (cosa conta) e `testo`. Card di fatti: `testo` con `titolo` e `fatti` (3 righe brevi). Solo numeri e fatti controllati sulle fonti.
-- L’ultima slide è facoltativa: Luca può toglierla dall’app con “Slide”, poi “Togli l’ultima slide”. Scrivila sempre, per ultima.
+- La slide `chiusa` è facoltativa. È quella con opinione, domanda e fonti: Luca può toglierla dall’app con “Slide”, poi “Togli la slide opinione”. Scrivila sempre, per ultima.
 - Ogni carosello da pubblicare chiude con la slide `chiusa`: `posizione` (l'opinione di Luca in una o due frasi, in prima persona singolare: “Per me…”, “Penso che…”. Il titolo “La mia opinione” lo mette l'app), `domanda` (precisa), `fonti`. In tutto al massimo 30 parole. La posizione è una proposta: in bozza la approva Luca.
 - Rubriche diverse dalle notizie (modello approfondimento): `apertura`, card `testo` con titoletto di 3-5 parole e al massimo 70 parole, `chiusa`. Il contatore lo mette l’app.
 - `testata`: "FRIGO NEWS" per le notizie, "DAL FRIGO" per le sue sotto-rubriche (verde #5b8a72), altrimenti il nome della rubrica.
