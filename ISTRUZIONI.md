@@ -49,10 +49,10 @@ Se le skill `norme-redazionali-italiano` e `scrittura-lucasalici` sono disponibi
 - Accenti corretti (perché, né, sé, È), "un po’", "qual è".
 Eccezioni volute nelle card: la prima frase in grassetto, titoli dei giochi senza corsivo.
 
-## Immagini
-Solo licenze libere di Wikimedia Commons, press kit o pagine ufficiali che ne consentono l'uso, con il credito. Ogni card ha una foto (se una card non ne ha, l'app ripete quella precedente della rubrica). Niente persone riconoscibili scelte solo come riempitivo, né foto che non c'entrano.
-In ogni card: `"foto": {"da": "cerca:parole in inglese"}` cerca su Commons; `"foto": {"da": "https://…", "credito": "© Editore"}` vale solo per i siti elencati in `config.fonti_foto`.
-Dopo il push del ramo `bozza-…` l'azione GitHub "Foto dell'edizione" scarica le foto e fa un commit: aspetta un paio di minuti, `git pull`, apri ogni immagine e controlla che c'entri. Se è sbagliata, togli `foto` o cambia ricerca.
+## Immagini (decisione di Luca, 27 dicembre)
+Le foto le mette Luca dall’app. Non cercare e non scaricare immagini, e non aspettare l’azione GitHub “Foto dell’edizione”.
+In ogni card che prevede una foto (`piena`, `flash`, `scheda`, `apertura`, `testo`, `lista`) scrivi esattamente `"foto": {"file": "img/segnaposto.jpg"}`: senza `da`, senza credito.
+Nel riepilogo ricorda a Luca che le sue foto restano sul telefono per 60 giorni: sul sito pubblico e sugli altri dispositivi si vedono i segnaposto.
 
 ## Impaginazione (come i caroselli Instagram pubblicati)
 - I titoli hanno spaziatura tra le lettere -40 (richiesta di Luca): lo fa l'app, non serve nulla nel JSON.
@@ -109,7 +109,7 @@ Tipi di card: `piena` (titolo, sotto, foto), `scheda` (titolo, quando, dove, pre
 Esegui `node scripts/archivio.mjs` e salva anche `edizioni/indice.json`: è l’archivio dell’app. Se lo stesso giorno esce una seconda edizione, prima di sovrascrivere copia la prima in `edizioni/AAAA-MM-GG-n1.json` (il numero dopo la `n` è il suo).
 Aggiorna `storico.json` (rubriche, argomenti e tipi di attacco degli ultimi 14 giorni).
 Registra rubriche, fonti e card scartate in `registri/AAAA-MM-GG.md`.
-Nel registro aggiungi due sezioni: “Foto” (per ogni card file, credito con licenza e pagina di origine, presi dal JSON dopo il download) e “Correzioni di Luca” (card corrette o scartate dopo la bozza e perché).
+Nel registro aggiungi due sezioni: “Foto da mettere” (una riga per card: rubrica, numero della card e che foto cercare, a parole) e “Correzioni di Luca” (card corrette o scartate dopo la bozza e perché).
 Aggiungi una riga a `registri/lavoro.csv`: `data`, `esito` (riuscita o fallita), `card_scartate` in verifica. `minuti_luca` e `card_corrette` si compilano solo con quello che dice Luca: se non lo dice, restano vuoti.
 Se la generazione fallisce, scrivi comunque la riga con esito “fallita” sul ramo di bozza.
 In modalità "bozza" l'edizione va su un ramo `bozza-AAAA-MM-GG` e aspetta l'ok di Luca prima di passare su `main`. Luca la vede nell'app con il tasto “Apri la bozza di oggi” del sommario (indirizzo `?bozza=AAAA-MM-GG`): l'app la legge dal ramo, senza pubblicarla.
