@@ -1,341 +1,389 @@
 {
-  "data": "2026-12-27",
-  "numero": "1",
-  "rubriche": [
+ "data": "2026-12-27",
+ "numero": "1",
+ "rubriche": [
+  {
+   "id": "prima",
+   "nome": "Prima pagina",
+   "colore": "#ea6358",
+   "card": [
     {
-      "id": "prima",
-      "nome": "Prima pagina",
-      "colore": "#ea6358",
-      "card": [
-        {
-          "tipo": "testo",
-          "titolo": "GoldenEye",
-          "testo": "**Confermato.** Dal Regno Unito è arrivato un pacco alla Video Game History Foundation. Dentro c'erano 73 pagine di appunti, fax e mappe sulla nascita di GoldenEye 007, il gioco di Rare per Nintendo 64. Le più vecchie risalgono al 1995."
-        },
-        {
-          "tipo": "testo",
-          "titolo": "Il fatto",
-          "testo": "A spedirle, in forma anonima, un ex dipendente di Rare che le aveva portate a casa durante una pulizia in ufficio. Martin Hollis, il regista del gioco, ha riconosciuto la grafia del level designer Duncan Botwood. David Doak ha confermato. Botwood dice di non ricordarsele."
-        },
-        {
-          "tipo": "testo",
-          "titolo": "Perché conta",
-          "testo": "Il modello era Virtua Cop, lo sparatutto da sala di Sega, tanto che in Rare temevano grane legali. Senza un pad del Nintendo 64, per provare usavano un controller del Saturn e un joystick. E Jack Wade resta fuori: l'attore Joe Don Baker non aveva ceduto la sua immagine."
-        },
-        {
-          "tipo": "fonti",
-          "fonti": [
-            {
-              "nome": "Video Game History Foundation",
-              "url": "https://gamehistory.org/goldeneye-007/"
-            },
-            {
-              "nome": "Kotaku",
-              "url": "https://kotaku.com/newly-uncovered-design-documents-reveal-that-goldeneye-007s-original-pitch-was-a-virtua-cop-knock-off-2001013703"
-            }
-          ]
-        }
-      ],
-      "caption": "73 pagine spedite in anonimo raccontano i primi mesi di GoldenEye 007. In mezzo ci sono Virtua Cop e un pad del Saturn.",
-      "hashtag": [
-        "goldeneye007",
-        "nintendo64",
-        "retrogaming",
-        "frigogames"
-      ]
+     "tipo": "apertura",
+     "titolo": "GoldenEye, 73 pagine dal passato",
+     "sotto": "spedite in anonimo a chi le conserva",
+     "foto": {
+      "da": "cerca:Nintendo 64 console controller"
+     }
     },
     {
-      "id": "news1",
-      "nome": "Frigo News",
-      "colore": "#ffbd59",
-      "card": [
-        {
-          "tipo": "testo",
-          "titolo": "Cinque settimane",
-          "testo": "**Confermato.** Monster Hunter Rise è arrivato su Netflix il 24 novembre. La pagina del gioco indica già l'ultimo giorno utile, martedì 29 dicembre."
-        },
-        {
-          "tipo": "testo",
-          "titolo": "Il fatto",
-          "testo": "La versione per iOS e Android inclusa nell'abbonamento sta per essere tolta. In alcuni fusi orari la data indicata è il 30. Il gioco resta disponibile su Switch, PC, PlayStation e Xbox."
-        },
-        {
-          "tipo": "testo",
-          "titolo": "Perché conta",
-          "testo": "Chi lo stava giocando sul telefono ha due giorni. Un gioco compreso in un abbonamento resta finché lo decide il catalogo, anche quando è appena arrivato."
-        },
-        {
-          "tipo": "fonti",
-          "fonti": [
-            {
-              "nome": "RPG Site",
-              "url": "https://www.rpgsite.net/news/21999-monster-hunter-rise-netflix-delisting-date-mobile-iphone-android"
-            },
-            {
-              "nome": "Siliconera",
-              "url": "https://www.siliconera.com/monster-hunter-rise-mobile-leaving-netflix-games/"
-            },
-            {
-              "nome": "What's on Netflix",
-              "url": "https://www.whats-on-netflix.com/news/netflix-games/monster-hunter-rise-leaving-netflix-games-after-just-five-weeks-with-wwe-2k25-also-on-the-way-out/"
-            }
-          ]
-        }
-      ],
-      "caption": "Monster Hunter Rise lascia Netflix il 29 dicembre, cinque settimane dopo l'arrivo.",
-      "hashtag": [
-        "monsterhunter",
-        "netflixgames",
-        "mobilegaming",
-        "frigogames"
-      ]
+     "tipo": "testo",
+     "testo": "**Confermato.** Dal Regno Unito è arrivato un pacco alla Video Game History Foundation. Dentro c'erano 73 pagine di appunti, fax e mappe sulla nascita di GoldenEye 007, il gioco di Rare per Nintendo 64. Le più vecchie risalgono al 1995.",
+     "foto": {
+      "da": "cerca:Nintendo 64 controller grey"
+     }
     },
     {
-      "id": "news2",
-      "nome": "Frigo News",
-      "colore": "#ffbd59",
-      "card": [
-        {
-          "tipo": "testo",
-          "titolo": "Nintendo compra",
-          "testo": "**Confermato.** La vigilia di Natale Nintendo ha annunciato che salirà al 70% di PUX, società di Osaka specializzata nel riconoscimento delle immagini."
-        },
-        {
-          "tipo": "testo",
-          "titolo": "Il fatto",
-          "testo": "Nintendo aveva già il 49,22%. Comprerà le quote di Morpho per 210 milioni di yen, con chiusura prevista il 1° aprile 2027. Il restante 30% rimane a Panasonic."
-        },
-        {
-          "tipo": "testo",
-          "titolo": "Perché conta",
-          "testo": "PUX lavora da anni con Nintendo sui sistemi di sviluppo e sui test del software. Da controllata diventa un pezzo di casa. Per ora l'azienda non la collega a giochi o console precise."
-        },
-        {
-          "tipo": "fonti",
-          "fonti": [
-            {
-              "nome": "Nintendo",
-              "url": "https://www.nintendo.co.jp/corporate/release/en/2026/261224.html"
-            },
-            {
-              "nome": "Gematsu",
-              "url": "https://www.gematsu.com/2026/12/nintendo-acquires-pux-corporation"
-            },
-            {
-              "nome": "The Escapist",
-              "url": "https://www.escapistmagazine.com/nintendo-buys-morphos-pux-stake-taking-70-of-the-firm-that-builds-its-dev-systems/"
-            }
-          ]
-        }
-      ],
-      "caption": "Nintendo sale al 70% di PUX, studio di Osaka che la aiuta a sviluppare e testare.",
-      "hashtag": [
-        "nintendo",
-        "industria",
-        "videogiochi",
-        "frigogames"
-      ]
+     "tipo": "testo",
+     "testo": "A spedirle, in forma anonima, un ex dipendente di Rare che le aveva portate a casa durante una pulizia in ufficio. Martin Hollis, il regista del gioco, ha riconosciuto la grafia del level designer Duncan Botwood. David Doak ha confermato. Botwood dice di non ricordarsele.",
+     "foto": {
+      "da": "cerca:Sega Saturn controller"
+     }
     },
     {
-      "id": "news3",
-      "nome": "Frigo News",
-      "colore": "#ffbd59",
-      "card": [
-        {
-          "tipo": "testo",
-          "titolo": "75 milioni",
-          "testo": "**Confermato.** Roblox pagherà 75 milioni di dollari al Texas per chiudere una causa sulla sicurezza dei minori."
-        },
-        {
-          "tipo": "testo",
-          "titolo": "Il fatto",
-          "testo": "L'annuncio è del 23 dicembre. L'accordo prevede controlli sull'età più severi e limiti ai contatti tra adulti e bambini. Il pagamento è diviso in cinque rate. Roblox respinge le accuse e non ammette responsabilità."
-        },
-        {
-          "tipo": "testo",
-          "titolo": "Perché conta",
-          "testo": "Su Roblox giocano moltissimi bambini. Secondo il Texas l'azienda aveva descritto la piattaforma come più sicura di quanto fosse. Le nuove regole nascono da quell'accusa."
-        },
-        {
-          "tipo": "fonti",
-          "fonti": [
-            {
-              "nome": "Procura generale del Texas",
-              "url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-paxton-secures-75-million-settlement-roblox-protect-children-online-exploitation"
-            },
-            {
-              "nome": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit/"
-            },
-            {
-              "nome": "Inven Global",
-              "url": "https://www.invenglobal.com/articles/30427/roblox-to-pay-texas-75-million-to-settle-child-safety-lawsuit"
-            }
-          ]
-        }
-      ],
-      "caption": "Roblox e Texas, accordo da 75 milioni di dollari sulla sicurezza dei minori.",
-      "hashtag": [
-        "roblox",
-        "sicurezzaonline",
-        "videogiochi",
-        "frigogames"
-      ]
+     "tipo": "testo",
+     "testo": "Il modello era Virtua Cop, lo sparatutto da sala di Sega, tanto che in Rare temevano grane legali. Senza un pad del Nintendo 64, per provare usavano un controller del Saturn e un joystick. E Jack Wade resta fuori: l'attore Joe Don Baker non aveva ceduto la sua immagine."
     },
     {
-      "id": "uscite",
-      "nome": "Box uscite",
-      "colore": "#ffbd59",
-      "card": [
-        {
-          "tipo": "lista",
-          "titolo": "Questa settimana",
-          "voci": [
-            [
-              "Borrowed Glow",
-              "lun 28 · PC, Mac, Linux"
-            ],
-            [
-              "Overbooked",
-              "mar 29 · PC"
-            ]
-          ]
-        },
-        {
-          "tipo": "lista",
-          "titolo": "Fine anno",
-          "voci": [
-            [
-              "Epic Car Factory 2",
-              "gio 31 · PC, accesso anticipato"
-            ],
-            [
-              "Touhou Niku Danmaku",
-              "gio 31 (Giappone) · PC"
-            ]
-          ]
-        },
-        {
-          "tipo": "fonti",
-          "fonti": [
-            {
-              "nome": "Steam: Borrowed Glow",
-              "url": "https://store.steampowered.com/app/5783710/Borrowed_Glow"
-            },
-            {
-              "nome": "Steam: Overbooked",
-              "url": "https://store.steampowered.com/app/4482970"
-            },
-            {
-              "nome": "Steam: Epic Car Factory 2",
-              "url": "https://store.steampowered.com/app/4503200/Epic_Car_Factory_2/"
-            },
-            {
-              "nome": "AREA-ZERO",
-              "url": "https://area-zero.net/product/ndm/en.html"
-            }
-          ]
-        }
-      ],
-      "caption": "Settimana corta di uscite. Un mistero in un palazzo cinese degli anni Novanta, un panda rosso alla reception, fabbriche d'auto e botte tra personaggi di Touhou.",
-      "hashtag": [
-        "indiegame",
-        "uscite",
-        "pcgaming",
-        "frigogames"
-      ]
-    },
-    {
-      "id": "giappone",
-      "nome": "Lettera dal Giappone",
-      "colore": "#ea6358",
-      "card": [
-        {
-          "tipo": "testo",
-          "titolo": "Caro 2027",
-          "testo": "**Confermato.** Come ogni fine anno, la rivista Famitsu ha chiesto agli autori giapponesi che cosa si aspettano dai prossimi mesi. Hanno risposto in 182."
-        },
-        {
-          "tipo": "testo",
-          "titolo": "Chi promette",
-          "testo": "Tai Yasue di Square Enix dice che il 2027 sarà l'anno in cui finiranno lo sviluppo di Kingdom Hearts IV. Katsura Hashino di Atlus lavora a un nuovo GdR, ancora lontano. Takuma Endou di ACQUIRE ha una parola sola, rinascita, e pensa ai vecchi titoli dello studio."
-        },
-        {
-          "tipo": "testo",
-          "titolo": "Gli anniversari",
-          "testo": "Il 2027 porta i 40 anni di Final Fantasy. La serie Atelier ne compie 30, come il team Omega Force. Preparate lo spazio sugli scaffali (e un po' di pazienza)."
-        },
-        {
-          "tipo": "fonti",
-          "fonti": [
-            {
-              "nome": "Gematsu",
-              "url": "https://www.gematsu.com/2026/12/japanese-game-creators-discuss-2027-ambitions"
-            },
-            {
-              "nome": "Gaming Route",
-              "url": "https://gamingroute.com/gaming-news-today-december-26-2026/"
-            }
-          ]
-        }
-      ],
-      "caption": "182 autori giapponesi raccontano il loro 2027 a Famitsu.",
-      "hashtag": [
-        "famitsu",
-        "jrpg",
-        "kingdomhearts",
-        "frigogames"
-      ]
-    },
-    {
-      "id": "italy",
-      "nome": "Made in Italy",
-      "colore": "#5b8a72",
-      "card": [
-        {
-          "tipo": "testo",
-          "titolo": "Un catalogo",
-          "testo": "**Confermato.** C'è un posto dove cercare i videogiochi fatti in Italia. Si chiama Games in Italy, lo cura l'associazione di categoria IIDEA ed è diventato un database di studi e titoli."
-        },
-        {
-          "tipo": "testo",
-          "titolo": "I numeri",
-          "testo": "A fine novembre la promozione Steam di Games in Italy raccoglieva oltre 900 giochi e contenuti aggiuntivi italiani. Secondo il censimento IIDEA del 2025, il 42% del fatturato degli studi arriva dall'Europa, il 37% dal Nord America e il 12% dall'Italia."
-        },
-        {
-          "tipo": "testo",
-          "titolo": "Da dove partire",
-          "testo": "Tra i nomi grandi c'è Ubisoft Milan, che ha lavorato con Montpellier a Rayman Legends Retold. Poi ci sono gli studi piccoli, quelli che in quel catalogo si trovano scorrendo con calma."
-        },
-        {
-          "tipo": "fonti",
-          "fonti": [
-            {
-              "nome": "IIDEA",
-              "url": "https://iideassociation.com/videogiochi-iidea-porta-il-made-in-italy-a-milan-games-weekcartoomics-2026/"
-            },
-            {
-              "nome": "Vgmag",
-              "url": "https://www.vgmag.it/455606/milan-games-week-2026-iidea-celebra-il-made-in-italy-oltre-900-giochi-su-steam-sconti-e-tante-novita-in-anteprima/"
-            },
-            {
-              "nome": "Multiplayer.it",
-              "url": "https://multiplayer.it/articoli/i-migliori-indie-italiani-alla-milan-games-week.html"
-            },
-            {
-              "nome": "Games in Italy",
-              "url": "https://www.gamesinitaly.it"
-            }
-          ]
-        }
-      ],
-      "caption": "Dove cercare i videogiochi italiani, con qualche numero sugli studi.",
-      "hashtag": [
-        "gamesinitaly",
-        "madeinitaly",
-        "indiegame",
-        "frigogames"
-      ]
+     "tipo": "fonti",
+     "fonti": [
+      {
+       "nome": "Video Game History Foundation",
+       "url": "https://gamehistory.org/goldeneye-007/"
+      },
+      {
+       "nome": "Kotaku",
+       "url": "https://kotaku.com/newly-uncovered-design-documents-reveal-that-goldeneye-007s-original-pitch-was-a-virtua-cop-knock-off-2001013703"
+      }
+     ]
     }
-  ]
+   ],
+   "caption": "73 pagine spedite in anonimo raccontano i primi mesi di GoldenEye 007. In mezzo ci sono Virtua Cop e un pad del Saturn.",
+   "hashtag": [
+    "goldeneye007",
+    "nintendo64",
+    "retrogaming",
+    "frigogames"
+   ],
+   "testata": "PRIMA PAGINA"
+  },
+  {
+   "id": "news1",
+   "nome": "Frigo News",
+   "colore": "#ffbd59",
+   "card": [
+    {
+     "tipo": "apertura",
+     "titolo": "Monster Hunter Rise lascia Netflix",
+     "sotto": "il 29 dicembre, dopo cinque settimane"
+    },
+    {
+     "tipo": "testo",
+     "testo": "**Confermato.** Monster Hunter Rise è arrivato su Netflix il 24 novembre. La pagina del gioco indica già l'ultimo giorno utile, martedì 29 dicembre."
+    },
+    {
+     "tipo": "testo",
+     "testo": "La versione per iOS e Android inclusa nell'abbonamento sta per essere tolta. In alcuni fusi orari la data indicata è il 30. Il gioco resta disponibile su Switch, PC, PlayStation e Xbox."
+    },
+    {
+     "tipo": "testo",
+     "testo": "Chi lo stava giocando sul telefono ha due giorni. Un gioco compreso in un abbonamento resta finché lo decide il catalogo, anche quando è appena arrivato."
+    },
+    {
+     "tipo": "fonti",
+     "fonti": [
+      {
+       "nome": "RPG Site",
+       "url": "https://www.rpgsite.net/news/21999-monster-hunter-rise-netflix-delisting-date-mobile-iphone-android"
+      },
+      {
+       "nome": "Siliconera",
+       "url": "https://www.siliconera.com/monster-hunter-rise-mobile-leaving-netflix-games/"
+      },
+      {
+       "nome": "What's on Netflix",
+       "url": "https://www.whats-on-netflix.com/news/netflix-games/monster-hunter-rise-leaving-netflix-games-after-just-five-weeks-with-wwe-2k25-also-on-the-way-out/"
+      }
+     ]
+    }
+   ],
+   "caption": "Monster Hunter Rise lascia Netflix il 29 dicembre, cinque settimane dopo l'arrivo.",
+   "hashtag": [
+    "monsterhunter",
+    "netflixgames",
+    "mobilegaming",
+    "frigogames"
+   ],
+   "testata": "FRIGO NEWS"
+  },
+  {
+   "id": "news2",
+   "nome": "Frigo News",
+   "colore": "#ffbd59",
+   "card": [
+    {
+     "tipo": "apertura",
+     "titolo": "Nintendo sale al 70% di PUX",
+     "sotto": "e si porta in casa chi le testa il software",
+     "foto": {
+      "da": "cerca:Nintendo headquarters Kyoto building"
+     }
+    },
+    {
+     "tipo": "testo",
+     "testo": "**Confermato.** La vigilia di Natale Nintendo ha annunciato che salirà al 70% di PUX, società di Osaka specializzata nel riconoscimento delle immagini."
+    },
+    {
+     "tipo": "testo",
+     "testo": "Nintendo aveva già il 49,22%. Comprerà le quote di Morpho per 210 milioni di yen, con chiusura prevista il 1° aprile 2027. Il restante 30% rimane a Panasonic."
+    },
+    {
+     "tipo": "testo",
+     "testo": "PUX lavora da anni con Nintendo sui sistemi di sviluppo e sui test del software. Da controllata diventa un pezzo di casa. Per ora l'azienda non la collega a giochi o console precise."
+    },
+    {
+     "tipo": "fonti",
+     "fonti": [
+      {
+       "nome": "Nintendo",
+       "url": "https://www.nintendo.co.jp/corporate/release/en/2026/261224.html"
+      },
+      {
+       "nome": "Gematsu",
+       "url": "https://www.gematsu.com/2026/12/nintendo-acquires-pux-corporation"
+      },
+      {
+       "nome": "The Escapist",
+       "url": "https://www.escapistmagazine.com/nintendo-buys-morphos-pux-stake-taking-70-of-the-firm-that-builds-its-dev-systems/"
+      }
+     ]
+    }
+   ],
+   "caption": "Nintendo sale al 70% di PUX, studio di Osaka che la aiuta a sviluppare e testare.",
+   "hashtag": [
+    "nintendo",
+    "industria",
+    "videogiochi",
+    "frigogames"
+   ],
+   "testata": "FRIGO NEWS"
+  },
+  {
+   "id": "news3",
+   "nome": "Frigo News",
+   "colore": "#ffbd59",
+   "card": [
+    {
+     "tipo": "apertura",
+     "titolo": "Roblox pagherà 75 milioni al Texas",
+     "sotto": "per la causa sulla sicurezza dei minori"
+    },
+    {
+     "tipo": "testo",
+     "testo": "**Confermato.** Roblox pagherà 75 milioni di dollari al Texas per chiudere una causa sulla sicurezza dei minori."
+    },
+    {
+     "tipo": "testo",
+     "testo": "L'annuncio è del 23 dicembre. L'accordo prevede controlli sull'età più severi e limiti ai contatti tra adulti e bambini. Il pagamento è diviso in cinque rate. Roblox respinge le accuse e non ammette responsabilità."
+    },
+    {
+     "tipo": "testo",
+     "testo": "Su Roblox giocano moltissimi bambini. Secondo il Texas l'azienda aveva descritto la piattaforma come più sicura di quanto fosse. Le nuove regole nascono da quell'accusa."
+    },
+    {
+     "tipo": "fonti",
+     "fonti": [
+      {
+       "nome": "Procura generale del Texas",
+       "url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-paxton-secures-75-million-settlement-roblox-protect-children-online-exploitation"
+      },
+      {
+       "nome": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit/"
+      },
+      {
+       "nome": "Inven Global",
+       "url": "https://www.invenglobal.com/articles/30427/roblox-to-pay-texas-75-million-to-settle-child-safety-lawsuit"
+      }
+     ]
+    }
+   ],
+   "caption": "Roblox e Texas, accordo da 75 milioni di dollari sulla sicurezza dei minori.",
+   "hashtag": [
+    "roblox",
+    "sicurezzaonline",
+    "videogiochi",
+    "frigogames"
+   ],
+   "testata": "FRIGO NEWS"
+  },
+  {
+   "id": "uscite",
+   "nome": "Box uscite",
+   "colore": "#ffbd59",
+   "card": [
+    {
+     "tipo": "apertura",
+     "titolo": "Le uscite della settimana",
+     "sotto": "da lunedì 28 a giovedì 31 dicembre"
+    },
+    {
+     "tipo": "lista",
+     "titolo": "Questa settimana",
+     "voci": [
+      [
+       "Borrowed Glow",
+       "lun 28 · PC, Mac, Linux"
+      ],
+      [
+       "Overbooked",
+       "mar 29 · PC"
+      ]
+     ]
+    },
+    {
+     "tipo": "lista",
+     "titolo": "Fine anno",
+     "voci": [
+      [
+       "Epic Car Factory 2",
+       "gio 31 · PC, accesso anticipato"
+      ],
+      [
+       "Touhou Niku Danmaku",
+       "gio 31 (Giappone) · PC"
+      ]
+     ]
+    },
+    {
+     "tipo": "fonti",
+     "fonti": [
+      {
+       "nome": "Steam: Borrowed Glow",
+       "url": "https://store.steampowered.com/app/5783710/Borrowed_Glow"
+      },
+      {
+       "nome": "Steam: Overbooked",
+       "url": "https://store.steampowered.com/app/4482970"
+      },
+      {
+       "nome": "Steam: Epic Car Factory 2",
+       "url": "https://store.steampowered.com/app/4503200/Epic_Car_Factory_2/"
+      },
+      {
+       "nome": "AREA-ZERO",
+       "url": "https://area-zero.net/product/ndm/en.html"
+      }
+     ]
+    }
+   ],
+   "caption": "Settimana corta di uscite. Un mistero in un palazzo cinese degli anni Novanta, un panda rosso alla reception, fabbriche d'auto e botte tra personaggi di Touhou.",
+   "hashtag": [
+    "indiegame",
+    "uscite",
+    "pcgaming",
+    "frigogames"
+   ],
+   "testata": "BOX USCITE"
+  },
+  {
+   "id": "giappone",
+   "nome": "Lettera dal Giappone",
+   "colore": "#5b8a72",
+   "card": [
+    {
+     "tipo": "apertura",
+     "titolo": "Caro 2027",
+     "sotto": "182 autori giapponesi scrivono a Famitsu",
+     "foto": {
+      "da": "cerca:Akihabara video game shop Tokyo"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Caro 2027",
+     "testo": "**Confermato.** Come ogni fine anno, la rivista Famitsu ha chiesto agli autori giapponesi che cosa si aspettano dai prossimi mesi. Hanno risposto in 182.",
+     "foto": {
+      "da": "cerca:Tokyo Game Show crowd"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Chi promette",
+     "testo": "Tai Yasue di Square Enix dice che il 2027 sarà l'anno in cui finiranno lo sviluppo di Kingdom Hearts IV. Katsura Hashino di Atlus lavora a un nuovo GdR, ancora lontano. Takuma Endou di ACQUIRE ha una parola sola, rinascita, e pensa ai vecchi titoli dello studio."
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Gli anniversari",
+     "testo": "Il 2027 porta i 40 anni di Final Fantasy. La serie Atelier ne compie 30, come il team Omega Force. Preparate lo spazio sugli scaffali (e un po' di pazienza)."
+    },
+    {
+     "tipo": "fonti",
+     "fonti": [
+      {
+       "nome": "Gematsu",
+       "url": "https://www.gematsu.com/2026/12/japanese-game-creators-discuss-2027-ambitions"
+      },
+      {
+       "nome": "Gaming Route",
+       "url": "https://gamingroute.com/gaming-news-today-december-26-2026/"
+      }
+     ]
+    }
+   ],
+   "caption": "182 autori giapponesi raccontano il loro 2027 a Famitsu.",
+   "hashtag": [
+    "famitsu",
+    "jrpg",
+    "kingdomhearts",
+    "frigogames"
+   ],
+   "testata": "LETTERA DAL GIAPPONE"
+  },
+  {
+   "id": "italy",
+   "nome": "Made in Italy",
+   "colore": "#5b8a72",
+   "card": [
+    {
+     "tipo": "apertura",
+     "titolo": "Quanti fanno giochi in Italia",
+     "sotto": "e a che punto sono gli studi"
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Un catalogo",
+     "testo": "**Confermato.** C'è un posto dove cercare i videogiochi fatti in Italia. Si chiama Games in Italy, lo cura l'associazione di categoria IIDEA ed è diventato un database di studi e titoli."
+    },
+    {
+     "tipo": "testo",
+     "titolo": "I numeri",
+     "testo": "A fine novembre la promozione Steam di Games in Italy raccoglieva oltre 900 giochi e contenuti aggiuntivi italiani. Secondo il censimento IIDEA del 2025, il 42% del fatturato degli studi arriva dall'Europa, il 37% dal Nord America e il 12% dall'Italia."
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Da dove partire",
+     "testo": "Tra i nomi grandi c'è Ubisoft Milan, che ha lavorato con Montpellier a Rayman Legends Retold. Poi ci sono gli studi piccoli, quelli che in quel catalogo si trovano scorrendo con calma."
+    },
+    {
+     "tipo": "fonti",
+     "fonti": [
+      {
+       "nome": "IIDEA",
+       "url": "https://iideassociation.com/videogiochi-iidea-porta-il-made-in-italy-a-milan-games-weekcartoomics-2026/"
+      },
+      {
+       "nome": "Vgmag",
+       "url": "https://www.vgmag.it/455606/milan-games-week-2026-iidea-celebra-il-made-in-italy-oltre-900-giochi-su-steam-sconti-e-tante-novita-in-anteprima/"
+      },
+      {
+       "nome": "Multiplayer.it",
+       "url": "https://multiplayer.it/articoli/i-migliori-indie-italiani-alla-milan-games-week.html"
+      },
+      {
+       "nome": "Games in Italy",
+       "url": "https://www.gamesinitaly.it"
+      }
+     ]
+    }
+   ],
+   "caption": "Dove cercare i videogiochi italiani, con qualche numero sugli studi.",
+   "hashtag": [
+    "gamesinitaly",
+    "madeinitaly",
+    "indiegame",
+    "frigogames"
+   ],
+   "testata": "MADE IN ITALY"
+  }
+ ]
 }

@@ -1,0 +1,54 @@
+// Scarica le foto dell'edizione dentro il repository (lo lancia GitHub Actions).
+// In una card: "foto": {"da": "cerca:parole"} (Wikimedia Commons, solo licenze libere)
+// oppure "foto": {"da": "https://...", "credito": "© Editore"} da un sito in config.fonti_foto.
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+
+const UA = { 'User-Agent': 'Frigogames/1.0 (https://github.com/lucasalici/frigogames)' };
+const LIBERA = /^(cc0|public domain|cc by(-sa)? )/i;
+const config = JSON.parse(await readFile('config.json', 'utf8'));
+const ed = JSON.parse(await readFile('edizioni/ultima.json', 'utf8'));
+const pulito = (s = '') => s.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 50);
+const usate = new Set();
+
+async function commons(cerca) {
+  const q = new URLSearchParams({ action: 'query', format: 'json', generator: 'search', gsrsearch: `${cerca} filetype:bitmap`,
+    gsrnamespace: '6', gsrlimit: '10', prop: 'imageinfo', iiprop: 'url|extmetadata|size', iiurlwidth: '1600' });
+  const r = await (await fetch(`https://commons.wikimedia.org/w/api.php?${q}`, { headers: UA })).json();
+  for (const p of Object.values(r.query?.pages || {}).sort((a, b) => a.index - b.index)) {
+    const i = p.imageinfo?.[0], m = i?.extmetadata, licenza = m?.LicenseShortName?.value || '';
+    if (!i || usate.has(i.thumburl) || i.width < 900 || !LIBERA.test(licenza)) continue;
+    usate.add(i.thumburl);
+    return { url: i.thumburl, pagina: i.descriptionurl, credito: `${pulito(m.Artist?.value) || 'Wikimedia Commons'} · ${licenza}` };
+  }
+  throw new Error('nessuna immagine libera');
+}
+
+for (const r of ed.rubriche) for (const [n, card] of r.card.entries()) {
+  const f = card.foto;
+  if (!f?.da || f.file) continue;
+  try {
+    let src;
+    if (f.da.startsWith('cerca:')) src = await commons(f.da.slice(6));
+    else {
+      const u = new URL(f.da);
+      if (u.protocol !== 'https:' || !(config.fonti_foto || []).includes(u.hostname)) throw new Error('sito non in config.fonti_foto');
+      if (!f.credito) throw new Error('manca il credito');
+      src = { url: f.da, pagina: f.da, credito: f.credito };
+    }
+    const res = await fetch(src.url, { headers: UA });
+    const tipo = (res.headers.get('content-type') || '').split(';')[0];
+    const est = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[tipo];
+    if (!res.ok || !est) throw new Error(`risposta ${res.status} ${tipo}`);
+    const dati = Buffer.from(await res.arrayBuffer());
+    if (dati.length > 8e6) throw new Error('file troppo grande');
+    await mkdir(`img/foto/${ed.data}`, { recursive: true });
+    f.file = `img/foto/${ed.data}/${r.id}-${n + 1}.${est}`;
+    await writeFile(f.file, dati);
+    f.credito = src.credito; f.pagina = src.pagina;
+    console.log('ok', f.file, f.pagina);
+  } catch (e) { console.log('senza foto', r.id, n + 1, e.message); }
+}
+
+const testo = JSON.stringify(ed, null, 1) + '\n';
+await writeFile('edizioni/ultima.json', testo);
+await writeFile(`edizioni/${ed.data}.json`, testo);

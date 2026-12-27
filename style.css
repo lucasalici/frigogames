@@ -28,3 +28,5 @@ dialog header{display:flex;justify-content:space-between;align-items:center}
 textarea{width:100%;font:16px Poppins,system-ui,sans-serif;border-radius:8px;padding:8px;margin:4px 0 8px}
 .nota{margin:8px 0}
 .attesa{text-align:center;padding-top:40vh}
+
+.conta{min-width:3ch;text-align:center}

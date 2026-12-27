@@ -2,11 +2,49 @@
   "orario": "07:00",
   "fuso": "Europe/Rome",
   "modalita": "bozza",
-  "rubriche_fisse": ["Prima pagina", "Frigo News", "Box uscite"],
-  "rubriche_a_rotazione": ["Made in Italy", "Un gioco, una storia", "Ma che roba era?", "Duello", "3 da giocare", "Tutto d'un fiato", "Il numero del giorno", "Accadde oggi", "Lettera dal Giappone", "Chi l'ha fatto", "Dentro l'industria", "Rumor alla prova"],
-  "rubriche_a_rotazione_al_giorno": [2, 3],
-  "fonti": ["VGC", "Gematsu", "Eurogamer", "GamesIndustry.biz", "Time Extension", "Multiplayer.it", "Everyeye", "IGN Italia", "IIDEA"],
-  "privilegia": ["angolo italiano", "proteste o movimenti della community", "autori con un seguito", "numeri davvero grandi"],
+  "rubriche_fisse": [
+    "Prima pagina",
+    "Frigo News",
+    "Box uscite"
+  ],
+  "rubriche_a_rotazione": [
+    "Made in Italy",
+    "Un gioco, una storia",
+    "Ma che roba era?",
+    "Duello",
+    "3 da giocare",
+    "Tutto d'un fiato",
+    "Il numero del giorno",
+    "Accadde oggi",
+    "Lettera dal Giappone",
+    "Chi l'ha fatto",
+    "Dentro l'industria",
+    "Rumor alla prova"
+  ],
+  "rubriche_a_rotazione_al_giorno": [
+    2,
+    3
+  ],
+  "fonti": [
+    "VGC",
+    "Gematsu",
+    "Eurogamer",
+    "GamesIndustry.biz",
+    "Time Extension",
+    "Multiplayer.it",
+    "Everyeye",
+    "IGN Italia",
+    "IIDEA"
+  ],
+  "privilegia": [
+    "angolo italiano",
+    "proteste o movimenti della community",
+    "autori con un seguito",
+    "numeri davvero grandi"
+  ],
   "escludi": [],
-  "max_ricerche_per_edizione": 40
+  "max_ricerche_per_edizione": 40,
+  "fonti_foto": [
+    "upload.wikimedia.org"
+  ]
 }
