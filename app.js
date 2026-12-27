@@ -189,11 +189,11 @@ function disegna(card, rubrica, i, tot, ed) {
     if (card.chi) blocco(ctx, card.chi, { y: y + 24, size: CORPO, altezza: 140, colore: '#ffffffc0' });
     credito(ctx, f);
   } else if (card.tipo === 'chiusa') {
-    // Ultima slide: la lettura di Frigogames, una domanda precisa e le fonti.
+    // Ultima slide: l'opinione di Luca, una domanda precisa e le fonti.
     fascia(ctx, rubrica);
     let fine = 960;
     if (card.posizione) {
-      let y = blocco(ctx, 'La nostra opinione', { y: 220, size: 56, grassetto: true, stretto: true, colore: chiaro ? '#b3362b' : GIALLO });
+      let y = blocco(ctx, 'La mia opinione', { y: 220, size: 56, grassetto: true, stretto: true, colore: chiaro ? '#b3362b' : GIALLO });
       y = blocco(ctx, card.posizione, { y: y + 20, size: 70, altezza: 430, grassetto: true, stretto: true, colore: ink }) + 50;
       ctx.fillStyle = ink; ctx.fillRect(M, y, 120, 12);
       fine = blocco(ctx, card.domanda, { y: y + 60, size: 62, altezza: 320, colore: ink });
@@ -532,7 +532,7 @@ const CAMPI = { piena: ['titolo', 'sotto'], apertura: ['titolo', 'sotto'], sched
   lista: ['titolo', 'voci'], domanda: ['testo'], fonti: ['fonti'] };
 // Campi che possono mancare: si aggiungono scrivendoli e si tolgono svuotandoli.
 const FACOLTATIVI = { flash: ['numero', 'chi'], scheda: ['prezzo', 'italiano'] };
-const NOMI = { titolo: 'Titolo', sotto: 'Sottotitolo', titoletto: 'Titoletto', testo: 'Testo', posizione: 'La nostra opinione', domanda: 'Domanda',
+const NOMI = { titolo: 'Titolo', sotto: 'Sottotitolo', titoletto: 'Titoletto', testo: 'Testo', posizione: 'La mia opinione', domanda: 'Domanda',
   quando: 'Data di lancio (giorno, mese, anno)', dove: 'Piattaforme', prezzo: 'Prezzo in € (vuoto se non è pubblicato)', italiano: 'Italiano (scrivi sì per la bandierina)', numero: 'Numero grande', chi: 'Chi lo dice', etichetta: 'Etichetta',
   fatti: 'Fatti (uno per riga)', voci: 'Voci (nome | quando, una per riga)', fonti: 'Fonti (nome | indirizzo, una per riga)' };
 const pieno = (v) => (Array.isArray(v) ? v.length > 0 : v != null && v !== '');

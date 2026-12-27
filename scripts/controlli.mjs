@@ -13,6 +13,7 @@ for (const r of ed.rubriche) {
     r.card.forEach((c, i) => { if (c.tipo === 'testo' && c.testo.replaceAll('**', '').length > 280) no(i + 1, `${c.testo.length} caratteri, massimo 280`); });
   }
   if (!r.card.some((c) => c.fonti?.length)) no('-', 'mancano le fonti');
+  if (/(^|[^\p{L}])(noi|nostr[aoie]|abbiamo)(?!\p{L})/iu.test((r.caption || '').replace(/“[^”]*”/g, ''))) no('-', 'plurale di redazione nella caption');
   if (r.hashtag.length > 3) no('-', 'più di 3 hashtag');
   if (r.hashtag.some((h) => h.startsWith('#'))) no('-', 'hashtag con il cancelletto: lo aggiunge già l’app');
   if (['stima', 'voce'].includes(r.tipo_notizia) && !r.card.some((c) => /stima|voce|rumor|leak/i.test(`${c.testo} ${c.sotto}`))) no('-', 'stima o voce non dichiarata in nessuna slide');
@@ -35,6 +36,7 @@ for (const r of ed.rubriche) {
     if (c.tipo === 'chiusa' && parole(c.posizione, c.domanda) > 30) no(n, `chiusura di ${parole(c.posizione, c.domanda)} parole, massimo 30`);
     const testo = [c.titolo, c.sotto, c.titoletto, c.testo, c.posizione, c.domanda, ...(c.fatti || [])].filter(Boolean).join(' | ');
     if (/, e /.test(testo)) no(n, 'virgola prima di "e"');
+    if (/(^|[^\p{L}])(noi|nostr[aoie]|abbiamo)(?!\p{L})/iu.test(testo.replace(/“[^”]*”/g, ''))) no(n, 'plurale di redazione: Luca scrive in prima persona singolare');
     if (/[—–!]/.test(testo)) no(n, 'trattino lungo o punto esclamativo');
   });
 }

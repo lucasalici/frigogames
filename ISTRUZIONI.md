@@ -18,6 +18,7 @@ Leggi `config.json`, `storico.json` e l'ultima edizione in `edizioni/`.
 - Limiti per rubrica (decisione di Luca, 27 dicembre): Approfondimento e Frigo News 3 giorni; Fatti in Italia al massimo un mese (`data_fatto` nella rubrica: il fatto più vecchio che cita); retrogaming nessun limite (`"retro": true` nella rubrica, con `data_fatto` lo stesso). Retrogaming vuol dire che il soggetto è un gioco o una console di una volta: non si usa per far passare una notizia vecchia su giochi di oggi. Dal Frigo e Box uscite seguono le loro regole.
 - Etichetta (decisione di Luca, 27 dicembre): una notizia confermata non porta etichetta, è scontato. Rumor, Leak e Stima si vedono sempre: l'app li disegna in un riquadro rosso in copertina, dal campo `tipo_notizia` della rubrica (`confermato`, `rumor`, `leak`, `stima`). Il campo si scrive sempre, anche quando è `confermato`. Non ripetere la parola nei testi.
 - Mai inventare cifre, date, nomi, citazioni o esperienze di Luca.
+- Frigogames è fatto da una persona sola (decisione di Luca, 27 dicembre): mai il plurale di redazione. Niente “noi”, “nostro”, “abbiamo” in slide e caption, tranne che nelle citazioni.
 - Una notizia già data torna solo con una novità vera, segnata come "Aggiornamento".
 - Ogni carosello chiude con le fonti e i link.
 - Prima di salvare, ricontrolla in un secondo passaggio nomi, cifre e date sulle fonti. La card che non supera il controllo si toglie.
@@ -62,7 +63,7 @@ Nel riepilogo ricorda a Luca che le sue foto restano sul telefono per 60 giorni:
 - Approfondimento (decisione di Luca, 27 dicembre: sostituisce la Prima pagina): una sola notizia, il carosello più lungo dell'edizione, da 8 a 10 slide. `id`: `approfondimento`, `nome`: `Approfondimento`, `testata`: sempre `FRIGO NEWS`, `tipo_notizia` e `data_fatto` nella rubrica. Copertina `piena`, poi card `testo` con `titolo` di 3-5 parole e `testo` di 280 caratteri al massimo, ognuna con un fatto nuovo, poi `chiusa`. Una slide dice che cosa non si sa ancora. Si sceglie la notizia con più materiale controllato: se i fatti non bastano per 8 slide, se ne sceglie un'altra. Non può essere la stessa di una Frigo News del giorno.
 - Card con un numero: `testo` con `numero` (la cifra grande), `etichetta` (cosa conta) e `testo`. Card di fatti: `testo` con `titolo` e `fatti` (3 righe brevi). Solo numeri e fatti controllati sulle fonti.
 - L’ultima slide è facoltativa: Luca può toglierla dall’app con “Slide”, poi “Togli l’ultima slide”. Scrivila sempre, per ultima.
-- Ogni carosello da pubblicare chiude con la slide `chiusa`: `posizione` (la lettura di Frigogames in una o due frasi), `domanda` (precisa), `fonti`. In tutto al massimo 30 parole. La posizione è una proposta: in bozza la approva Luca.
+- Ogni carosello da pubblicare chiude con la slide `chiusa`: `posizione` (l'opinione di Luca in una o due frasi, in prima persona singolare: “Per me…”, “Penso che…”. Il titolo “La mia opinione” lo mette l'app), `domanda` (precisa), `fonti`. In tutto al massimo 30 parole. La posizione è una proposta: in bozza la approva Luca.
 - Rubriche diverse dalle notizie (modello approfondimento): `apertura`, card `testo` con titoletto di 3-5 parole e al massimo 70 parole, `chiusa`. Il contatore lo mette l’app.
 - `testata`: "FRIGO NEWS" per le notizie, "DAL FRIGO" per le sue sotto-rubriche (verde #5b8a72), altrimenti il nome della rubrica.
 
