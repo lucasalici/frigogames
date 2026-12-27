@@ -350,6 +350,19 @@ function paginaCarosello(rubrica, ed, scaricabile) {
     pista.addEventListener('scroll', () => mostra(indice()), { passive: true }); mostra(0);
     barra.append(capo);
   }
+  // L'ultima slide (opinione, domanda e fonti) è facoltativa: Luca la toglie e la rimette.
+  if (scaricabile && (rubrica.tolta || rubrica.card.at(-1)?.tipo === 'chiusa')) {
+    const via = el('button', '', rubrica.tolta ? 'Rimetti ultima slide' : 'Togli ultima slide');
+    const mostra = () => { via.hidden = indice() !== rubrica.card.length - 1; };
+    pista.addEventListener('scroll', mostra, { passive: true }); mostra();
+    if (rubrica.card.length === 1) via.hidden = false;
+    via.onclick = () => {
+      if (rubrica.tolta) { rubrica.card.push(rubrica.tolta); delete rubrica.tolta; } else rubrica.tolta = rubrica.card.pop();
+      try { if (rubrica.tolta) localStorage.setItem(chiaveVia(ed, rubrica), '1'); else localStorage.removeItem(chiaveVia(ed, rubrica)); } catch { /* senza memoria vale fino alla chiusura */ }
+      p.rifai();
+    };
+    barra.append(via);
+  }
   const som = el('button', '', 'Sommario'); som.onclick = () => vai(pagine[1]); barra.append(som);
   if (scaricabile) { const s = el('button', 'forte', 'Scarica'); s.onclick = () => apriFoglio(rubrica, pista, ed); barra.append(s); }
   p.append(pista, barra); if (modo) p.append(modo); p.barra = barra; return p;
@@ -363,6 +376,7 @@ async function archivio(modo, fai) {
 // Foto e "a capo" valgono solo per l'edizione su cui sono stati messi: la chiave ha data e numero.
 // Quelli salvati prima di questa regola (senza numero) appartengono all'edizione 1.
 const chiaveFoto = (ed, r, i) => `${ed.data}:${ed.numero}:${r.id}:${i}`;
+const chiaveVia = (ed, r) => `senza:${ed.data}:${ed.numero}:${r.id}`;
 const chiavePosto = (ed, r, i) => `posto:${ed.data}:${ed.numero}:${r.id}:${i}`;
 const vecchia = (ed, r, i) => (String(ed.numero) === '1' ? `${ed.data}:${r.id}:${i}` : null);
 // Si salva una copia ridotta: basta per una card 1080x1440 e pesa poco.
@@ -457,6 +471,7 @@ async function correzioni(ed) {
       for (const [k, v] of Object.entries(t)) righe.push(`- ${r.id}, card ${i + 1}, ${k}: ${pieno(v) ? JSON.stringify(v) : '(tolto)'}`);
       if (foto.includes(chiaveFoto(ed, r, i))) righe.push(`- ${r.id}, card ${i + 1}, foto sostituita, credito: ${card.foto?.credito || '(nessuno)'}`);
     }
+    if (r.tolta) righe.push(`- ${r.id}, ultima slide tolta`);
     let c = null; try { c = localStorage.getItem(chiaveCaption(ed, r)); } catch { /* nessuna */ }
     if (c !== null) righe.push(`- ${r.id}, caption: ${JSON.stringify(c)}`);
   }
@@ -583,6 +598,9 @@ async function avvia() {
     k.originale = structuredClone(Object.fromEntries((CAMPI[k.tipo] || []).map((c) => [c, k[c]])));
     try { correggi(k, JSON.parse(localStorage.getItem(chiaveCapo(ed, r, i)) || (vecchia(ed, r, i) && localStorage.getItem('acapo:' + vecchia(ed, r, i))) || '{}')); } catch { /* niente da ripristinare */ }
   });
+  for (const r of ed.rubriche) {
+    try { if (localStorage.getItem(chiaveVia(ed, r)) && r.card.at(-1)?.tipo === 'chiusa') r.tolta = r.card.pop(); } catch { /* resta */ }
+  }
   const giallo = (nome, tipo) => ({ id: tipo, nome, colore: '#ffbd59', card: [{ tipo }] });
   const cover = paginaCarosello(giallo('Scorri in su ↑', 'cover'), ed, false);
   const sommario = el('section', 'pagina sommario');
@@ -598,6 +616,15 @@ async function avvia() {
   else cercaBozza(pubblicata, testa);
   const apri = el('button', '', 'Archivio'); apri.onclick = apriArchivio; testa.append(apri);
   const rubriche = ed.rubriche.map((r) => paginaCarosello(r, ed, true));
+  // Quando si toglie o si rimette una slide si rifà la pagina e si resta sull'ultima card.
+  const monta = (i) => {
+    rubriche[i].rifai = () => {
+      const vecchia = rubriche[i], nuova = paginaCarosello(ed.rubriche[i], ed, true);
+      pagine[pagine.indexOf(vecchia)] = nuova; rubriche[i] = nuova; monta(i); vecchia.replaceWith(nuova);
+      const pista = nuova.querySelector('.pista'); pista.scrollLeft = pista.scrollWidth; pista.dispatchEvent(new Event('scroll'));
+    };
+  };
+  rubriche.forEach((_, i) => monta(i));
   ed.rubriche.forEach((r, i) => {
     const prima = r.card[0], b = el('button', i ? 'riquadro' : 'riquadro grande');
     b.style.setProperty('--c', r.colore);
