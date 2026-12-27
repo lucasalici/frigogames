@@ -24,7 +24,12 @@ async function scarica(url) {
 async function commons(cerca) {
   const q = new URLSearchParams({ action: 'query', format: 'json', generator: 'search', gsrsearch: `${cerca} filetype:bitmap`,
     gsrnamespace: '6', gsrlimit: '10', prop: 'imageinfo', iiprop: 'url|extmetadata|size', iiurlwidth: '1600' });
-  const r = await (await scarica(`https://commons.wikimedia.org/w/api.php?${q}`)).json();
+  let r;
+  for (let volta = 1; volta <= 6; volta++) {
+    r = await (await scarica(`https://commons.wikimedia.org/w/api.php?${q}`)).json();
+    if (!r.error) break;
+    await pausa(20000);
+  }
   if (r.error) throw new Error(`Commons: ${r.error.info}`);
   for (const p of Object.values(r.query?.pages || {}).sort((a, b) => a.index - b.index)) {
     const i = p.imageinfo?.[0], m = i?.extmetadata, licenza = m?.LicenseShortName?.value || '';
