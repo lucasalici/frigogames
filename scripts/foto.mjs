@@ -10,10 +10,22 @@ const ed = JSON.parse(await readFile('edizioni/ultima.json', 'utf8'));
 const pulito = (s = '') => s.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 50);
 const usate = new Set();
 
+// Wikimedia limita le richieste ravvicinate: si va piano e si riprova.
+const pausa = (ms) => new Promise((ok) => setTimeout(ok, ms));
+async function scarica(url) {
+  for (let volta = 1; ; volta++) {
+    await pausa(2000);
+    const res = await fetch(url, { headers: UA });
+    if (res.status !== 429 || volta === 4) { if (!res.ok) throw new Error(`risposta ${res.status}`); return res; }
+    await pausa(1000 * Math.min(Number(res.headers.get('retry-after')) || 15 * volta, 60));
+  }
+}
+
 async function commons(cerca) {
   const q = new URLSearchParams({ action: 'query', format: 'json', generator: 'search', gsrsearch: `${cerca} filetype:bitmap`,
     gsrnamespace: '6', gsrlimit: '10', prop: 'imageinfo', iiprop: 'url|extmetadata|size', iiurlwidth: '1600' });
-  const r = await (await fetch(`https://commons.wikimedia.org/w/api.php?${q}`, { headers: UA })).json();
+  const r = await (await scarica(`https://commons.wikimedia.org/w/api.php?${q}`)).json();
+  if (r.error) throw new Error(`Commons: ${r.error.info}`);
   for (const p of Object.values(r.query?.pages || {}).sort((a, b) => a.index - b.index)) {
     const i = p.imageinfo?.[0], m = i?.extmetadata, licenza = m?.LicenseShortName?.value || '';
     if (!i || usate.has(i.thumburl) || i.width < 900 || !LIBERA.test(licenza)) continue;
@@ -35,7 +47,7 @@ for (const r of ed.rubriche) for (const [n, card] of r.card.entries()) {
       if (!f.credito) throw new Error('manca il credito');
       src = { url: f.da, pagina: f.da, credito: f.credito };
     }
-    const res = await fetch(src.url, { headers: UA });
+    const res = await scarica(src.url);
     const tipo = (res.headers.get('content-type') || '').split(';')[0];
     const est = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[tipo];
     if (!res.ok || !est) throw new Error(`risposta ${res.status} ${tipo}`);
