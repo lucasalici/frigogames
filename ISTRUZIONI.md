@@ -81,6 +81,9 @@ La Prima pagina resta con 4 card `piena`.
 - Per Un gioco, una storia; Ma che roba era?; 3 da giocare; Tutto d’un fiato; Duello; 30 secondi e Top 10 segui DAL-FRIGO.md.
 - Ogni rubrica ha il suo colore in `config.json` (`colori_rubriche`): copialo in `colore` dentro l’edizione. La prima slide deve dire di che rubrica si tratta.
 
+## Fonti
+La lista `fonti` in `config.json` è internazionale: un bacino, non tutta da leggere ogni giorno. Per ogni notizia cerca prima la fonte diretta (produttore, store, istituzione), poi le testate in lista, nella lingua originale. Cerca ogni giorno almeno in italiano, inglese e giapponese. Se usi una fonte fuori lista, scrivilo nel registro.
+
 ## File
 Salva in `edizioni/AAAA-MM-GG.json` e copia lo stesso contenuto in `edizioni/ultima.json` (è il file che legge il sito): `data`, `numero`, `rubriche[]` con `id`, `nome`, `colore`, `card[]`, `caption`, `hashtag[]` (massimo 3).
 Tipi di card: `piena` (titolo, sotto, foto), `scheda` (titolo, quando, dove, prezzo, italiano, testo, foto), `flash` (titoletto, numero o chi facoltativi, testo, foto), `chiusa` (posizione, domanda, fonti), `apertura` (titolo, sotto, foto), `testo` (titolo facoltativo, testo, oppure numero/etichetta/testo, oppure titolo/fatti, foto), `lista` (titolo, voci), `domanda` (testo), `fonti` (fonti[] con nome e url). `**così**` è grassetto.
