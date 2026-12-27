@@ -130,7 +130,7 @@ Le rubriche in `rubriche_in_pausa` di `config.json` (tra cui Lettera dal Giappon
 
 ## Gioco Adesso (richiesta di Luca, 27 dicembre)
 - È una sezione fissa dell’app, l’ultima del sommario, rossa `#ea6358`. Non fa parte dell’edizione: non scriverla nel JSON, non contarla, non metterla tra i consigliati.
-- Una sola scheda: testatina GIOCO ADESSO, una foto e un titolo, tutti e due scelti da Luca. Il titolo sta su due o tre righe. L’etichetta (Demo, Early access, Anteprima, Beta o una scritta da Luca) è facoltativa. La foto sta sopra il titolo oppure a tutta scheda. Con “Scheda”, poi “Duplica la scheda”, ne fa un’altra con la stessa grafica.
+- Una sola scheda, uguale al modello Canva di Luca: scritta GIOCO ADESSO a sinistra, due screenshot 16:9 interi (piccolo in alto a destra, grande al centro), titolo centrato su due o tre righe. Titolo e foto li sceglie Luca. Le foto non si tagliano. Etichetta facoltativa in fondo (Demo, Early access, Anteprima, Beta o una scritta da Luca). Con “Trailer” la scritta diventa GUARDO ADESSO e c’è il nastro giallo. Con “Scheda”, poi “Duplica la scheda”, ne fa un’altra con la stessa grafica.
 - Ogni scheda è un post a immagine singola: niente slide “segui”, opinione, domanda, freccia e contatore.
 - Le schede restano sul telefono di Luca da un giorno all’altro. Quelle pubblicate spariscono dopo 7 giorni.
 - La caption parte da “Gioco adesso a [titolo].” e il resto lo scrive Luca.

@@ -186,6 +186,43 @@ function segui(ctx, fondo) {
   ctx.restore();
 }
 
+// Gioco Adesso, come il modello Canva di Luca: due screenshot 16:9 interi (piccolo in alto a destra, grande al centro),
+// scritta a sinistra, titolo centrato, etichetta in fondo. Le foto non si tagliano: la cornice prende la loro forma.
+function intera(ctx, f, x, y, w, h, aDestra) {
+  if (!f || f.vuota) return ingombro(ctx, x, y, w, h);
+  const k = Math.min(w / f.img.width, h / f.img.height) * (f.zoom || 1), a = f.img.width * k, b = f.img.height * k;
+  const bw = Math.min(w, a), bh = Math.min(h, b), bx = aDestra ? x + w - bw : x, by = aDestra ? y : y + (h - bh) / 2;
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 16; ctx.fillStyle = '#000'; ctx.fillRect(bx, by, bw, bh); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.clip();
+  ctx.drawImage(f.img, bx + (bw - a) * (f.fx ?? 0.5), by + (bh - b) * (f.fy ?? 0.5), a, b); ctx.restore();
+  f.geo = { w: bw, h: bh, a, b };
+}
+const eTrailer = (c) => /^trailer$/i.test(c.etichetta || '');
+function giocoAdessoCard(ctx, card, rubrica) {
+  intera(ctx, card.foto2, 388, 0, 692, 389, true); intera(ctx, card.foto, 0, 444, 1033, 581);
+  // Scritta su due righe, un po' storta.
+  ctx.save(); ctx.translate(162, 130); ctx.rotate(-0.02); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '74px Knewave'; ctx.fillText(eTrailer(card) ? 'GUARDO' : 'GIOCO', 0, -28); ctx.fillText('ADESSO', 0, 34); ctx.restore();
+  const chi = card.foto?.credito || card.foto2?.credito;
+  if (chi) { ctx.font = '400 22px Poppins'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#ffffffd0'; ctx.fillText(chi, W - 20, H - 14, W - 40); }
+  const nota = card.etichetta && !eTrailer(card);
+  if (card.titolo) {
+    // Va a capo dopo i due punti, come nei post. Due righe se il corpo resta almeno a 80, altrimenti tre.
+    const largoMax = W - 120, spezzato = card.titolo.includes('\n') ? card.titolo : card.titolo.replace(/: /, ':\n');
+    let s, r;
+    const prova = (t, max, da, min) => { for (s = da; ; s -= 2) { r = righe(ctx, t, s, largoMax, true, true); const ok = r.length <= max && r.every((x) => x.reduce((q, z) => q + z.w, 0) <= largoMax); if (ok || s <= min) return ok; } };
+    if (!prova(spezzato, 2, 96, 80) && !prova(card.titolo, 2, 96, 80)) prova(card.titolo, 3, nota ? 78 : 92, 44);
+    const passo = s * 1.12;
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    r.forEach((riga, n) => { let x = (W - riga.reduce((q, z) => q + z.w, 0)) / 2; for (const z of riga) { ctx.font = `${z.bold ? 700 : 400} ${s}px Poppins`; scritta(ctx, z.t, x, 1080 + s / 2 + n * passo, STRETTO * s); x += z.w; } });
+  }
+  if (nota) { let e = 46; do ctx.font = `400 ${e}px Poppins`; while (ctx.measureText(card.etichetta).width > W - 160 && (e -= 2) > 24); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(card.etichetta, W / 2, 1378); }
+  if (eTrailer(card)) {
+    ctx.save(); ctx.translate(900, 546); ctx.rotate(-0.14); ctx.fillStyle = GIALLO; ctx.fillRect(-195, -50, 480, 100);
+    ctx.font = '700 66px Poppins'; ctx.fillStyle = '#111'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const t = 'TRAILER'; ctx.textAlign = 'left'; scritta(ctx, t, -largo(ctx, t, -2.6) / 2, 5, -2.6); ctx.restore();
+  }
+}
+
 function disegna(card, rubrica, i, tot, ed) {
   if (card.tipo === 'gioco') { i = 0; tot = 1; } // ogni scheda è un post a sé: niente freccia e contatore
   const c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -210,23 +247,7 @@ function disegna(card, rubrica, i, tot, ed) {
     blocco(ctx, sotto, { y: y + t.h + 24, size: s.size, altezza: s.h + 1, colore: '#fff' });
     credito(ctx, f);
   } else if (card.tipo === 'gioco') {
-    // Gioco Adesso: foto sopra e titolo sotto, su fondo rosso. La foto cede spazio se il titolo va su tre righe.
-    // Con "Foto a tutta scheda" (posa) il titolo sta sopra la foto: va bene per le foto verticali.
-    const testo = card.titolo || '';
-    // Due righe se il corpo resta almeno a 92, altrimenti tre.
-    let s, r;
-    const prova = (max, min) => { s = 124; do { s -= 4; r = righe(ctx, testo, s, W - 2 * M, true, true); } while (s > min && (r.length > max || r.some((x) => x.reduce((t, q) => t + q.w, 0) > W - 2 * M))); return r.length <= max; };
-    if (!prova(2, 92)) prova(3, CORPO);
-    const y = 1375 - r.length * s * 1.3, alto = Math.round(y - (card.etichetta ? 92 : 0));
-    if (card.posa) { sfondo(ctx, f); sfuma(ctx, alto - 420, alto, 0, .8); ctx.fillStyle = '#000000cc'; ctx.fillRect(0, alto, W, H - alto); credito(ctx, f); }
-    else if (f) foto(ctx, f, 0, 156, W, alto - 50 - 156);
-    fascia(ctx, rubrica);
-    if (card.etichetta) {
-      ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; let e = 40;
-      do ctx.font = `700 ${e}px Poppins`; while (ctx.measureText(card.etichetta).width > W - 2 * M - 48 && (e -= 2) > 20);
-      ctx.fillStyle = GIALLO; ctx.fillRect(M, alto, ctx.measureText(card.etichetta).width + 48, 68); ctx.fillStyle = '#111111'; ctx.fillText(card.etichetta, M + 24, alto + 36);
-    }
-    if (testo) blocco(ctx, testo, { y, size: s, altezza: H, grassetto: true, stretto: true, colore: '#fff' });
+    giocoAdessoCard(ctx, card, rubrica);
   } else if (card.tipo === 'flash') {
     // Modello "flash": foto piena, un titoletto, un solo fatto (numero o citazione).
     ctx.fillStyle = '#1c1a17'; ctx.fillRect(0, 0, W, H); sfondo(ctx, f);
@@ -381,18 +402,18 @@ const leggi = (k) => { try { return localStorage.getItem(k); } catch { return nu
 const ricorda = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* vale fino alla chiusura */ } };
 
 // ---- A che punto è un carosello ----
-const mancaFoto = (c) => Boolean(c.foto?.vuota);
+const mancaFoto = (c) => Boolean(c.foto?.vuota || c.foto2?.vuota); // foto2: lo screenshot piccolo di Gioco Adesso
 const vuota = (c) => (CON_FOTO.includes(c.tipo) && c.tipo !== 'fonti' ? { vuota: true } : undefined);
 const senzaFoto = (r) => r.card.flatMap((c, i) => (mancaFoto(c) ? [i] : []));
 // Le rubriche interne servono solo a Luca: niente pubblicazione e niente foto da chiedere.
 const interna = (r) => r.interna || r.nome === 'Box uscite';
 // ---- Gioco Adesso: sezione fissa, fuori dall'edizione. Le schede stanno sul telefono e ognuna è un post da una sola immagine ----
 const eGioco = (r) => r.id === 'gioco';
-const ETICHETTE = ['Demo', 'Early access', 'Anteprima', 'Beta'];
-const nuovaScheda = () => ({ tipo: 'gioco', id: `${oggi()}:gioco:${Date.now()}`, foto: { vuota: true } });
+const ETICHETTE = ['Demo', 'Early access', 'Anteprima', 'Beta', 'Trailer'];
+const nuovaScheda = () => ({ tipo: 'gioco', id: `${oggi()}:gioco:${Date.now()}`, foto: { vuota: true }, foto2: { vuota: true } });
 const salvaSchede = (r) => ricorda('schede-gioco', JSON.stringify(r.card.map((c) => c.id)));
 const singola = (r, n) => ({ ...r, chiave: r.card[n].id, card: [r.card[n]] });
-const scorda = (id) => { for (const k of ['acapo', 'posto', 'caption', 'pubblicato']) ricorda(`${k}:${id}`, null); archivio('readwrite', (s) => s.delete(id)).catch(() => { /* niente da togliere */ }); };
+const scorda = (id) => { for (const k of ['acapo', 'posto', 'caption', 'pubblicato']) ricorda(`${k}:${id}`, null); ricorda(`posto:${id}:2`, null); archivio('readwrite', (s) => { s.delete(`${id}:2`); return s.delete(id); }).catch(() => { /* niente da togliere */ }); };
 function giocoAdesso() {
   let id = []; try { id = JSON.parse(leggi('schede-gioco') || '[]'); } catch { /* si riparte da una scheda */ }
   // Una scheda pubblicata resta 7 giorni, poi lascia il posto: troppe card insieme appesantiscono il telefono.
@@ -502,29 +523,62 @@ function paginaCarosello(rubrica, ed, scaricabile) {
       } catch { avvisa('Il credito è nella card ma non sono riuscito a salvarlo.'); }
     };
 
+    // Gioco Adesso: due foto. Si scelgono insieme o una alla volta (dove); con una sola si riempie il primo posto libero.
+    const sceglie2 = el('input'); sceglie2.type = 'file'; sceglie2.accept = 'image/*'; sceglie2.hidden = true; let dove = null;
+    const chiedi2 = (q) => { dove = q; bersaglio = indice(); sceglie2.multiple = !q; sceglie2.click(); };
+    const conserva = async (n, q) => {
+      const f = rubrica.card[n][q], k = chiaveFoto(ed, rubrica, n, q);
+      ricorda(chiavePosto(ed, rubrica, n, q), f.vuota ? null : JSON.stringify({ fx: f.fx ?? 0.5, fy: f.fy ?? 0.5, zoom: f.zoom || 1 }));
+      if (f.vuota) return archivio('readwrite', (s) => s.delete(k));
+      const blob = await ridotta(f.img); await archivio('readwrite', (s) => s.put({ blob, credito: f.credito || '' }, k));
+    };
+    const conservaTutte = async (n) => { try { await conserva(n, 'foto'); await conserva(n, 'foto2'); } catch { avvisa('Le foto sono nella scheda ma non sono riuscito a salvarle: pubblica prima di chiudere.'); } };
+    sceglie2.onchange = async () => {
+      const n = bersaglio, card = rubrica.card[n], file = [...sceglie2.files], credito = card.foto.credito || card.foto2.credito || '';
+      const posti = dove ? [dove] : file.length > 1 ? ['foto', 'foto2'] : [card.foto.vuota ? 'foto' : 'foto2'];
+      for (const [i, q] of posti.entries()) {
+        if (!file[i]) continue;
+        const img = new Image(); img.src = URL.createObjectURL(file[i]);
+        try { await img.decode(); } catch { avvisa('Non riesco ad aprire questa foto. Prova con un JPG o PNG.'); continue; }
+        card[q] = { img, credito, mia: true };
+      }
+      sceglie2.value = ''; navigator.storage?.persist?.().catch(() => {}); cambiata(n); await conservaTutte(n);
+    };
+    const menuDueFoto = () => {
+      const n = indice(), c = rubrica.card[n], g = !c.foto.vuota, k = !c.foto2.vuota;
+      if (!g && !k) return chiedi2();
+      menu('Foto della scheda', [
+        [g ? 'Cambia la foto grande' : 'Metti la foto grande', () => chiedi2('foto')], [k ? 'Cambia la foto piccola' : 'Metti la foto piccola', () => chiedi2('foto2')],
+        ...(g && k ? [['Scambia grande e piccola', () => { [c.foto, c.foto2] = [c.foto2, c.foto]; cambiata(n); conservaTutte(n); }]] : []),
+        ...(g ? [['Ingrandisci e sposta la grande', () => iniziaSposta(n, 'foto')]] : []), ...(k ? [['Ingrandisci e sposta la piccola', () => iniziaSposta(n, 'foto2')]] : []),
+        ['Credito', async () => { const t = await chiediCredito(c.foto.credito || c.foto2.credito || ''); if (t === null) return; for (const q of ['foto', 'foto2']) if (!c[q].vuota) c[q].credito = t; cambiata(n); conservaTutte(n); }, c.foto.credito || c.foto2.credito || 'Facoltativo, in piccolo in fondo'],
+        ['Togli le foto', () => { c.foto = { vuota: true }; c.foto2 = { vuota: true }; cambiata(n); conservaTutte(n); }],
+      ]);
+    };
+
     // "Sposta": si trascina la foto dentro la card, con due dita o con − e + la si ingrandisce.
     const meno = el('button', '', '−'), piu = el('button', '', '+'), centra = el('button', '', 'Centra'), fatto = el('button', 'forte', 'Fatto');
     meno.ariaLabel = 'Rimpicciolisci la foto'; piu.ariaLabel = 'Ingrandisci la foto';
     const modo = el('div', 'barra modo'); modo.hidden = true; modo.append(el('span', '', 'Trascina la foto'), meno, piu, centra, fatto);
     const limita = (v, a, b) => Math.max(a, Math.min(b, v));
-    let attiva = null, inAttesa = false; const dita = new Map();
+    let attiva = null, quale = 'foto', inAttesa = false; const dita = new Map();
     const presto = () => { if (inAttesa) return; inAttesa = true; requestAnimationFrame(() => { inAttesa = false; if (attiva !== null) rifaiCard(attiva); }); };
-    const iniziaSposta = (n) => { attiva = n; vaiA(n, true); p.classList.add('sposta'); barra.hidden = true; punti.hidden = true; torna.hidden = true; modo.hidden = false; };
+    const iniziaSposta = (n, q = 'foto') => { attiva = n; quale = q; vaiA(n, true); p.classList.add('sposta'); barra.hidden = true; punti.hidden = true; torna.hidden = true; modo.hidden = false; };
     fatto.onclick = () => {
-      const f = rubrica.card[attiva].foto;
-      ricorda(chiavePosto(ed, rubrica, attiva), JSON.stringify({ fx: f.fx ?? 0.5, fy: f.fy ?? 0.5, zoom: f.zoom || 1 }));
+      const f = rubrica.card[attiva][quale];
+      ricorda(chiavePosto(ed, rubrica, attiva, quale), JSON.stringify({ fx: f.fx ?? 0.5, fy: f.fy ?? 0.5, zoom: f.zoom || 1 }));
       attiva = null; dita.clear(); p.classList.remove('sposta'); barra.hidden = false; punti.hidden = false; torna.hidden = false; modo.hidden = true;
     };
-    const zoom = (d) => { const f = rubrica.card[attiva].foto; f.zoom = limita((f.zoom || 1) * d, 1, 4); presto(); };
+    const zoom = (d) => { const f = rubrica.card[attiva][quale]; f.zoom = limita((f.zoom || 1) * d, 1, 4); presto(); };
     meno.onclick = () => zoom(1 / 1.15); piu.onclick = () => zoom(1.15);
-    centra.onclick = () => { Object.assign(rubrica.card[attiva].foto, { fx: 0.5, fy: 0.5, zoom: 1 }); presto(); };
+    centra.onclick = () => { Object.assign(rubrica.card[attiva][quale], { fx: 0.5, fy: 0.5, zoom: 1 }); presto(); };
     pista.addEventListener('pointerdown', (e) => { if (attiva === null || !pista.children[attiva].contains(e.target)) return; dita.set(e.pointerId, { x: e.clientX, y: e.clientY }); pista.setPointerCapture(e.pointerId); e.preventDefault(); });
     pista.addEventListener('pointermove', (e) => {
       const da = dita.get(e.pointerId); if (attiva === null || !da) return;
       const qui = { x: e.clientX, y: e.clientY }, altro = [...dita].find(([id]) => id !== e.pointerId)?.[1];
       dita.set(e.pointerId, qui);
       if (altro) { const prima = Math.hypot(da.x - altro.x, da.y - altro.y); if (prima > 10) zoom(Math.hypot(qui.x - altro.x, qui.y - altro.y) / prima); return; }
-      const f = rubrica.card[attiva].foto, g = f.geo, s = W / pista.children[attiva].firstChild.getBoundingClientRect().width;
+      const f = rubrica.card[attiva][quale], g = f.geo, s = W / pista.children[attiva].firstChild.getBoundingClientRect().width;
       if (Math.abs(g.w - g.a) > 1) f.fx = limita((f.fx ?? 0.5) + (qui.x - da.x) * s / (g.w - g.a), 0, 1);
       if (Math.abs(g.h - g.b) > 1) f.fy = limita((f.fy ?? 0.5) + (qui.y - da.y) * s / (g.h - g.b), 0, 1);
       presto();
@@ -534,6 +588,7 @@ function paginaCarosello(rubrica, ed, scaricabile) {
     bFoto = azione('Foto', 'foto'); bTesti = azione('Testi', 'testi');
     const bSlide = azione(eGioco(rubrica) ? 'Scheda' : 'Slide', 'slide'), bPubblica = azione('Pubblica', 'pubblica', 'forte');
     bFoto.onclick = () => {
+      if (eGioco(rubrica)) return menuDueFoto();
       const n = bersaglio = indice(), c = rubrica.card[n];
       if (!c.foto?.img || mancaFoto(c)) return scegli.click();
       menu(`Foto della ${eGioco(rubrica) ? 'scheda' : 'slide'} ${n + 1}`, [['Cambia foto', () => scegli.click()], ['Sposta e ingrandisci', () => iniziaSposta(n)],
@@ -554,7 +609,6 @@ function paginaCarosello(rubrica, ed, scaricabile) {
           ['Un’altra', () => bTesti.click(), 'La scrivi tu in “Testi”'], ...(c.etichetta ? [['Togli l’etichetta', () => imposta('etichetta')]] : [])]);
         return menu(`Scheda ${n + 1} di ${rubrica.card.length}`, [
           ['Etichetta', etichette, c.etichetta || 'Demo, Early access, Anteprima, Beta o un’altra'],
-          [c.posa ? 'Foto sopra, titolo sotto' : 'Foto a tutta scheda', () => imposta('posa', c.posa ? '' : 'piena'), c.posa ? 'Per gli screenshot orizzontali' : 'Per le foto verticali, con il titolo sopra la foto'],
           ['Duplica la scheda', () => { rubrica.card.push(nuovaScheda()); salvaSchede(rubrica); p.rifai(rubrica.card.length - 1); }, 'Stessa grafica, titolo e foto da scegliere'],
           ['Cancella la scheda', () => menu(`Cancello ${c.titolo ? `“${c.titolo.replaceAll('**', '')}”` : 'la scheda'}?`, [['Sì, cancella', togli, 'Titolo, foto e caption spariscono dal telefono']])],
         ]);
@@ -576,7 +630,7 @@ const qc = rubrica.card.findIndex((x) => x.tipo === 'chiusa'), quale = (rubrica.
       if (!eGioco(rubrica)) return apriFoglio(rubrica, pista, ed, vaiA);
       const n = indice(); apriFoglio(singola(rubrica, n), { children: [pista.children[n]] }, ed, () => vaiA(n));
     }; bPubblica.hidden = interna(rubrica);
-    barra.append(bFoto, bTesti, bSlide, bPubblica, scegli); p.append(testata, pista, punti, barra, modo);
+    barra.append(bFoto, bTesti, bSlide, bPubblica, scegli, sceglie2); p.append(testata, pista, punti, barra, modo);
   } else p.append(testata, pista, barra);
   pista.addEventListener('scroll', aggiorna, { passive: true }); aggiorna();
   p.barra = barra; return p;
@@ -593,10 +647,10 @@ async function archivio(modo, fai) {
 // Quelli salvati prima di questa regola (senza numero) appartengono all'edizione 1.
 // Le schede di Gioco Adesso non dipendono dall'edizione: la chiave è la loro.
 const radice = (ed, r) => r.chiave || `${ed.data}:${ed.numero}:${r.id}`;
-const chiaveFoto = (ed, r, i) => r.card[i]?.id || `${radice(ed, r)}:${i}`;
+const chiaveFoto = (ed, r, i, q) => (r.card[i]?.id || `${radice(ed, r)}:${i}`) + (q === 'foto2' ? ':2' : '');
 const chiaveVia = (ed, r) => `senza:${ed.data}:${ed.numero}:${r.id}`;
 const chiaveEtichetta = (ed, r, i) => `noetichetta:${ed.data}:${ed.numero}:${r.id}:${i}`;
-const chiavePosto = (ed, r, i) => `posto:${chiaveFoto(ed, r, i)}`;
+const chiavePosto = (ed, r, i, q) => `posto:${chiaveFoto(ed, r, i, q)}`;
 const vecchia = (ed, r, i) => (String(ed.numero) === '1' && !eGioco(r) ? `${ed.data}:${r.id}:${i}` : null);
 // Si salva una copia ridotta: basta per una card 1080x1440 e pesa poco.
 function ridotta(img) {
@@ -611,6 +665,14 @@ async function ripristinaFoto(ed) {
   const limite = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);
   for (const k of chiavi) if (k.slice(0, 10) < limite) await archivio('readwrite', (s) => s.delete(k));
   for (const r of ed.rubriche) for (const [i, card] of r.card.entries()) {
+    if (eGioco(r)) {
+      for (const q of ['foto', 'foto2']) {
+        const k = chiaveFoto(ed, r, i, q); if (!chiavi.includes(k)) continue;
+        const v = await archivio('readonly', (s) => s.get(k)), img = new Image(); img.src = URL.createObjectURL(v.blob);
+        try { await img.decode(); card[q] = { img, credito: v.credito || '', mia: true }; } catch { /* resta lo spazio vuoto */ }
+      }
+      continue;
+    }
     const k = [chiaveFoto(ed, r, i), vecchia(ed, r, i)].find((x) => chiavi.includes(x));
     if (!k || !CON_FOTO.includes(card.tipo)) continue;
     const v = await archivio('readonly', (s) => s.get(k)), img = new Image();
@@ -749,7 +811,7 @@ async function mandaUna(rubrica, pista, n) {
 const chiaveCaption = (ed, r) => `caption:${radice(ed, r)}`;
 const chiavePubblicato = (ed, r) => `pubblicato:${radice(ed, r)}`;
 // Con più fonti si scrive "Fonti:".
-const captionDi = (r) => eGioco(r) ? (r.card[0].titolo ? `Gioco adesso a ${r.card[0].titolo.replaceAll('**', '').replace(/\s+/g, ' ')}. ` : '') : `${r.caption.replace(/^Fonte: (?=.*,)/m, 'Fonti: ')}\n\n${r.hashtag.slice(0, 3).map((h) => '#' + h.replace(/^#+/, '')).join(' ')}`;
+const captionDi = (r) => eGioco(r) ? (r.card[0].titolo ? `${eTrailer(r.card[0]) ? 'Guardo adesso il trailer di' : 'Gioco adesso a'} ${r.card[0].titolo.replaceAll('**', '').replace(/\s+/g, ' ')}. ` : '') : `${r.caption.replace(/^Fonte: (?=.*,)/m, 'Fonti: ')}\n\n${r.hashtag.slice(0, 3).map((h) => '#' + h.replace(/^#+/, '')).join(' ')}`;
 
 async function apriFoglio(rubrica, pista, ed, vaiA) {
   const d = $('#foglio'), box = $('#immagini'), testo = $('#caption'), via = $('#condividi'), segna = $('#segna'), avvisi = $('#avvisi');
@@ -762,7 +824,7 @@ async function apriFoglio(rubrica, pista, ed, vaiA) {
 const m = senzaFoto(rubrica);
     if (eGioco(rubrica)) {
       if (!rubrica.card[0].titolo) avvisi.append(el('p', '', 'Manca il titolo: chiudi e scrivilo con “Testi”.'));
-      if (m.length) avvisi.append(el('p', '', 'Manca la foto: chiudi e mettila con “Foto”.'));
+      if (m.length) avvisi.append(el('p', '', 'Mancano le foto: ne servono due, chiudi e mettile con “Foto”.'));
     } else if (m.length) {
       const b = el('button', 'riga', m.length === 1 ? `Manca la foto nella slide ${m[0] + 1}` : `Mancano ${m.length} foto`);
       b.append(el('small', '', m.length === 1 ? 'Tocca per andarci' : `Slide ${m.map((n) => n + 1).join(', ')}. Tocca per andare alla prima`));
@@ -866,10 +928,10 @@ async function avvia() {
   frigo = new Image(); frigo.src = 'img/frigo.png'; await frigo.decode();
   if (!inArchivio) ed.rubriche.push(giocoAdesso());
   // Le foto le mette solo Luca: quelle scritte nell'edizione non si usano, al loro posto c'è l'ingombro.
-  for (const r of ed.rubriche) for (const k of r.card) k.foto = vuota(k);
+  for (const r of ed.rubriche) for (const k of r.card) { k.foto = vuota(k); if (eGioco(r)) k.foto2 = vuota(k); }
   try { await ripristinaFoto(ed); } catch { /* senza memoria restano le foto dell'edizione */ }
   for (const r of ed.rubriche) r.card.forEach((k, i) => {
-    if (k.foto) try { Object.assign(k.foto, JSON.parse(localStorage.getItem(chiavePosto(ed, r, i)) || '{}')); } catch { /* resta centrata */ }
+    for (const q of ['foto', 'foto2']) if (k[q]) try { Object.assign(k[q], JSON.parse(localStorage.getItem(chiavePosto(ed, r, i, q)) || '{}')); } catch { /* resta centrata */ }
     k.originale = structuredClone(Object.fromEntries((CAMPI[k.tipo] || []).map((c) => [c, k[c]])));
     try { correggi(k, JSON.parse(localStorage.getItem(chiaveCapo(ed, r, i)) || (vecchia(ed, r, i) && localStorage.getItem('acapo:' + vecchia(ed, r, i))) || '{}')); } catch { /* niente da ripristinare */ }
   });
