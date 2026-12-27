@@ -8,39 +8,36 @@
    "colore": "#ea6358",
    "card": [
     {
-     "tipo": "apertura",
-     "titolo": "GoldenEye, 73 pagine dal passato",
-     "sotto": "spedite in anonimo a chi le conserva",
+     "tipo": "piena",
+     "titolo": "73 pagine di GoldenEye",
+     "sotto": "Confermato. Appunti, fax e mappe dal 1995 sono arrivati in anonimo alla Video Game History Foundation.",
      "foto": {
-      "da": "cerca:Nintendo 64 console",
-      "file": "img/foto/2026-12-27/prima-1.png",
-      "credito": "Evan-Amos · Public domain",
-      "pagina": "https://commons.wikimedia.org/wiki/File:N64-Console-Set.png"
+      "da": "cerca:Nintendo 64 cartridges|Nintendo 64 controller"
      }
     },
     {
-     "tipo": "testo",
-     "testo": "**Confermato.** Dal Regno Unito è arrivato un pacco alla Video Game History Foundation. Dentro c'erano 73 pagine di appunti, fax e mappe sulla nascita di GoldenEye 007, il gioco di Rare per Nintendo 64. Le più vecchie risalgono al 1995.",
+     "tipo": "piena",
+     "titolo": "Switch 2, 87.138 in sette giorni",
+     "sotto": "Confermato. In Giappone dal 14 al 20 dicembre, secondo Famitsu. Dal lancio sono 6.935.745.",
      "foto": {
-      "da": "https://upload.wikimedia.org/wikipedia/commons/5/56/N64-Controller-Gray.jpg",
-      "credito": "Evan-Amos · Public domain",
-      "file": "img/foto/2026-12-27/prima-2.jpg",
-      "pagina": "https://upload.wikimedia.org/wikipedia/commons/5/56/N64-Controller-Gray.jpg"
+      "da": "cerca:Nintendo Switch 2 console|Nintendo Switch 2"
      }
     },
     {
-     "tipo": "testo",
-     "testo": "A spedirle, in forma anonima, un ex dipendente di Rare che le aveva portate a casa durante una pulizia in ufficio. Martin Hollis, il regista del gioco, ha riconosciuto la grafia del level designer Duncan Botwood. David Doak ha confermato. Botwood dice di non ricordarsele.",
+     "tipo": "piena",
+     "titolo": "Saldi Steam fino al 4 gennaio",
+     "sotto": "Confermato. Si chiude alle 19 italiane. Per votare gli Steam Awards c'è tempo fino al 2.",
      "foto": {
-      "da": "cerca:Sega Saturn controller",
-      "file": "img/foto/2026-12-27/prima-3.jpg",
-      "credito": "Evan-Amos · Public domain",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Sega-Saturn-Controller-Mk-I-NA-FL.jpg"
+      "da": "cerca:Steam Deck"
      }
     },
     {
-     "tipo": "testo",
-     "testo": "Il modello era Virtua Cop, lo sparatutto da sala di Sega, tanto che in Rare temevano grane legali. Senza un pad del Nintendo 64, per provare usavano un controller del Saturn e un joystick. E Jack Wade resta fuori: l'attore Joe Don Baker non aveva ceduto la sua immagine."
+     "tipo": "piena",
+     "titolo": "Speedrun per beneficenza",
+     "sotto": "Confermato. Awesome Games Done Quick va in onda dal 3 al 10 gennaio da Atlanta, per la Prevent Cancer Foundation.",
+     "foto": {
+      "da": "cerca:Games Done Quick|speedrun marathon|retro gaming event players"
+     }
     },
     {
      "tipo": "fonti",
@@ -52,15 +49,40 @@
       {
        "nome": "Kotaku",
        "url": "https://kotaku.com/newly-uncovered-design-documents-reveal-that-goldeneye-007s-original-pitch-was-a-virtua-cop-knock-off-2001013703"
+      },
+      {
+       "nome": "Gematsu (dati Famitsu)",
+       "url": "https://www.gematsu.com/2026/12/famitsu-sales-12-14-26-12-20-26"
+      },
+      {
+       "nome": "Nintendo Everything",
+       "url": "https://nintendoeverything.com/famitsu-sales-12-14-26-12-20-26-big-sales-for-nintendo-switch-2/"
+      },
+      {
+       "nome": "PC Gamer",
+       "url": "https://www.pcgamer.com/games/steam-winter-sale-2026-live/"
+      },
+      {
+       "nome": "Player One",
+       "url": "https://www.player.one/steam-winter-sale-2026-starts-december-17-discounts-steam-awards-voting-164873"
+      },
+      {
+       "nome": "Games Press",
+       "url": "https://www.gamespress.com/Games-Done-Quick-Reveals-Awesome-Games-Done-Quick-2027-Schedule-Ahead-"
+      },
+      {
+       "nome": "Shacknews",
+       "url": "https://www.shacknews.com/article/151410/agdq-2027-schedule-legend-of-zelda-ocarina-of-time"
       }
      ]
     }
    ],
-   "caption": "73 pagine spedite in anonimo raccontano i primi mesi di GoldenEye 007. In mezzo ci sono Virtua Cop e un pad del Saturn.",
+   "caption": "Quattro notizie da guardare: GoldenEye, Switch 2 in Giappone, i saldi Steam e una settimana di speedrun per beneficenza.",
    "hashtag": [
-    "goldeneye007",
-    "nintendo64",
+    "videogiochi",
     "retrogaming",
+    "switch2",
+    "steam",
     "frigogames"
    ],
    "testata": "PRIMA PAGINA"
@@ -83,15 +105,33 @@
     },
     {
      "tipo": "testo",
-     "testo": "**Confermato.** Monster Hunter Rise è arrivato su Netflix il 24 novembre. La pagina del gioco indica già l'ultimo giorno utile, martedì 29 dicembre."
+     "numero": "29",
+     "etichetta": "dicembre, ultimo giorno per giocarlo",
+     "testo": "**Confermato.** Era arrivato su Netflix il 24 novembre. In alcuni fusi orari la data indicata è il 30.",
+     "foto": {
+      "da": "cerca:Nintendo Switch handheld game"
+     }
     },
     {
      "tipo": "testo",
-     "testo": "La versione per iOS e Android inclusa nell'abbonamento sta per essere tolta. In alcuni fusi orari la data indicata è il 30. Il gioco resta disponibile su Switch, PC, PlayStation e Xbox."
+     "numero": "20 milioni",
+     "etichetta": "di copie vendute nel mondo",
+     "testo": "Capcom ha annunciato il traguardo in ottobre. Il gioco è uscito nel 2021 su Switch ed è poi arrivato su PC, PlayStation e Xbox.",
+     "foto": {
+      "da": "cerca:Capcom headquarters|Capcom"
+     }
     },
     {
      "tipo": "testo",
-     "testo": "Chi lo stava giocando sul telefono ha due giorni. Un gioco compreso in un abbonamento resta finché lo decide il catalogo, anche quando è appena arrivato."
+     "titolo": "Da sapere",
+     "fatti": [
+      "Se ne va la versione per iOS e Android inclusa in Netflix",
+      "Le versioni per console e PC restano in vendita",
+      "Anche WWE 2K25 è segnato in uscita, ancora senza data"
+     ],
+     "foto": {
+      "da": "cerca:mobile gaming phone hands"
+     }
     },
     {
      "tipo": "fonti",
@@ -107,6 +147,10 @@
       {
        "nome": "What's on Netflix",
        "url": "https://www.whats-on-netflix.com/news/netflix-games/monster-hunter-rise-leaving-netflix-games-after-just-five-weeks-with-wwe-2k25-also-on-the-way-out/"
+      },
+      {
+       "nome": "Inven Global",
+       "url": "https://www.invenglobal.com/articles/26910/monster-hunter-rise-passes-20-millions-units-sold"
       }
      ]
     }
@@ -138,15 +182,33 @@
     },
     {
      "tipo": "testo",
-     "testo": "**Confermato.** La vigilia di Natale Nintendo ha annunciato che salirà al 70% di PUX, società di Osaka specializzata nel riconoscimento delle immagini."
+     "numero": "70%",
+     "etichetta": "di PUX in mano a Nintendo",
+     "testo": "**Confermato.** L'annuncio è del 24 dicembre. Prima Nintendo aveva il 49,22%. Il 30% resta a Panasonic.",
+     "foto": {
+      "da": "cerca:Nintendo building Japan|Nintendo store Tokyo"
+     }
     },
     {
      "tipo": "testo",
-     "testo": "Nintendo aveva già il 49,22%. Comprerà le quote di Morpho per 210 milioni di yen, con chiusura prevista il 1° aprile 2027. Il restante 30% rimane a Panasonic."
+     "numero": "210 milioni",
+     "etichetta": "di yen per le quote di Morpho",
+     "testo": "Sono 374 azioni. La chiusura è prevista il 1° aprile 2027, salvo le consuete condizioni.",
+     "foto": {
+      "da": "cerca:Japanese yen banknotes"
+     }
     },
     {
      "tipo": "testo",
-     "testo": "PUX lavora da anni con Nintendo sui sistemi di sviluppo e sui test del software. Da controllata diventa un pezzo di casa. Per ora l'azienda non la collega a giochi o console precise."
+     "titolo": "Chi è PUX",
+     "fatti": [
+      "Società di Osaka nata il 2 aprile 2012",
+      "Nintendo ci era entrata nel 2013 con il 27%",
+      "Lavora su riconoscimento delle immagini, sistemi di sviluppo e test del software"
+     ],
+     "foto": {
+      "da": "cerca:Osaka skyline"
+     }
     },
     {
      "tipo": "fonti",
@@ -193,15 +255,33 @@
     },
     {
      "tipo": "testo",
-     "testo": "**Confermato.** Roblox pagherà 75 milioni di dollari al Texas per chiudere una causa sulla sicurezza dei minori."
+     "numero": "75 milioni",
+     "etichetta": "di dollari da Roblox al Texas",
+     "testo": "**Confermato.** L'annuncio è del 23 dicembre, la causa di novembre 2025. Roblox non ammette responsabilità.",
+     "foto": {
+      "da": "cerca:Texas Capitol rotunda|Texas Capitol"
+     }
     },
     {
      "tipo": "testo",
-     "testo": "L'annuncio è del 23 dicembre. L'accordo prevede controlli sull'età più severi e limiti ai contatti tra adulti e bambini. Il pagamento è diviso in cinque rate. Roblox respinge le accuse e non ammette responsabilità."
+     "numero": "13 anni",
+     "etichetta": "sotto, limiti di tempo già attivi",
+     "testo": "Il tempo di schermo avrà un tetto impostato in partenza. Arrivano anche verifiche dell'età più severe e più controlli per i genitori.",
+     "foto": {
+      "da": "cerca:tablet computer on table"
+     }
     },
     {
      "tipo": "testo",
-     "testo": "Su Roblox giocano moltissimi bambini. Secondo il Texas l'azienda aveva descritto la piattaforma come più sicura di quanto fosse. Le nuove regole nascono da quell'accusa."
+     "titolo": "Cosa cambia",
+     "fatti": [
+      "Limiti ai contatti tra adulti e bambini",
+      "Avvisi ai genitori sulle interazioni potenzialmente pericolose",
+      "Verifiche indipendenti sul rispetto dell'accordo"
+     ],
+     "foto": {
+      "da": "cerca:computer keyboard hands typing"
+     }
     },
     {
      "tipo": "fonti",
@@ -258,7 +338,10 @@
        "Overbooked",
        "mar 29 · PC"
       ]
-     ]
+     ],
+     "foto": {
+      "da": "cerca:gaming computer setup"
+     }
     },
     {
      "tipo": "lista",
@@ -272,7 +355,10 @@
        "Touhou Niku Danmaku",
        "gio 31 (Giappone) · PC"
       ]
-     ]
+     ],
+     "foto": {
+      "da": "cerca:arcade joystick buttons"
+     }
     },
     {
      "tipo": "fonti",
@@ -293,7 +379,10 @@
        "nome": "AREA-ZERO",
        "url": "https://area-zero.net/product/ndm/en.html"
       }
-     ]
+     ],
+     "foto": {
+      "da": "cerca:video game shop shelves"
+     }
     }
    ],
    "caption": "Settimana corta di uscite. Un mistero in un palazzo cinese degli anni Novanta, un panda rosso alla reception, fabbriche d'auto e botte tra personaggi di Touhou.",
@@ -335,12 +424,18 @@
     {
      "tipo": "testo",
      "titolo": "Chi promette",
-     "testo": "Tai Yasue di Square Enix dice che il 2027 sarà l'anno in cui finiranno lo sviluppo di Kingdom Hearts IV. Katsura Hashino di Atlus lavora a un nuovo GdR, ancora lontano. Takuma Endou di ACQUIRE ha una parola sola, rinascita, e pensa ai vecchi titoli dello studio."
+     "testo": "Tai Yasue di Square Enix dice che il 2027 sarà l'anno in cui finiranno lo sviluppo di Kingdom Hearts IV. Katsura Hashino di Atlus lavora a un nuovo GdR, ancora lontano. Takuma Endou di ACQUIRE ha una parola sola, rinascita, e pensa ai vecchi titoli dello studio.",
+     "foto": {
+      "da": "cerca:Shibuya night|Tokyo neon"
+     }
     },
     {
      "tipo": "testo",
      "titolo": "Gli anniversari",
-     "testo": "Il 2027 porta i 40 anni di Final Fantasy. La serie Atelier ne compie 30, come il team Omega Force. Preparate lo spazio sugli scaffali (e un po' di pazienza)."
+     "testo": "Il 2027 porta i 40 anni di Final Fantasy. La serie Atelier ne compie 30, come il team Omega Force. Preparate lo spazio sugli scaffali (e un po' di pazienza).",
+     "foto": {
+      "da": "cerca:Square Enix"
+     }
     },
     {
      "tipo": "fonti",
@@ -353,7 +448,10 @@
        "nome": "Gaming Route",
        "url": "https://gamingroute.com/gaming-news-today-december-26-2026/"
       }
-     ]
+     ],
+     "foto": {
+      "da": "cerca:Japanese video game store"
+     }
     }
    ],
    "caption": "182 autori giapponesi raccontano il loro 2027 a Famitsu.",
@@ -384,17 +482,26 @@
     {
      "tipo": "testo",
      "titolo": "Un catalogo",
-     "testo": "**Confermato.** C'è un posto dove cercare i videogiochi fatti in Italia. Si chiama Games in Italy, lo cura l'associazione di categoria IIDEA ed è diventato un database di studi e titoli."
+     "testo": "**Confermato.** C'è un posto dove cercare i videogiochi fatti in Italia. Si chiama Games in Italy, lo cura l'associazione di categoria IIDEA ed è diventato un database di studi e titoli.",
+     "foto": {
+      "da": "cerca:Milan Duomo square"
+     }
     },
     {
      "tipo": "testo",
      "titolo": "I numeri",
-     "testo": "A fine novembre la promozione Steam di Games in Italy raccoglieva oltre 900 giochi e contenuti aggiuntivi italiani. Secondo il censimento IIDEA del 2025, il 42% del fatturato degli studi arriva dall'Europa, il 37% dal Nord America e il 12% dall'Italia."
+     "testo": "A fine novembre la promozione Steam di Games in Italy raccoglieva oltre 900 giochi e contenuti aggiuntivi italiani. Secondo il censimento IIDEA del 2025, il 42% del fatturato degli studi arriva dall'Europa, il 37% dal Nord America e il 12% dall'Italia.",
+     "foto": {
+      "da": "cerca:Gamescom indie booth|indie game developers"
+     }
     },
     {
      "tipo": "testo",
      "titolo": "Da dove partire",
-     "testo": "Tra i nomi grandi c'è Ubisoft Milan, che ha lavorato con Montpellier a Rayman Legends Retold. Poi ci sono gli studi piccoli, quelli che in quel catalogo si trovano scorrendo con calma."
+     "testo": "Tra i nomi grandi c'è Ubisoft Milan, che ha lavorato con Montpellier a Rayman Legends Retold. Poi ci sono gli studi piccoli, quelli che in quel catalogo si trovano scorrendo con calma.",
+     "foto": {
+      "da": "cerca:Milano skyline"
+     }
     },
     {
      "tipo": "fonti",
@@ -415,7 +522,10 @@
        "nome": "Games in Italy",
        "url": "https://www.gamesinitaly.it"
       }
-     ]
+     ],
+     "foto": {
+      "da": "cerca:Italy game convention|Lucca Comics games"
+     }
     }
    ],
    "caption": "Dove cercare i videogiochi italiani, con qualche numero sugli studi.",

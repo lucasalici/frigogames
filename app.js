@@ -22,7 +22,7 @@ function righe(ctx, testo, size, larghezza, grassetto) {
 // Scrive un blocco; se è troppo alto riduce il corpo (minimo 44 px).
 function blocco(ctx, testo, { y, size = 56, altezza = 600, grassetto = false, centro = false, colore }) {
   let r = righe(ctx, testo, size, W - 2 * M, grassetto);
-  while (r.length * size * 1.3 > altezza && size > 44) { size -= 2; r = righe(ctx, testo, size, W - 2 * M, grassetto); }
+  while (r.length * size * 1.3 > altezza && size > 34) { size -= 2; r = righe(ctx, testo, size, W - 2 * M, grassetto); }
   ctx.fillStyle = colore; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
   r.forEach((riga, i) => {
     let x = centro ? (W - riga.reduce((s, p) => s + p.w, 0)) / 2 : M;
@@ -37,6 +37,7 @@ function titolo(ctx, t, y, size, colore) {
 }
 // ---- Impaginazione come i caroselli Instagram di Frigogames ----
 const GIALLO = '#ffbd59', VERDE = '#5b8a72', ROSSO = '#ea6358';
+const CON_FOTO = ['piena', 'apertura', 'testo', 'lista', 'fonti'];
 const testataDi = (r) => r.testata || (r.id.startsWith('news') ? 'FRIGO NEWS' : r.nome.toUpperCase());
 
 // Foto ritagliata per riempire il riquadro, con il credito in basso.
@@ -95,6 +96,37 @@ function disegna(card, rubrica, i, tot, ed) {
   } else if (card.tipo === 'chiusura') {
     titolo(ctx, 'A DOMANI', 420, 180, ink);
     ctx.drawImage(frigo, (W - 500) / 2, 660, 500, 500 * frigo.height / frigo.width);
+  } else if (card.tipo === 'piena') {
+    if (f) foto(ctx, { img: f.img }, 0, 0, W, H);
+    const sfuma = (y0, y1, a0, a1) => { const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, `rgba(0,0,0,${a0})`); g.addColorStop(1, `rgba(0,0,0,${a1})`); ctx.fillStyle = g; ctx.fillRect(0, y0, W, y1 - y0); };
+    sfuma(0, 280, .75, 0); sfuma(620, H, 0, .93);
+    titolo(ctx, testataDi(rubrica), 90, 96, '#fff');
+    const t = misura(ctx, card.titolo, 86, 330, true), s = misura(ctx, card.sotto, 46, 250, false);
+    const y = 1300 - s.h - t.h - 24;
+    ctx.fillStyle = GIALLO; ctx.fillRect(M, y - 34, 120, 12);
+    blocco(ctx, card.titolo, { y, size: t.size, altezza: t.h + 1, grassetto: true, colore: '#fff' });
+    blocco(ctx, card.sotto, { y: y + t.h + 24, size: s.size, altezza: s.h + 1, colore: '#fff' });
+    if (f?.credito) { ctx.font = '400 22px Poppins'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#ffffffb0'; ctx.fillText(f.credito, W - 20, H - 14, W - 40); }
+  } else if (card.tipo === 'testo' && (card.numero || card.fatti)) {
+    const hf = card.fatti ? 540 : 640;
+    if (f) foto(ctx, f, 0, 0, W, hf);
+    let y = (f ? hf : 200) + 40;
+    if (card.numero) {
+      ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; let s = 190; ctx.font = `700 ${s}px Poppins`;
+      while (ctx.measureText(card.numero).width > W - 2 * M) ctx.font = `700 ${s -= 4}px Poppins`;
+      ctx.fillText(card.numero, M, y); y += s * 1.18;
+      y = blocco(ctx, card.etichetta, { y, size: 52, grassetto: true, altezza: 140, colore: ink }) + 30;
+      blocco(ctx, card.testo, { y, size: 46, altezza: 1310 - y, colore: ink });
+    } else {
+      y = blocco(ctx, card.titolo, { y, size: 72, grassetto: true, altezza: 100, colore: ink }) + 24;
+      for (const fatto of card.fatti) {
+        ctx.fillStyle = chiaro ? '#111111' : GIALLO; ctx.fillRect(M, y + 16, 22, 22);
+        const r = righe(ctx, fatto, 46, W - 2 * M - 52, false);
+        ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+        r.forEach((riga, n) => { let x = M + 52; for (const p of riga) { ctx.font = `${p.bold ? 700 : 400} 46px Poppins`; ctx.fillText(p.t, x, y + n * 58); x += p.w; } });
+        y += r.length * 58 + 26;
+      }
+    }
   } else if (card.tipo === 'apertura') {
     titolo(ctx, testataDi(rubrica), 84, 96, ink);
     const testo = `**${card.titolo}** ${card.sotto || ''}`;
@@ -118,21 +150,25 @@ function disegna(card, rubrica, i, tot, ed) {
       scriviTitolo(y); blocco(ctx, testo, { y: y + titoletto, size: m.size, altezza: 1020, colore: ink });
     }
   } else if (card.tipo === 'lista') {
-    titolo(ctx, testataDi(rubrica), 84, 96, ink);
-    blocco(ctx, card.titolo, { y: 220, size: 84, grassetto: true, colore: ink });
+    const hf = f ? 620 : 200;
+    if (f) foto(ctx, f, 0, 0, W, hf); else titolo(ctx, testataDi(rubrica), 84, 96, ink);
+    blocco(ctx, card.titolo, { y: hf + 35, size: 76, grassetto: true, colore: ink });
     card.voci.forEach(([nome, quando], n) => {
-      const y = 430 + n * 270;
-      blocco(ctx, nome, { y, size: 58, grassetto: true, altezza: 150, colore: ink });
-      blocco(ctx, quando, { y: y + 90, size: 48, colore: ink });
+      const y = hf + 180 + n * 200;
+      blocco(ctx, nome, { y, size: 56, grassetto: true, altezza: 90, colore: ink });
+      blocco(ctx, quando, { y: y + 82, size: 46, altezza: 90, colore: ink });
     });
   } else if (card.tipo === 'domanda') {
     blocco(ctx, card.testo, { y: 180, size: 96, altezza: 460, grassetto: true, centro: true, colore: ink });
     ctx.drawImage(frigo, (W - 520) / 2, 690, 520, 520 * frigo.height / frigo.width);
   } else if (card.tipo === 'fonti') {
-    titolo(ctx, 'FONTI', 190, 120, ink);
-    const elenco = card.fonti.length ? card.fonti.map((x) => x.nome).join('\n').split('\n') : ['Fonti non disponibili.'];
-    let y = 380;
-    for (const nome of elenco) y = blocco(ctx, nome, { y, size: 52, altezza: 200, centro: true, colore: ink }) + 34;
+    const hf = f ? 560 : 100;
+    if (f) foto(ctx, f, 0, 0, W, hf);
+    titolo(ctx, 'FONTI', hf + 100, 100, ink);
+    const elenco = card.fonti.length ? card.fonti.map((x) => x.nome) : ['Fonti non disponibili.'];
+    const corpo = elenco.length > 5 ? 36 : 46;
+    let y = hf + 200;
+    for (const nome of elenco) y = blocco(ctx, nome, { y, size: corpo, altezza: 140, centro: true, colore: ink }) + 10;
   } else if (card.tipo === 'segui') segui(ctx, fondo);
 
   if (i < tot - 1) freccia(ctx, '#ffffff');
@@ -169,14 +205,14 @@ function paginaCarosello(rubrica, ed, scaricabile) {
     tasto.onclick = () => scegli.click();
     scegli.onchange = async () => {
       const n = indice(), card = rubrica.card[n], file = scegli.files[0];
-      if (!file || !['apertura', 'testo'].includes(card.tipo)) return;
+      if (!file || !CON_FOTO.includes(card.tipo)) return;
       const img = new Image(); img.src = URL.createObjectURL(file);
       try { await img.decode(); } catch { return alert('Non riesco ad aprire questa foto. Prova con un JPG o PNG.'); }
       card.foto = { img };
       pista.children[n].firstChild.replaceWith(disegna(card, rubrica, n, rubrica.card.length, ed));
       scegli.value = '';
     };
-    const aggiorna = () => { tasto.hidden = !['apertura', 'testo'].includes(rubrica.card[indice()]?.tipo); };
+    const aggiorna = () => { tasto.hidden = !CON_FOTO.includes(rubrica.card[indice()]?.tipo); };
     pista.addEventListener('scroll', aggiorna, { passive: true });
     barra.append(tasto, scegli);
   }
@@ -229,14 +265,23 @@ async function avvia() {
     const img = new Image(); img.src = k.foto.file;
     try { await img.decode(); k.foto.img = img; } catch { /* senza foto resta la card di solo testo */ }
   }));
-  for (const r of ed.rubriche) r.card.push({ tipo: 'segui' });
+  for (const r of ed.rubriche) {
+    let ultima = r.card.find((k) => k.foto?.img)?.foto;
+    for (const k of r.card) { if (k.foto?.img) ultima = k.foto; else if (ultima && CON_FOTO.includes(k.tipo)) k.foto = ultima; }
+    r.card.push({ tipo: 'segui' });
+  }
   const giallo = (nome, tipo) => ({ id: tipo, nome, colore: '#ffbd59', card: [{ tipo }] });
   const cover = paginaCarosello(giallo('Scorri in su ↑', 'cover'), ed, false);
-  const sommario = el('section', 'pagina sommario'); sommario.append(el('h2', '', 'Sommario'));
+  const sommario = el('section', 'pagina sommario');
+  const testa = el('header'); testa.append(el('h2', '', 'Frigogames'), el('p', '', `${new Date(ed.data + 'T12:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })} · N. ${ed.numero}`));
+  const griglia = el('div', 'griglia'); sommario.append(testa, griglia);
   const rubriche = ed.rubriche.map((r) => paginaCarosello(r, ed, true));
   ed.rubriche.forEach((r, i) => {
-    const b = el('button', '', r.id.startsWith('news') ? `${r.nome} ${r.id.slice(4)}` : r.nome);
-    b.style.setProperty('--c', r.colore); b.onclick = () => vai(rubriche[i]); sommario.append(b);
+    const prima = r.card[0], b = el('button', i ? 'riquadro' : 'riquadro grande');
+    b.style.setProperty('--c', r.colore);
+    if (prima.foto?.file) b.style.setProperty('--f', `url("${prima.foto.file}")`);
+    b.append(el('small', '', testataDi(r)), el('span', '', prima.titolo || r.nome));
+    b.onclick = () => vai(rubriche[i]); griglia.append(b);
   });
   pagine = [cover, sommario, ...rubriche, paginaCarosello(giallo('Fine', 'chiusura'), ed, false)];
   $('#giornale').replaceChildren(...pagine);
