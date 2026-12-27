@@ -5,26 +5,20 @@
   "rubriche_fisse": [
     "Prima pagina",
     "Frigo News",
+    "Dal Frigo",
     "Box uscite"
   ],
   "rubriche_a_rotazione": [
-    "Made in Italy",
     "Un gioco, una storia",
     "Ma che roba era?",
-    "Duello",
     "3 da giocare",
     "Tutto d'un fiato",
-    "Il numero del giorno",
-    "Accadde oggi",
-    "Lettera dal Giappone",
-    "Chi l'ha fatto",
-    "Dentro l'industria",
-    "Rumor alla prova",
-    "30 secondi"
+    "30 secondi",
+    "Duello"
   ],
   "rubriche_a_rotazione_al_giorno": [
-    2,
-    3
+    1,
+    1
   ],
   "fonti": [
     "VGC",
@@ -69,18 +63,18 @@
   "punto_di_vista": "italiano ed europeo",
   "valuta": "euro",
   "colori_rubriche": {
-    "Prima pagina": "#ea6358",
+    "Prima pagina": "#ffbd59",
     "Frigo News": "#ffbd59",
-    "Box uscite": "#2f6fb0",
-    "Made in Italy": "#2e8b57",
+    "Box uscite": "#4a76a8",
+    "Made in Italy": "#8a5d8f",
     "Lettera dal Giappone": "#7a4fa3",
-    "Ma che roba era?": "#c2367a",
-    "Un gioco, una storia": "#8c5a3c",
-    "Duello": "#c65d0e",
-    "3 da giocare": "#0f7f81",
-    "Tutto d’un fiato": "#4b4fc4",
-    "30 secondi": "#b91c1c",
-    "Top 10": "#222222",
+    "Ma che roba era?": "#5b8a72",
+    "Un gioco, una storia": "#5b8a72",
+    "Duello": "#5b8a72",
+    "3 da giocare": "#5b8a72",
+    "Tutto d’un fiato": "#5b8a72",
+    "30 secondi": "#5b8a72",
+    "Top 10": "#5b8a72",
     "Il numero del giorno": "#0e7490",
     "Accadde oggi": "#6b6b1f",
     "Chi l’ha fatto": "#7c2d5e",
@@ -93,5 +87,16 @@
     "PEGI",
     "Siti e comunicati ufficiali dei produttori",
     "Pagine Steam"
+  ],
+  "rubriche_occasionali": [
+    "Made in Italy"
+  ],
+  "rubriche_in_pausa": [
+    "Il numero del giorno",
+    "Accadde oggi",
+    "Lettera dal Giappone",
+    "Chi l'ha fatto",
+    "Dentro l'industria",
+    "Rumor alla prova"
   ]
 }

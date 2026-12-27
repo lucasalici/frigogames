@@ -50,7 +50,7 @@ Dopo il push del ramo `bozza-…` l'azione GitHub "Foto dell'edizione" scarica l
 - Card con un numero: `testo` con `numero` (la cifra grande), `etichetta` (cosa conta) e `testo`. Card di fatti: `testo` con `titolo` e `fatti` (3 righe brevi). Solo numeri e fatti controllati sulle fonti.
 - Ogni carosello chiude con la slide `chiusa`: `posizione` (la lettura di Frigogames in una o due frasi), `domanda` (precisa), `fonti`. In tutto al massimo 30 parole. La posizione è una proposta: in bozza la approva Luca.
 - Rubriche diverse dalle notizie (modello approfondimento): `apertura`, card `testo` con titoletto di 3-5 parole e al massimo 70 parole, `chiusa`. Il contatore lo mette l’app.
-- `testata`: "FRIGO NEWS" per le notizie, "DAL FRIGO" per retro, duelli e giochi da riscoprire (colore verde #5b8a72), altrimenti il nome della rubrica.
+- `testata`: "FRIGO NEWS" per le notizie, "DAL FRIGO" per le sue sotto-rubriche (verde #5b8a72), altrimenti il nome della rubrica.
 
 ## Modello dei caroselli (benchmark del 27 dicembre)
 Notizia singola, modello flash, 6 slide (da 5 a 7):
@@ -76,6 +76,15 @@ La Prima pagina resta con 4 card `piena`.
 - Approfondimento: `apertura`, poi card `testo` con `titolo` di 3-5 parole e `testo` di due paragrafi separati da `\n\n`, tesi entro la seconda slide, `chiusa`. Se i fatti controllati bastano per 6 slide, si fanno 6.
 - Scheda (`tipo`: `scheda`): `titolo`, `quando`, `dove`, `prezzo` (listino in euro, oppure “non ancora su Steam”), `italiano` (sì o no, dalla pagina dello store), `testo` (30 parole), `foto`.
 - Aggancio italiano di ogni rubrica: Giappone, cosa e quando arriva in Europa; Duello, quanto costa oggi recuperare i due giochi; Un gioco, una storia e Chi l’ha fatto, come e quando è arrivato in Italia; Accadde oggi, la data europea. Se non si verifica, si lascia fuori.
+
+## Struttura di ogni edizione (ok di Luca, 27 dicembre)
+Vale su ogni altra regola di rotazione. Nell’ordine:
+1. Prima pagina: è una Frigo News, giallo `#ffbd59`.
+2. Tre Frigo News, stesso giallo.
+3. Una Dal Frigo (`testata`: "DAL FRIGO", verde `#5b8a72`), ogni giorno una sotto-rubrica diversa, non ripetuta prima di 4 giorni.
+4. Box uscite, blu `#4a76a8`.
+5. Made in Italy, viola `#8a5d8f`: solo quando c’è materiale, non per forza ogni giorno.
+Le rubriche in `rubriche_in_pausa` di `config.json` (tra cui Lettera dal Giappone) non si usano finché Luca non le richiama.
 
 ## Dal Frigo e colori
 - Per Un gioco, una storia; Ma che roba era?; 3 da giocare; Tutto d’un fiato; Duello; 30 secondi e Top 10 segui DAL-FRIGO.md.

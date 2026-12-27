@@ -377,6 +377,7 @@ async function avvia() {
     const prima = r.card[0], b = el('button', i ? 'riquadro' : 'riquadro grande');
     b.style.setProperty('--c', r.colore);
     if (prima.foto?.file) b.style.setProperty('--f', `url("${prima.foto.file}")`);
+    b.style.setProperty('--t', scuroSu(r.colore) ? '#111' : '#fff');
     b.append(el('small', '', testataDi(r)), el('span', '', prima.titolo || r.nome));
     b.onclick = () => vai(rubriche[i]); griglia.append(b);
   });
