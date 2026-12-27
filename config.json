@@ -36,9 +36,6 @@
     "Everyeye",
     "IGN Italia",
     "IIDEA",
-    "Commissione europea",
-    "AGCOM",
-    "PEGI",
     "SpazioGames",
     "Retroacademy",
     "Retro-Gamers.it",
@@ -55,9 +52,7 @@
     "4Gamer",
     "Jeuxvideo.com",
     "GamePro",
-    "Vandal",
-    "Siti e comunicati ufficiali dei produttori",
-    "Pagine Steam"
+    "Vandal"
   ],
   "privilegia": [
     "angolo italiano",
@@ -91,5 +86,12 @@
     "Chi l’ha fatto": "#7c2d5e",
     "Dentro l’industria": "#475569",
     "Rumor alla prova": "#8f1d1d"
-  }
+  },
+  "fonti_solo_verifica": [
+    "Commissione europea",
+    "AGCOM",
+    "PEGI",
+    "Siti e comunicati ufficiali dei produttori",
+    "Pagine Steam"
+  ]
 }
