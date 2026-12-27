@@ -61,7 +61,7 @@ Nel riepilogo ricorda a Luca che le sue foto restano sul telefono per 60 giorni:
 
 ## Impaginazione (come i caroselli Instagram pubblicati)
 - I titoli hanno spaziatura tra le lettere -40 (richiesta di Luca): lo fa l'app, non serve nulla nel JSON.
-- Approfondimento (decisione di Luca, 27 dicembre: sostituisce la Prima pagina): una sola notizia, il carosello più lungo dell'edizione, da 8 a 10 slide. `id`: `approfondimento`, `nome`: `Approfondimento`, `testata`: sempre `FRIGO NEWS`, `tipo_notizia` e `data_fatto` nella rubrica. Copertina `piena`, poi card `testo` con `titolo` di 3-5 parole e `testo` di 280 caratteri al massimo, ognuna con un fatto nuovo, poi `chiusa`. Una slide dice che cosa non si sa ancora. Si sceglie la notizia con più materiale controllato: se i fatti non bastano per 8 slide, se ne sceglie un'altra. Non può essere la stessa di una Frigo News del giorno.
+- Approfondimento (decisione di Luca, 27 dicembre: sostituisce la Prima pagina): una sola notizia, il carosello più lungo dell'edizione, 7 slide al massimo (minimo 5). `id`: `approfondimento`, `nome`: `Approfondimento`, `testata`: sempre `FRIGO NEWS`, `tipo_notizia` e `data_fatto` nella rubrica. Copertina `piena`, poi card `testo` con `titolo` di 3-5 parole e `testo` di 280 caratteri al massimo, ognuna con un fatto nuovo, poi `chiusa`. Una slide dice che cosa non si sa ancora. Si sceglie la notizia con più materiale controllato: se i fatti non bastano per 5 slide, se ne sceglie un'altra. Non può essere la stessa di una Frigo News del giorno.
 - Card con un numero: `testo` con `numero` (la cifra grande), `etichetta` (cosa conta) e `testo`. Card di fatti: `testo` con `titolo` e `fatti` (3 righe brevi). Solo numeri e fatti controllati sulle fonti.
 - La slide `chiusa` è facoltativa. È quella con opinione, domanda e fonti: Luca può toglierla dall’app con “Slide”, poi “Togli la slide opinione”. Scrivila sempre, per ultima.
 - Ogni carosello da pubblicare chiude con la slide `chiusa`: `posizione` (l'opinione di Luca in una o due frasi, in prima persona singolare: “Per me…”, “Penso che…”. Il titolo “La mia opinione” lo mette l'app), `domanda` (precisa), `fonti`. In tutto al massimo 30 parole. La posizione è una proposta: in bozza la approva Luca.
@@ -81,12 +81,13 @@ Valgono per la copertina (`titolo` e `sotto`) delle tre Frigo News. L'Approfondi
 - Nel registro indica il trigger di ogni Frigo News. In `storico.json` mettilo in `attacchi`, con il nome qui sopra.
 
 ## Modello dei caroselli (benchmark del 27 dicembre)
-Notizia singola, modello flash, 6 slide (da 5 a 7):
-1. `piena`: copertina, `titolo` + `sotto` in 16 parole al massimo, con un numero o un contrasto.
-2. `flash`: il fatto più forte, non la premessa.
-3-4. `flash`: un solo elemento per slide. Numero (`numero`), citazione (`testo` tra “ ”, `chi` con nome, ruolo e testata) o contesto.
-5. `flash`: cosa cambia per chi gioca.
-6. `chiusa`.
+Lunghezza massima (decisione di Luca, 27 dicembre), senza contare la slide fissa “segui”: Approfondimento 7, prima Frigo News 5, seconda 4, terza 3. Le Frigo News vanno in ordine di peso: `news1` la più importante, `news3` la più breve. Meglio una slide in meno che una slide di riempimento.
+Notizia singola, modello flash:
+- Sempre: `piena` di copertina (`titolo` + `sotto` in 16 parole al massimo, con un numero o un contrasto) e in fondo `chiusa`.
+- 5 slide: in mezzo tre `flash`, cioè cosa è successo, un numero o una citazione, cosa cambia per chi gioca qui.
+- 4 slide: in mezzo due `flash`, cioè il fatto e cosa cambia per chi gioca qui.
+- 3 slide: in mezzo un solo `flash` con il fatto. Il contesto va nella caption.
+Un solo elemento per slide: numero (`numero`), citazione (`testo` tra “ ”, `chi` con nome, ruolo e testata) o contesto.
 Ogni `flash` ha `titoletto` (5 parole al massimo), `testo` (30 parole al massimo, parole chiave tra `**`: l’app le colora) e `foto`. Se c’è `numero`, il testo continua dopo la cifra e comincia con il nome di ciò che si conta (45 milioni / Utenti al mese nell’UE).
 Citazioni solo se lette nella fonte, tradotte fedelmente. Se la notizia è una stima o una voce (`tipo_notizia` nella rubrica), una slide lo dice.
 Caption: prima riga che regge da sola, 2-3 paragrafi con il contesto, “Fonte: …” (“Fonti: …” se sono più di una), “Manda questa #frigonews a chi…” con un riferimento da giocatori, 3 hashtag.
@@ -96,7 +97,7 @@ Prima di salvare: `node scripts/controlli.mjs` deve dire “Controlli superati�
 ## Un modello per ogni rubrica (ok di Luca, 27 dicembre)
 | Modello | Rubriche | Slide |
 |---|---|---|
-| Flash, 30 parole | Frigo News, Il numero del giorno, Accadde oggi, Rumor alla prova, Ma che roba era?, Dentro l’industria | 5-7 |
+| Flash, 30 parole | Frigo News, Il numero del giorno, Accadde oggi, Rumor alla prova, Ma che roba era?, Dentro l’industria | Frigo News 5, 4 e 3 al massimo; le altre 5-7 |
 | Approfondimento, 70 parole in due paragrafi | Un gioco, una storia; Chi l’ha fatto; Lettera dal Giappone; Fatti in Italia; Duello | fino a 8 |
 | Schede, un gioco per slide | Box uscite, 3 da giocare, Tutto d’un fiato | copertina, schede, `chiusa` (Box uscite: `fonti`) |
 

@@ -53,32 +53,8 @@
     },
     {
      "tipo": "testo",
-     "titolo": "La faccia di Brosnan",
-     "testo": "**In prima persona il protagonista non si vede.** Un problema, se sulla licenza c’è il volto di Pierce Brosnan. Da qui la telecamera che gira intorno a Bond all’inizio dei livelli e quella che lo inquadra quando muore.",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "testo",
-     "titolo": "Chi è rimasto fuori",
-     "testo": "**Sean Connery e Roger Moore non si potevano usare.** Nemmeno Joe Don Baker, che nel film è Jack Wade: non aveva ceduto la sua immagine. Nel gioco il personaggio c’è, ma soltanto come testo.",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "testo",
-     "titolo": "Cosa non sappiamo",
+     "titolo": "Cosa non si sa",
      "testo": "**Il nome di chi ha salvato le carte.** La fondazione le considera autentiche. Botwood ha riconosciuto la sua grafia, ma quei fogli non li ricordava. Resta il dubbio se le idee fossero di tutti o soltanto sue.",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "testo",
-     "titolo": "Dove si leggono",
-     "testo": "**Sono nell’archivio digitale della fondazione.** Il link è nell’articolo di Phil Salvador, uscito il 25 dicembre. Sono in inglese e in parte scritte a mano: serve un po’ di pazienza.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
@@ -99,7 +75,7 @@
      ]
     }
    ],
-   "caption": "GoldenEye 007 è nato come uno sparatutto su binari.\n\nLo raccontano 73 pagine di appunti, fax e mappe di Rare. Qualcuno stava per buttarle durante una pulizia degli uffici, un ex dipendente le ha portate via. Ora le conserva la Video Game History Foundation.\n\nDentro ci sono i controlli immaginati senza avere il controller, una pagella per Bond e le facce che non si potevano usare.\n\nFonti: Video Game History Foundation, Kotaku.\n\nManda questa #frigonews a chi sceglieva sempre Oddjob.",
+   "caption": "GoldenEye 007 è nato come uno sparatutto su binari.\n\nLo raccontano 73 pagine di appunti, fax e mappe di Rare. Qualcuno stava per buttarle durante una pulizia degli uffici, un ex dipendente le ha portate via. Ora le conserva la Video Game History Foundation.\n\nTra le carte c’è anche chi non poteva comparire nel gioco: Sean Connery, Roger Moore e Joe Don Baker, il Jack Wade del film.\n\nFonti: Video Game History Foundation, Kotaku.\n\nManda questa #frigonews a chi sceglieva sempre Oddjob.",
    "hashtag": [
     "goldeneye007",
     "nintendo64",
@@ -217,24 +193,7 @@
     {
      "tipo": "flash",
      "titoletto": "Cosa se ne va",
-     "testo": "Sparisce la versione **iOS e Android** inclusa in Netflix. Su console e PC il gioco resta in vendita.",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "flash",
-     "titoletto": "Un gioco grosso",
-     "testo": "Copie vendute nel mondo, annunciate da Capcom in ottobre. Uscì nel **2021** su Switch.",
-     "numero": "20 milioni",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "flash",
-     "titoletto": "Se lo stai giocando",
-     "testo": "Hai pochi giorni. Per continuare su console o PC bisogna **comprare il gioco**.",
+     "testo": "Sparisce la versione **iOS e Android** inclusa in Netflix. Per continuare su console o PC bisogna **comprare il gioco**.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
@@ -289,33 +248,8 @@
     {
      "tipo": "flash",
      "titoletto": "La quota",
-     "testo": "Prima Nintendo aveva il 49,22%. Il **30%** resta a Panasonic.",
+     "testo": "È la quota di Nintendo in PUX, prima al 49,22%. Per la parte di Morpho paga circa **1,2 milioni di euro**. PUX fa anche strumenti di sviluppo e test.",
      "numero": "70%",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "flash",
-     "titoletto": "Il prezzo",
-     "testo": "Di euro circa: 210 milioni di yen. Chiusura prevista il **1° aprile 2027**.",
-     "numero": "1,2 milioni",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "flash",
-     "titoletto": "Chi è PUX",
-     "testo": "Società di Osaka nata nel 2012. Lavora su **riconoscimento delle immagini**, strumenti di sviluppo e test del software.",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "flash",
-     "titoletto": "Cosa cambia per te",
-     "testo": "Sullo scaffale oggi niente. Nintendo si tiene più vicino chi **controlla il software** prima che arrivi a te.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }

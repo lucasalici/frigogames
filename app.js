@@ -339,7 +339,7 @@ function disegna(card, rubrica, i, tot, ed) {
   if (i < tot - 1 && card.tipo !== 'chiusa') freccia(ctx, '#ffffff');
   if (tot > 1 && card.tipo !== 'segui') { // contatore di percorso
     ctx.font = '700 34px Poppins'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = card.tipo === 'piena' || card.tipo === 'flash' ? '#ffffff' : ink; ctx.fillText(`${i + 1}/${tot}`, W - M, 1368);
+    ctx.fillStyle = card.tipo === 'piena' || card.tipo === 'flash' ? '#ffffff' : ink; ctx.fillText(`${i + 1}/${primaDiSegui(rubrica)}`, W - M, 1368); // "segui" non si conta
   }
   c.setAttribute('role', 'img');
   c.setAttribute('aria-label', card.tipo === 'segui' ? 'Segui @frigogames per approfondimenti, riflessioni e memoria sui videogiochi come cultura' : [!card.senzaEtichetta && etichettaDi(card, rubrica, i), card.titolo, card.titoletto, card.numero, senzaPrefisso(card.sotto), card.quando, card.dove, /\d/.test(card.prezzo || '') && `Prezzo: ${card.prezzo}`, /^s[iì]/i.test(card.italiano || '') && 'In italiano', senzaPrefisso(card.testo), card.chi, card.posizione, card.domanda, card.voci?.join('. ')].filter(Boolean).join('. ').replaceAll('**', '') || rubrica.nome);
