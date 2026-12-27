@@ -268,13 +268,18 @@ const vai = (nodo) => nodo.scrollIntoView({ behavior: 'smooth', block: 'nearest'
 let pagine = [];
 
 function paginaCarosello(rubrica, ed, scaricabile) {
-  const p = el('section', 'pagina'); p.append(el('div', 'testata', (base ? 'Bozza · ' : '') + rubrica.nome));
+  const p = el('section', 'pagina'), testata = el('div', 'testata', (base ? 'Bozza · ' : '') + rubrica.nome); p.append(testata);
+  // La data del fatto si vede sopra la card: serve a Luca per controllare, non finisce nell'immagine.
+  const quando = (d) => (d ? ` · fatto del ${new Date(d + 'T12:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })}` : '');
   const pista = el('div', 'pista');
   rubrica.card.forEach((card, i) => { const s = el('div', 'slide'); s.append(disegna(card, rubrica, i, rubrica.card.length, ed)); pista.append(s);
     collega(s, card); });
   const barra = el('div', 'barra'), conta = el('span', 'conta', `1/${rubrica.card.length}`);
   let modo = null;
   const indice = () => Math.round(pista.scrollLeft / pista.clientWidth);
+  const nome = testata.textContent, data = () => { testata.textContent = nome + quando(rubrica.card[indice()]?.data_fatto || rubrica.data_fatto); };
+  testata.textContent = nome + quando(rubrica.card[0]?.data_fatto || rubrica.data_fatto);
+  pista.addEventListener('scroll', data, { passive: true });
   // Con tocchi veloci si parte dalla card di destinazione, non da dove è arrivata l'animazione.
   let meta = null;
   p.sfoglia = (d) => {

@@ -40,5 +40,17 @@ if (ed.data >= '2026-12-28') {
     if (!ce && giorni.includes(giorno) && nome !== 'Made in Italy') errori.push(`manca ${nome}: esce di ${giorno}`);
   }
 }
+// Notizie recenti (richiesta di Luca): ogni notizia dice quando è successo il fatto.
+if (ed.data >= '2026-12-28') {
+  const controlla = (dove, data) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(data || '')) return errori.push(`${dove}: manca data_fatto (AAAA-MM-GG)`);
+    const giorni = Math.round((Date.parse(ed.data) - Date.parse(data)) / 864e5);
+    if (!(giorni >= 0 && giorni <= 3)) errori.push(`${dove}: fatto del ${data}, fuori dal limite di 3 giorni`);
+  };
+  for (const r of ed.rubriche) {
+    if (r.id.startsWith('news')) controlla(r.id, r.data_fatto);
+    if (r.id === 'prima' || r.nome === 'Prima pagina') r.card.forEach((c, i) => { if (c.tipo === 'piena') controlla(`${r.id} card ${i + 1}`, c.data_fatto); });
+  }
+}
 console.log(errori.join('\n') || 'Controlli superati');
 process.exit(errori.length ? 1 : 0);
