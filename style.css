@@ -45,3 +45,6 @@ textarea,.campo{width:100%;border:1px solid #8a8a8a;font:16px Poppins,system-ui,
 .riquadro small{background:var(--c);color:var(--t);text-shadow:none;border-radius:4px;padding:1px 6px;font-size:11px}
 .riquadro span{letter-spacing:-.04em;font-size:15px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .riquadro.grande span{font-size:20px}
+#elenco h3{font-size:16px;margin:16px 0 6px}
+#elenco .voce{display:block;width:100%;text-align:left;border-radius:10px;margin:6px 0;border-left:10px solid var(--c)}
+#elenco .voce small{display:block;font-weight:400;opacity:.8}

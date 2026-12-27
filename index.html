@@ -57,6 +57,11 @@
   <input id="testo-credito" class="campo" maxlength="60" aria-label="Credito della foto">
   <button id="salva-credito" class="forte">Applica</button>
 </dialog>
+<dialog id="archivio" aria-label="Archivio delle edizioni">
+  <header><b>Archivio</b><button id="chiudi-archivio">Chiudi</button></header>
+  <input id="cerca" class="campo" type="search" placeholder="Cerca un gioco o una rubrica" aria-label="Cerca nell’archivio">
+  <div id="elenco"></div>
+</dialog>
 <script src="app.js"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>

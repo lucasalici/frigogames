@@ -1,0 +1,97 @@
+[
+ {
+  "file": "2026-12-27",
+  "data": "2026-12-27",
+  "numero": "1",
+  "rubriche": [
+   {
+    "id": "prima",
+    "nome": "Prima pagina",
+    "colore": "#ffbd59",
+    "testata": "PRIMA PAGINA",
+    "titoli": [
+     "73 pagine di GoldenEye",
+     "Switch 2, 87.138 in sette giorni",
+     "Saldi Steam fino al 4 gennaio",
+     "Speedrun per beneficenza"
+    ]
+   },
+   {
+    "id": "news3",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Roblox, in Europa regole più dure",
+     "Cosa chiede l’Europa",
+     "La frase dal Texas",
+     "Il conto in Texas",
+     "Per chi gioca in Italia"
+    ]
+   },
+   {
+    "id": "news1",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Monster Hunter Rise lascia Netflix",
+     "L’ultimo giorno",
+     "Cosa se ne va",
+     "Un gioco grosso",
+     "Se lo stai giocando"
+    ]
+   },
+   {
+    "id": "news2",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Nintendo sale al 70% di PUX",
+     "La quota",
+     "Il prezzo",
+     "Chi è PUX",
+     "Cosa cambia per te"
+    ]
+   },
+   {
+    "id": "roba",
+    "nome": "Ma che roba era?",
+    "colore": "#5b8a72",
+    "testata": "DAL FRIGO",
+    "titoli": [
+     "Virtual Boy",
+     "Cos’era",
+     "Il problema"
+    ]
+   },
+   {
+    "id": "uscite",
+    "nome": "Box uscite",
+    "colore": "#4a76a8",
+    "testata": "BOX USCITE",
+    "titoli": [
+     "Le uscite della settimana",
+     "Borrowed Glow",
+     "Overbooked",
+     "Epic Car Factory 2",
+     "Touhou Niku Danmaku"
+    ]
+   },
+   {
+    "id": "italy",
+    "nome": "Made in Italy",
+    "colore": "#8a5d8f",
+    "testata": "MADE IN ITALY",
+    "titoli": [
+     "I giochi italiani ci sono",
+     "Un indirizzo da salvare",
+     "Oltre 900 su Steam",
+     "Da dove arrivano i ricavi",
+     "Un nome per cominciare"
+    ]
+   }
+  ]
+ }
+]

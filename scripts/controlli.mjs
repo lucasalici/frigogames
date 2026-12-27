@@ -30,5 +30,15 @@ for (const r of ed.rubriche) {
     if (/[—–!]/.test(testo)) no(n, 'trattino lungo o punto esclamativo');
   });
 }
+// Calendario delle rubriche (in vigore dal 28 dicembre 2026).
+if (ed.data >= '2026-12-28') {
+  const { calendario } = JSON.parse(await readFile('config.json', 'utf8'));
+  const giorno = new Date(ed.data + 'T12:00Z').toLocaleDateString('it-IT', { weekday: 'long', timeZone: 'UTC' });
+  for (const [nome, giorni] of Object.entries(calendario)) {
+    const ce = ed.rubriche.some((r) => (nome === 'Dal Frigo' ? r.testata === 'DAL FRIGO' : r.nome === nome));
+    if (ce && !giorni.includes(giorno)) errori.push(`${nome} non esce di ${giorno}`);
+    if (!ce && giorni.includes(giorno) && nome !== 'Made in Italy') errori.push(`manca ${nome}: esce di ${giorno}`);
+  }
+}
 console.log(errori.join('\n') || 'Controlli superati');
 process.exit(errori.length ? 1 : 0);

@@ -4,10 +4,13 @@
   "modalita": "bozza",
   "rubriche_fisse": [
     "Prima pagina",
-    "Frigo News",
-    "Dal Frigo",
-    "Box uscite"
+    "Frigo News"
   ],
+  "calendario": {
+    "Dal Frigo": ["martedì", "giovedì"],
+    "Box uscite": ["venerdì"],
+    "Made in Italy": ["venerdì"]
+  },
   "rubriche_a_rotazione": [
     "Un gioco, una storia",
     "Ma che roba era?",

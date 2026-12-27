@@ -1,6 +1,6 @@
 # Dal Frigo nell’app (ok di Luca, 27 dicembre)
 
-Dal Frigo è la rubrica di Luca su Instagram. Le sue sotto-rubriche entrano nella rotazione con la stessa struttura. Dove queste regole e la tabella dei modelli in ISTRUZIONI.md non coincidono, vale questo file.
+Dal Frigo è la rubrica di Luca su Instagram. Le sue sotto-rubriche entrano nella rotazione con la stessa struttura. Esce il martedì e il giovedì. Dove queste regole e la tabella dei modelli in ISTRUZIONI.md non coincidono, vale questo file.
 
 ## Formati (slide senza la chiusura fissa; nell’app l’ultima è `chiusa` con sola `domanda` e `fonti`)
 | Sotto-rubrica | Slide | Struttura e parole |

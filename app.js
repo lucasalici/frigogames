@@ -350,7 +350,7 @@ function paginaCarosello(rubrica, ed, scaricabile) {
   p.append(pista, barra); if (modo) p.append(modo); p.barra = barra; return p;
 }
 
-// ---- Le foto messe da Luca restano sul telefono (IndexedDB) fino all'edizione successiva ----
+// ---- Le foto messe da Luca restano sul telefono (IndexedDB) per 60 giorni ----
 async function archivio(modo, fai) {
   const db = await new Promise((ok, no) => { const q = indexedDB.open('frigo-foto', 1); q.onupgradeneeded = () => q.result.createObjectStore('foto'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
   return new Promise((ok, no) => { const tx = db.transaction('foto', modo), r = fai(tx.objectStore('foto')); tx.oncomplete = () => { db.close(); ok(r.result); }; tx.onerror = tx.onabort = () => { db.close(); no(tx.error); }; });
@@ -369,7 +369,9 @@ function ridotta(img) {
 }
 async function ripristinaFoto(ed) {
   const chiavi = await archivio('readonly', (s) => s.getAllKeys());
-  for (const k of chiavi) if (!k.startsWith(ed.data + ':')) await archivio('readwrite', (s) => s.delete(k));
+  // Restano 60 giorni: così si ritrovano anche riaprendo un'edizione dall'archivio.
+  const limite = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);
+  for (const k of chiavi) if (k.slice(0, 10) < limite) await archivio('readwrite', (s) => s.delete(k));
   for (const r of ed.rubriche) for (const [i, card] of r.card.entries()) {
     const k = [chiaveFoto(ed, r, i), vecchia(ed, r, i)].find((x) => chiavi.includes(x));
     if (!k || !CON_FOTO.includes(card.tipo)) continue;
@@ -491,7 +493,7 @@ $('#copia').onclick = () => {
   navigator.clipboard.writeText($('#caption').value).then(() => dici('Caption copiata.')).catch(() => { $('#caption').select(); dici('Copia a mano il testo selezionato.'); });
 };
 addEventListener('keydown', (e) => {
-  if ($('#foglio').open || $('#acapo').open || $('#credito').open) return;
+  if (document.querySelector('dialog[open]')) return;
   const g = $('#giornale'), n = Math.round(g.scrollTop / g.clientHeight);
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') pagine[n].sfoglia?.(e.key === 'ArrowRight' ? 1 : -1);
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const p = pagine[n + (e.key === 'ArrowDown' ? 1 : -1)]; if (p) vai(p); }
@@ -500,7 +502,7 @@ addEventListener('keydown', (e) => {
 // ---- Anteprima della bozza: l'app la legge dal ramo bozza-AAAA-MM-GG senza pubblicarla ----
 const REPO = 'https://raw.githubusercontent.com/lucasalici/frigogames/';
 const oggi = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
-let base = '', avviso = '';
+let base = '', avviso = '', inArchivio = false;
 async function leggiEdizione() {
   const g = new URLSearchParams(location.search).get('bozza');
   if (g && /^\d{4}-\d{2}-\d{2}$/.test(g)) {
@@ -510,8 +512,44 @@ async function leggiEdizione() {
     } catch { /* si ripiega sull'edizione online */ }
     avviso = 'Bozza non trovata: questa è l’edizione online.';
   }
+  const vecchio = new URLSearchParams(location.search).get('edizione');
+  if (vecchio && /^\d{4}-\d{2}-\d{2}(-n\d+)?$/.test(vecchio)) {
+    try {
+      const r = await fetch(`edizioni/${vecchio}.json`, { cache: 'no-cache' });
+      if (r.ok) { inArchivio = true; return r.json(); }
+    } catch { /* si ripiega sull'edizione online */ }
+    avviso = 'Edizione non trovata: questa è l’ultima.';
+  }
   return (await fetch('edizioni/ultima.json', { cache: 'no-cache' })).json();
 }
+
+// ---- Archivio: tutte le edizioni pubblicate, un tasto per ogni carosello ----
+const dataLunga = (d) => new Date(d + 'T12:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+const semplice = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+async function apriArchivio() {
+  const box = $('#elenco'), cerca = $('#cerca'); box.textContent = 'Carico…'; cerca.value = '';
+  $('#archivio').showModal();
+  let indice;
+  try { indice = await (await fetch('edizioni/indice.json', { cache: 'no-cache' })).json(); }
+  catch { box.textContent = 'Non riesco ad aprire l’archivio. Controlla la rete e riprova.'; return; }
+  const mostra = () => {
+    const q = semplice(cerca.value.trim()); box.textContent = '';
+    for (const e of indice) {
+      const trovate = e.rubriche.filter((r) => !q || semplice(`${r.nome} ${r.testata} ${r.titoli.join(' ')}`).includes(q));
+      if (!trovate.length) continue;
+      box.append(el('h3', '', `${dataLunga(e.data)} · N. ${e.numero}`));
+      for (const r of trovate) {
+        const b = el('button', 'voce'); b.style.setProperty('--c', r.colore);
+        b.append(el('small', '', r.testata), el('span', '', r.titoli[0] || r.nome));
+        b.onclick = () => { location.search = `?edizione=${e.file}&vai=${r.id}`; };
+        box.append(b);
+      }
+    }
+    if (!box.children.length) box.textContent = 'Nessun carosello con queste parole.';
+  };
+  cerca.oninput = mostra; mostra();
+}
+$('#chiudi-archivio').onclick = () => $('#archivio').close();
 async function cercaBozza(pubblicata, dove) {
   try {
     const g = oggi(), r = await fetch(`${REPO}bozza-${g}/edizioni/${g}.json`, { cache: 'no-cache' });
@@ -548,8 +586,12 @@ async function avvia() {
   if (base) {
     const b = el('button', 'forte', 'Torna all’edizione online'); b.onclick = () => { location.search = ''; };
     testa.append(el('p', 'bozza', 'Bozza, non pubblicata'), b);
+  } else if (inArchivio) {
+    const b = el('button', 'forte', 'Torna all’ultima edizione'); b.onclick = () => { location.search = ''; };
+    testa.append(el('p', 'bozza', 'Dall’archivio'), b);
   } else if (avviso) testa.append(el('p', 'bozza', avviso));
   else cercaBozza(pubblicata, testa);
+  const apri = el('button', '', 'Archivio'); apri.onclick = apriArchivio; testa.append(apri);
   const rubriche = ed.rubriche.map((r) => paginaCarosello(r, ed, true));
   ed.rubriche.forEach((r, i) => {
     const prima = r.card[0], b = el('button', i ? 'riquadro' : 'riquadro grande');
@@ -570,5 +612,7 @@ async function avvia() {
   fine.barra.append(copia);
   pagine = [cover, sommario, ...rubriche, fine];
   $('#giornale').replaceChildren(...pagine);
+  const meta = ed.rubriche.findIndex((r) => r.id === new URLSearchParams(location.search).get('vai'));
+  if (meta >= 0) rubriche[meta].scrollIntoView({ block: 'nearest' });
 }
 avvia().catch((e) => { console.error(e); $('#giornale').textContent = 'Non riesco ad aprire l\'edizione. Ricarica la pagina.'; });
