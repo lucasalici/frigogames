@@ -25,7 +25,7 @@ Leggi `config.json`, `storico.json` e l'ultima edizione in `edizioni/`.
 Solo press kit o pagine ufficiali che ne consentono l'uso, con il credito. Nel dubbio, card tipografica.
 
 ## File
-Salva in `edizioni/AAAA-MM-GG.json`: `data`, `numero`, `rubriche[]` con `id`, `nome`, `colore`, `card[]`, `caption`, `hashtag[]` (massimo 5).
+Salva in `edizioni/AAAA-MM-GG.json` e copia lo stesso contenuto in `edizioni/ultima.json` (è il file che legge il sito): `data`, `numero`, `rubriche[]` con `id`, `nome`, `colore`, `card[]`, `caption`, `hashtag[]` (massimo 5).
 Tipi di card: `foto` (segnaposto, testo), `testo` (titolo, testo), `lista` (titolo, voci), `domanda` (testo), `fonti` (fonti[] con nome e url). `**così**` è grassetto.
 Aggiorna `storico.json` (rubriche, argomenti e tipi di attacco degli ultimi 14 giorni).
 Registra rubriche, fonti e card scartate in `registri/AAAA-MM-GG.md`.

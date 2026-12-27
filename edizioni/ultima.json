@@ -1,0 +1,209 @@
+{
+  "data": "2026-12-27",
+  "numero": "1 (prova)",
+  "rubriche": [
+    {
+      "id": "prima",
+      "nome": "Prima pagina",
+      "colore": "#ea6358",
+      "card": [
+        {
+          "tipo": "foto",
+          "segnaposto": "Foto della notizia principale",
+          "testo": "**Titolo di prova.** Qui va la notizia principale del giorno, verificata su due fonti."
+        },
+        {
+          "tipo": "testo",
+          "titolo": "Il fatto",
+          "testo": "Testo di prova: qui va il racconto della notizia principale, con date e nomi controllati sulle fonti."
+        },
+        {
+          "tipo": "testo",
+          "titolo": "Perché conta",
+          "testo": "Testo di prova: il contesto per chi ha giocato i capitoli precedenti."
+        },
+        {
+          "tipo": "fonti",
+          "fonti": []
+        }
+      ],
+      "caption": "Caption di prova per la prima pagina.",
+      "hashtag": [
+        "frigogames",
+        "videogiochi"
+      ]
+    },
+    {
+      "id": "news1",
+      "nome": "Frigo News",
+      "colore": "#ffbd59",
+      "card": [
+        {
+          "tipo": "foto",
+          "segnaposto": "Foto da press kit, con credito",
+          "testo": "**Notizia di esempio 1.** Qui va il gancio della notizia, in due o tre righe."
+        },
+        {
+          "tipo": "testo",
+          "titolo": "Il fatto",
+          "testo": "Chi ha annunciato cosa, quando e per quali piattaforme. Nell'edizione vera questa card arriva da almeno due fonti."
+        },
+        {
+          "tipo": "testo",
+          "titolo": "Perché conta",
+          "testo": "Che cosa cambia per chi gioca. Una o due frasi concrete."
+        },
+        {
+          "tipo": "fonti",
+          "fonti": []
+        }
+      ],
+      "caption": "Notizia di esempio 1 per provare la caption del Frigo Giornale.",
+      "hashtag": [
+        "frigogames",
+        "videogiochi",
+        "indiegame",
+        "retrogaming",
+        "frigonews"
+      ]
+    },
+    {
+      "id": "news2",
+      "nome": "Frigo News",
+      "colore": "#ffbd59",
+      "card": [
+        {
+          "tipo": "foto",
+          "segnaposto": "Foto da press kit, con credito",
+          "testo": "**Notizia di esempio 2.** Qui va il gancio della notizia, in due o tre righe."
+        },
+        {
+          "tipo": "testo",
+          "titolo": "Il fatto",
+          "testo": "Chi ha annunciato cosa, quando e per quali piattaforme. Nell'edizione vera questa card arriva da almeno due fonti."
+        },
+        {
+          "tipo": "testo",
+          "titolo": "Perché conta",
+          "testo": "Che cosa cambia per chi gioca. Una o due frasi concrete."
+        },
+        {
+          "tipo": "fonti",
+          "fonti": []
+        }
+      ],
+      "caption": "Notizia di esempio 2 per provare la caption del Frigo Giornale.",
+      "hashtag": [
+        "frigogames",
+        "videogiochi",
+        "indiegame",
+        "retrogaming",
+        "frigonews"
+      ]
+    },
+    {
+      "id": "news3",
+      "nome": "Frigo News",
+      "colore": "#ffbd59",
+      "card": [
+        {
+          "tipo": "foto",
+          "segnaposto": "Foto da press kit, con credito",
+          "testo": "**Notizia di esempio 3.** Qui va il gancio della notizia, in due o tre righe."
+        },
+        {
+          "tipo": "testo",
+          "titolo": "Il fatto",
+          "testo": "Chi ha annunciato cosa, quando e per quali piattaforme. Nell'edizione vera questa card arriva da almeno due fonti."
+        },
+        {
+          "tipo": "testo",
+          "titolo": "Perché conta",
+          "testo": "Che cosa cambia per chi gioca. Una o due frasi concrete."
+        },
+        {
+          "tipo": "fonti",
+          "fonti": []
+        }
+      ],
+      "caption": "Notizia di esempio 3 per provare la caption del Frigo Giornale.",
+      "hashtag": [
+        "frigogames",
+        "videogiochi",
+        "indiegame",
+        "retrogaming",
+        "frigonews"
+      ]
+    },
+    {
+      "id": "uscite",
+      "nome": "Box uscite",
+      "colore": "#ffbd59",
+      "card": [
+        {
+          "tipo": "lista",
+          "titolo": "Questa settimana",
+          "voci": [
+            [
+              "Gioco di esempio A",
+              "lun 28 · PC, Switch"
+            ],
+            [
+              "Gioco di esempio B",
+              "mar 29 · PS5"
+            ],
+            [
+              "Gioco di esempio C",
+              "gio 31 · PC"
+            ]
+          ]
+        },
+        {
+          "tipo": "fonti",
+          "fonti": []
+        }
+      ],
+      "caption": "Le uscite della settimana (elenco di prova).",
+      "hashtag": [
+        "frigogames",
+        "uscite",
+        "videogiochi",
+        "indiegame"
+      ]
+    },
+    {
+      "id": "dalfrigo",
+      "nome": "Dal Frigo",
+      "colore": "#5b8a72",
+      "card": [
+        {
+          "tipo": "foto",
+          "segnaposto": "Screenshot di Out Run",
+          "testo": "**Out Run.** Ferrari, palme e una strada che si biforca."
+        },
+        {
+          "tipo": "testo",
+          "titolo": "La storia",
+          "testo": "**1986. Ferrari, palme e nessun avversario da battere.** In Out Run la gara è contro il tempo. Scegli la strada, cambi musica e provi ad arrivare al mare."
+        },
+        {
+          "tipo": "testo",
+          "titolo": "Perché riaccenderlo",
+          "testo": "Una partita dura pochi minuti e la scelta dei bivi cambia il paesaggio."
+        },
+        {
+          "tipo": "domanda",
+          "testo": "Passing breeze, splash wave o magical sound shower?"
+        }
+      ],
+      "caption": "Dal frigo oggi esce Out Run.",
+      "hashtag": [
+        "outrun",
+        "sega",
+        "retrogaming",
+        "arcade",
+        "frigogames"
+      ]
+    }
+  ]
+}
