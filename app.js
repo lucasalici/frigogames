@@ -71,8 +71,14 @@ const GIALLO = '#ffbd59', VERDE = '#5b8a72', ROSSO = '#ea6358';
 const CON_FOTO = ['piena', 'flash', 'scheda', 'apertura', 'testo', 'lista', 'fonti'];
 const testataDi = (r) => r.testata || (r.id.startsWith('news') ? 'FRIGO NEWS' : r.nome.toUpperCase());
 
-// Lo spazio della foto finché Luca non ne mette una sua: solo lo sfondo, senza scritte.
-function ingombro(ctx, x, y, w, h) { ctx.fillStyle = '#9c9386'; ctx.fillRect(x, y, w, h); }
+// Lo spazio della foto finché Luca non ne mette una sua: sfondo a righe oblique, senza scritte.
+function ingombro(ctx, x, y, w, h) {
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  ctx.fillStyle = '#605d56'; ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = '#68655e'; ctx.beginPath();
+  for (let a = x - 16; a < x + w + h; a += 80) { ctx.moveTo(a, y); ctx.lineTo(a + 36, y); ctx.lineTo(a + 36 - h, y + h); ctx.lineTo(a - h, y + h); ctx.closePath(); }
+  ctx.fill(); ctx.restore();
+}
 // Mette la foto nel riquadro. fx e fy (da 0 a 1) dicono quale parte resta in vista, zoom la ingrandisce:
 // li sceglie Luca con il tasto "Sposta". "intera": foto di prodotto, per intero su fondo bianco.
 function metti(ctx, f, x, y, w, h) {

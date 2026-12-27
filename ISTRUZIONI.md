@@ -54,7 +54,7 @@ Eccezioni volute nelle card: la prima frase in grassetto, titoli dei giochi senz
 
 ## Immagini (decisione di Luca, 27 dicembre)
 Le foto le mette Luca dall’app. Non cercare e non scaricare immagini, tu curi solo testi e impaginazione.
-L'app non usa mai foto scritte nell'edizione: al loro posto lascia uno sfondo neutro senza scritte, finché Luca non carica la sua. In ogni card che prevede una foto (`piena`, `flash`, `scheda`, `apertura`, `testo`, `lista`) scrivi esattamente `"foto": {"file": "img/segnaposto.jpg"}`: senza `da`, senza credito.
+L'app non usa mai foto scritte nell'edizione: al loro posto lascia uno sfondo a righe oblique senza scritte, finché Luca non carica la sua. In ogni card che prevede una foto (`piena`, `flash`, `scheda`, `apertura`, `testo`, `lista`) scrivi esattamente `"foto": {"file": "img/segnaposto.jpg"}`: senza `da`, senza credito.
 Nel riepilogo ricorda a Luca che le sue foto restano sul telefono per 60 giorni: sul sito pubblico e sugli altri dispositivi si vedono i segnaposto.
 
 ## Impaginazione (come i caroselli Instagram pubblicati)
