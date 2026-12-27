@@ -128,6 +128,13 @@ Vale su ogni altra regola di rotazione. Nell’ordine:
 5. Fatti in Italia, viola `#8a5d8f`, solo il venerdì e solo se c’è materiale.
 Le rubriche in `rubriche_in_pausa` di `config.json` (tra cui Lettera dal Giappone) non si usano finché Luca non le richiama.
 
+## Gioco Adesso (richiesta di Luca, 27 dicembre)
+- È una sezione fissa dell’app, l’ultima del sommario, rossa `#ea6358`. Non fa parte dell’edizione: non scriverla nel JSON, non contarla, non metterla tra i consigliati.
+- Una sola scheda: testatina GIOCO ADESSO, una foto e un titolo, tutti e due scelti da Luca. Il titolo sta su due o tre righe. L’etichetta (Demo, Early access, Anteprima, Beta o una scritta da Luca) è facoltativa. La foto sta sopra il titolo oppure a tutta scheda. Con “Scheda”, poi “Duplica la scheda”, ne fa un’altra con la stessa grafica.
+- Ogni scheda è un post a immagine singola: niente slide “segui”, opinione, domanda, freccia e contatore.
+- Le schede restano sul telefono di Luca da un giorno all’altro. Quelle pubblicate spariscono dopo 7 giorni.
+- La caption parte da “Gioco adesso a [titolo].” e il resto lo scrive Luca.
+
 ## Dal Frigo e colori
 - Per Un gioco, una storia; Ma che roba era?; 3 da giocare; Tutto d’un fiato; Duello; 30 secondi e Top 10 segui DAL-FRIGO.md.
 - Ogni rubrica ha il suo colore in `config.json` (`colori_rubriche`): copialo in `colore` dentro l’edizione. La prima slide deve dire di che rubrica si tratta.

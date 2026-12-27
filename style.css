@@ -32,6 +32,8 @@ canvas{max-width:100%;max-height:100%;aspect-ratio:3/4;border-radius:10px}
 .punti{flex:none;display:flex;justify-content:center;min-height:44px}
 .punti button{position:relative;flex:0 1 44px;min-width:0;padding:0;background:none;font-size:14px;isolation:isolate}
 .punti button::before{content:"";position:absolute;z-index:-1;inset:50% auto auto 50%;width:30px;height:30px;translate:-50% -50%;border-radius:50%;background:#35312b}
+.tante .punti{justify-content:start;overflow-x:auto;scrollbar-width:none}
+.tante .punti button{flex:0 0 44px}
 .punti .manca::before{background:none;border:2px dashed #ff8f84}
 .punti .qui{color:#111}
 .punti .qui::before{background:#ffbd59}

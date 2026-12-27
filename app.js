@@ -68,7 +68,7 @@ function titolo(ctx, t, y, size, colore) {
 }
 // ---- Impaginazione come i caroselli Instagram di Frigogames ----
 const GIALLO = '#ffbd59', VERDE = '#5b8a72', ROSSO = '#ea6358';
-const CON_FOTO = ['piena', 'flash', 'scheda', 'apertura', 'testo', 'lista', 'fonti'];
+const CON_FOTO = ['piena', 'flash', 'scheda', 'apertura', 'testo', 'lista', 'fonti', 'gioco'];
 const testataDi = (r) => r.testata || (r.id.startsWith('news') ? 'FRIGO NEWS' : r.nome.toUpperCase());
 
 // Lo spazio della foto finché Luca non ne mette una sua: sfondo a righe oblique, senza scritte.
@@ -187,6 +187,7 @@ function segui(ctx, fondo) {
 }
 
 function disegna(card, rubrica, i, tot, ed) {
+  if (card.tipo === 'gioco') { i = 0; tot = 1; } // ogni scheda è un post a sé: niente freccia e contatore
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const ctx = c.getContext('2d');
   const fondo = rubrica.colore, chiaro = fondo === GIALLO;
@@ -208,6 +209,25 @@ function disegna(card, rubrica, i, tot, ed) {
     blocco(ctx, card.titolo, { y, size: t.size, altezza: t.h + 1, grassetto: true, stretto: true, colore: '#fff' });
     blocco(ctx, sotto, { y: y + t.h + 24, size: s.size, altezza: s.h + 1, colore: '#fff' });
     credito(ctx, f);
+  } else if (card.tipo === 'gioco') {
+    // Gioco Adesso: foto sopra e titolo sotto, su fondo rosso. La foto cede spazio se il titolo va su tre righe.
+    // Con "Foto a tutta scheda" (posa) il titolo sta sopra la foto: va bene per le foto verticali.
+    const testo = card.titolo || '';
+    // Due righe se il corpo resta almeno a 92, altrimenti tre.
+    let s, r;
+    const prova = (max, min) => { s = 124; do { s -= 4; r = righe(ctx, testo, s, W - 2 * M, true, true); } while (s > min && (r.length > max || r.some((x) => x.reduce((t, q) => t + q.w, 0) > W - 2 * M))); return r.length <= max; };
+    if (!prova(2, 92)) prova(3, CORPO);
+    const y = 1310 - r.length * s * 1.3, alto = Math.round(y - (card.etichetta ? 92 : 0));
+    if (card.posa) { sfondo(ctx, f); sfuma(ctx, alto - 420, alto, 0, .8); ctx.fillStyle = '#000000cc'; ctx.fillRect(0, alto, W, H - alto); credito(ctx, f); }
+    else if (f) foto(ctx, f, 0, 156, W, alto - 50 - 156);
+    fascia(ctx, rubrica);
+    if (card.etichetta) {
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; let e = 40;
+      do ctx.font = `700 ${e}px Poppins`; while (ctx.measureText(card.etichetta).width > W - 2 * M - 48 && (e -= 2) > 20);
+      ctx.fillStyle = GIALLO; ctx.fillRect(M, alto, ctx.measureText(card.etichetta).width + 48, 68); ctx.fillStyle = '#111111'; ctx.fillText(card.etichetta, M + 24, alto + 36);
+    }
+    if (testo) blocco(ctx, testo, { y, size: s, altezza: H, grassetto: true, stretto: true, colore: '#fff' });
+    ctx.font = '700 40px Poppins'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText('@frigogames', M, 1368);
   } else if (card.tipo === 'flash') {
     // Modello "flash": foto piena, un titoletto, un solo fatto (numero o citazione).
     ctx.fillStyle = '#1c1a17'; ctx.fillRect(0, 0, W, H); sfondo(ctx, f);
@@ -342,7 +362,7 @@ function disegna(card, rubrica, i, tot, ed) {
     ctx.fillStyle = card.tipo === 'piena' || card.tipo === 'flash' ? '#ffffff' : ink; ctx.fillText(`${i + 1}/${primaDiSegui(rubrica)}`, W - M, 1368); // "segui" non si conta
   }
   c.setAttribute('role', 'img');
-  c.setAttribute('aria-label', card.tipo === 'segui' ? 'Segui @frigogames per approfondimenti, riflessioni e memoria sui videogiochi come cultura' : [!card.senzaEtichetta && etichettaDi(card, rubrica, i), card.titolo, card.titoletto, card.numero, senzaPrefisso(card.sotto), card.quando, card.dove, /\d/.test(card.prezzo || '') && `Prezzo: ${card.prezzo}`, /^s[iì]/i.test(card.italiano || '') && 'In italiano', senzaPrefisso(card.testo), card.chi, card.posizione, card.domanda, card.voci?.join('. ')].filter(Boolean).join('. ').replaceAll('**', '') || rubrica.nome);
+  c.setAttribute('aria-label', card.tipo === 'segui' ? 'Segui @frigogames per approfondimenti, riflessioni e memoria sui videogiochi come cultura' : [!card.senzaEtichetta && etichettaDi(card, rubrica, i), card.tipo === 'gioco' && card.etichetta, card.titolo, card.titoletto, card.numero, senzaPrefisso(card.sotto), card.quando, card.dove, /\d/.test(card.prezzo || '') && `Prezzo: ${card.prezzo}`, /^s[iì]/i.test(card.italiano || '') && 'In italiano', senzaPrefisso(card.testo), card.chi, card.posizione, card.domanda, card.voci?.join('. ')].filter(Boolean).join('. ').replaceAll('**', '') || rubrica.nome);
   return c;
 }
 
@@ -367,7 +387,28 @@ const vuota = (c) => (CON_FOTO.includes(c.tipo) && c.tipo !== 'fonti' ? { vuota:
 const senzaFoto = (r) => r.card.flatMap((c, i) => (mancaFoto(c) ? [i] : []));
 // Le rubriche interne servono solo a Luca: niente pubblicazione e niente foto da chiedere.
 const interna = (r) => r.interna || r.nome === 'Box uscite';
+// ---- Gioco Adesso: sezione fissa, fuori dall'edizione. Le schede stanno sul telefono e ognuna è un post da una sola immagine ----
+const eGioco = (r) => r.id === 'gioco';
+const nuovaScheda = () => ({ tipo: 'gioco', id: `${oggi()}:gioco:${Date.now()}`, foto: { vuota: true } });
+const salvaSchede = (r) => ricorda('schede-gioco', JSON.stringify(r.card.map((c) => c.id)));
+const singola = (r, n) => ({ ...r, chiave: r.card[n].id, card: [r.card[n]] });
+const scorda = (id) => { for (const k of ['acapo', 'posto', 'caption', 'pubblicato']) ricorda(`${k}:${id}`, null); archivio('readwrite', (s) => s.delete(id)).catch(() => { /* niente da togliere */ }); };
+function giocoAdesso() {
+  let id = []; try { id = JSON.parse(leggi('schede-gioco') || '[]'); } catch { /* si riparte da una scheda */ }
+  // Una scheda pubblicata resta 7 giorni, poi lascia il posto: troppe card insieme appesantiscono il telefono.
+  const limite = new Date(Date.now() - 7 * 864e5).toISOString();
+  const r = { id: 'gioco', nome: 'Gioco Adesso', colore: ROSSO, card: id.filter((x) => { const p = leggi(`pubblicato:${x}`), via = p && p < limite; if (via) scorda(x); return !via; }).map((x) => ({ tipo: 'gioco', id: x })) };
+  if (!r.card.length) r.card.push(nuovaScheda());
+  salvaSchede(r); return r;
+}
+const daFare = (r) => r.card.filter((c) => !leggi(`pubblicato:${c.id}`));
+// La card che fa da copertina nel sommario: per Gioco Adesso l'ultima scheda ancora da pubblicare.
+const vetrina = (r) => (eGioco(r) ? daFare(r).at(-1) || r.card.at(-1) : r.card[0]);
 function statoDi(ed, r) {
+  if (eGioco(r)) {
+    const da = daFare(r);
+    return !da.length ? { testo: 'Pubblicato', tipo: 'fatto' } : da.some((c) => !c.titolo || mancaFoto(c)) ? { testo: 'Da completare', tipo: 'manca' } : { testo: 'Pronto', tipo: 'pronto' };
+  }
   if (interna(r)) return { testo: 'Uso interno', tipo: 'pronto' };
   if (leggi(chiavePubblicato(ed, r))) return { testo: 'Pubblicato', tipo: 'fatto' };
   const n = senzaFoto(r).length;
@@ -395,7 +436,7 @@ function azione(nome, icona, cls) {
 const primaDiSegui = (r) => (r.card.at(-1)?.tipo === 'segui' ? r.card.length - 1 : r.card.length);
 
 function paginaCarosello(rubrica, ed, scaricabile) {
-  const p = el('section', 'pagina'), testata = el('div', 'testata');
+  const p = el('section', eGioco(rubrica) && rubrica.card.length > 8 ? 'pagina tante' : 'pagina'), testata = el('div', 'testata');
   const torna = el('button', 'torna', '‹ Sommario'), nome = el('b', '', rubrica.nome), sotto = el('small');
   torna.onclick = () => vai(pagine[0]);
   const centro = el('div', 'nome'); centro.append(nome, sotto); testata.append(torna, centro);
@@ -407,7 +448,7 @@ function paginaCarosello(rubrica, ed, scaricabile) {
   // Con tocchi veloci si parte dalla card di destinazione, non da dove è arrivata l'animazione.
   let meta = null;
   const vaiA = (n, subito) => { meta = Math.max(0, Math.min(rubrica.card.length - 1, n)); pista.scrollTo({ left: meta * pista.clientWidth, behavior: subito ? 'instant' : 'smooth' }); };
-  p.sfoglia = (d) => vaiA((meta ?? indice()) + d);
+  p.sfoglia = (d) => vaiA((meta ?? indice()) + d); p.vaiA = vaiA;
   pista.addEventListener('scroll', () => { if (meta !== null && Math.abs(pista.scrollLeft - meta * pista.clientWidth) < 2) meta = null; }, { passive: true });
   for (const e of ['pointerdown', 'wheel']) pista.addEventListener(e, () => { meta = null; }, { passive: true });
 
@@ -420,7 +461,7 @@ function paginaCarosello(rubrica, ed, scaricabile) {
   // La data del fatto si vede sopra la card: serve a Luca per controllare, non finisce nell'immagine.
   const aggiorna = () => {
     const n = Math.min(indice(), rubrica.card.length - 1), c = rubrica.card[n], d = c?.data_fatto || rubrica.data_fatto;
-    sotto.textContent = [base && 'Bozza', interna(rubrica) && 'uso interno', d && `fatto del ${new Date(d + 'T12:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })}`].filter(Boolean).join(' · ');
+    sotto.textContent = eGioco(rubrica) ? (rubrica.card.length > 1 ? `scheda ${n + 1} di ${rubrica.card.length}` : 'titolo e foto tuoi') : [base && 'Bozza', interna(rubrica) && 'uso interno', d && `fatto del ${new Date(d + 'T12:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })}`].filter(Boolean).join(' · ');
     [...punti.children].forEach((b, i) => {
       const manca = !interna(rubrica) && mancaFoto(rubrica.card[i]); b.className = `${i === n ? 'qui' : ''}${manca ? ' manca' : ''}`;
       b.ariaLabel = `Slide ${i + 1}${manca ? ', manca la foto' : ''}`; b.ariaCurrent = i === n ? 'true' : null;
@@ -490,16 +531,33 @@ function paginaCarosello(rubrica, ed, scaricabile) {
     for (const t of ['pointerup', 'pointercancel']) pista.addEventListener(t, (e) => { dita.delete(e.pointerId); });
 
     bFoto = azione('Foto', 'foto'); bTesti = azione('Testi', 'testi');
-    const bSlide = azione('Slide', 'slide'), bPubblica = azione('Pubblica', 'pubblica', 'forte');
+    const bSlide = azione(eGioco(rubrica) ? 'Scheda' : 'Slide', 'slide'), bPubblica = azione('Pubblica', 'pubblica', 'forte');
     bFoto.onclick = () => {
       const n = bersaglio = indice(), c = rubrica.card[n];
       if (!c.foto?.img || mancaFoto(c)) return scegli.click();
-      menu(`Foto della slide ${n + 1}`, [['Cambia foto', () => scegli.click()], ['Sposta e ingrandisci', () => iniziaSposta(n)],
+      menu(`Foto della ${eGioco(rubrica) ? 'scheda' : 'slide'} ${n + 1}`, [['Cambia foto', () => scegli.click()], ['Sposta e ingrandisci', () => iniziaSposta(n)],
         ...(c.foto.mia ? [['Cambia il credito', () => cambiaCredito(n), c.foto.credito || 'Ora non c’è'], ['Togli la foto', () => togliFoto(n), 'Torna lo spazio vuoto']] : [])]);
     };
     bTesti.onclick = () => { const n = indice(); apriTesti(rubrica, n, ed, () => cambiata(n)); };
     bSlide.onclick = () => {
       const n = indice(), c = rubrica.card[n], voci = [];
+      if (eGioco(rubrica)) {
+        const togli = () => { scorda(c.id); rubrica.card.splice(n, 1); if (!rubrica.card.length) rubrica.card.push(nuovaScheda()); salvaSchede(rubrica); p.rifai(Math.min(n, rubrica.card.length - 1)); };
+        // Etichetta e disposizione si salvano con i testi della scheda.
+        const imposta = (k, v) => {
+          let t = {}; try { t = JSON.parse(leggi(chiaveCapo(ed, rubrica, n)) || '{}'); } catch { /* si riparte da zero */ }
+          if (v) c[k] = t[k] = v; else { delete c[k]; delete t[k]; }
+          ricorda(chiaveCapo(ed, rubrica, n), Object.keys(t).length ? JSON.stringify(t) : null); cambiata(n);
+        };
+        const etichette = () => menu('Etichetta', [...['Demo', 'Early access', 'Anteprima', 'Beta'].map((e) => [e, () => imposta('etichetta', e)]),
+          ['Un’altra', () => bTesti.click(), 'La scrivi tu in “Testi”'], ...(c.etichetta ? [['Togli l’etichetta', () => imposta('etichetta')]] : [])]);
+        return menu(`Scheda ${n + 1} di ${rubrica.card.length}`, [
+          ['Etichetta', etichette, c.etichetta || 'Demo, Early access, Anteprima, Beta o un’altra'],
+          [c.posa ? 'Foto sopra, titolo sotto' : 'Foto a tutta scheda', () => imposta('posa', c.posa ? '' : 'piena'), c.posa ? 'Per gli screenshot orizzontali' : 'Per le foto verticali, con il titolo sopra la foto'],
+          ['Duplica la scheda', () => { rubrica.card.push(nuovaScheda()); salvaSchede(rubrica); p.rifai(rubrica.card.length - 1); }, 'Stessa grafica, titolo e foto da scegliere'],
+          ['Cancella la scheda', () => menu(`Cancello ${c.titolo ? `“${c.titolo.replaceAll('**', '')}”` : 'la scheda'}?`, [['Sì, cancella', togli, 'Titolo, foto e caption spariscono dal telefono']])],
+        ]);
+      }
       // L'etichetta si toglie e si rimette card per card: la scelta resta sul telefono.
       if (['piena', 'flash', 'testo'].includes(c.tipo) && etichettaDi(c, rubrica, n)) voci.push([c.senzaEtichetta ? 'Rimetti l’etichetta' : 'Togli l’etichetta', () => {
         c.senzaEtichetta = !c.senzaEtichetta; ricorda(chiaveEtichetta(ed, rubrica, n), c.senzaEtichetta ? '1' : null); cambiata(n);
@@ -513,7 +571,10 @@ const qc = rubrica.card.findIndex((x) => x.tipo === 'chiusa'), quale = (rubrica.
       voci.push(['Manda solo questa slide', () => mandaUna(rubrica, pista, n), 'Per le storie o per farla vedere a qualcuno']);
       menu(`Slide ${n + 1} di ${rubrica.card.length}`, voci);
     };
-    bPubblica.onclick = () => apriFoglio(rubrica, pista, ed, vaiA); bPubblica.hidden = interna(rubrica);
+    bPubblica.onclick = () => {
+      if (!eGioco(rubrica)) return apriFoglio(rubrica, pista, ed, vaiA);
+      const n = indice(); apriFoglio(singola(rubrica, n), { children: [pista.children[n]] }, ed, () => vaiA(n));
+    }; bPubblica.hidden = interna(rubrica);
     barra.append(bFoto, bTesti, bSlide, bPubblica, scegli); p.append(testata, pista, punti, barra, modo);
   } else p.append(testata, pista, barra);
   pista.addEventListener('scroll', aggiorna, { passive: true }); aggiorna();
@@ -529,11 +590,13 @@ async function archivio(modo, fai) {
 }
 // Foto e "a capo" valgono solo per l'edizione su cui sono stati messi: la chiave ha data e numero.
 // Quelli salvati prima di questa regola (senza numero) appartengono all'edizione 1.
-const chiaveFoto = (ed, r, i) => `${ed.data}:${ed.numero}:${r.id}:${i}`;
+// Le schede di Gioco Adesso non dipendono dall'edizione: la chiave è la loro.
+const radice = (ed, r) => r.chiave || `${ed.data}:${ed.numero}:${r.id}`;
+const chiaveFoto = (ed, r, i) => r.card[i]?.id || `${radice(ed, r)}:${i}`;
 const chiaveVia = (ed, r) => `senza:${ed.data}:${ed.numero}:${r.id}`;
 const chiaveEtichetta = (ed, r, i) => `noetichetta:${ed.data}:${ed.numero}:${r.id}:${i}`;
-const chiavePosto = (ed, r, i) => `posto:${ed.data}:${ed.numero}:${r.id}:${i}`;
-const vecchia = (ed, r, i) => (String(ed.numero) === '1' ? `${ed.data}:${r.id}:${i}` : null);
+const chiavePosto = (ed, r, i) => `posto:${chiaveFoto(ed, r, i)}`;
+const vecchia = (ed, r, i) => (String(ed.numero) === '1' && !eGioco(r) ? `${ed.data}:${r.id}:${i}` : null);
 // Si salva una copia ridotta: basta per una card 1080x1440 e pesa poco.
 function ridotta(img) {
   const k = Math.min(1, 2160 / Math.max(img.width, img.height)), c = document.createElement('canvas');
@@ -568,9 +631,9 @@ const chiediCredito = (iniziale = '') => new Promise((ok) => {
 // ---- Testi: Luca corregge dal telefono ogni testo della card, a capo compresi ----
 const CAMPI = { piena: ['titolo', 'sotto'], apertura: ['titolo', 'sotto'], scheda: ['titolo', 'quando', 'dove', 'prezzo', 'italiano', 'testo'],
   flash: ['titoletto', 'numero', 'testo', 'chi'], chiusa: ['posizione', 'domanda', 'fonti'], testo: ['titolo', 'numero', 'etichetta', 'testo', 'fatti'],
-  lista: ['titolo', 'voci'], domanda: ['testo'], fonti: ['fonti'] };
+  lista: ['titolo', 'voci'], domanda: ['testo'], fonti: ['fonti'], gioco: ['titolo', 'etichetta'] };
 // Campi che possono mancare: si aggiungono scrivendoli e si tolgono svuotandoli.
-const FACOLTATIVI = { flash: ['numero', 'chi'], scheda: ['prezzo', 'italiano'] };
+const FACOLTATIVI = { flash: ['numero', 'chi'], scheda: ['prezzo', 'italiano'], gioco: ['titolo', 'etichetta'] };
 const NOMI = { titolo: 'Titolo', sotto: 'Sottotitolo', titoletto: 'Titoletto', testo: 'Testo', posizione: 'La mia opinione', domanda: 'Domanda',
   quando: 'Data di lancio (giorno, mese, anno)', dove: 'Piattaforme', prezzo: 'Prezzo in € (vuoto se non è pubblicato)', italiano: 'Italiano (scrivi sì per la bandierina)', numero: 'Numero grande', chi: 'Chi lo dice', etichetta: 'Etichetta',
   fatti: 'Fatti (uno per riga)', voci: 'Voci (nome | quando, una per riga)', fonti: 'Fonti (nome | indirizzo, una per riga)' };
@@ -584,7 +647,7 @@ function daRighe(k, t, prima) {
   if (k === 'fonti') return r.map((x, n) => { const [nome, url] = pezzi(x); return { nome, url: url || prima?.find((f) => f.nome === nome)?.url || prima?.[n]?.url || '' }; });
   return t.trim();
 }
-const chiaveCapo = (ed, r, i) => `acapo:${ed.data}:${ed.numero}:${r.id}:${i}`;
+const chiaveCapo = (ed, r, i) => `acapo:${chiaveFoto(ed, r, i)}`;
 // Applica alla card le correzioni salvate; un campo facoltativo svuotato sparisce.
 function correggi(card, nuovi) {
   for (const [k, v] of Object.entries(nuovi)) { if (pieno(v)) card[k] = v; else if (FACOLTATIVI[card.tipo]?.includes(k)) delete card[k]; }
@@ -620,7 +683,7 @@ function apriTesti(rubrica, n, ed, finito) {
     }
     ultimo = box.querySelector('textarea');
   };
-  riempi(card); ridisegna();
+  riempi(card); ridisegna(); $('#ripristina-capo').hidden = eGioco(rubrica);
   $('#grassetto').onclick = () => {
     const t = ultimo, a = t.selectionStart, b = t.selectionEnd;
     if (a === b) return avvisa('Seleziona prima le parole da mettere in grassetto.');
@@ -635,7 +698,7 @@ function apriTesti(rubrica, n, ed, finito) {
     ricorda(chiave, Object.keys(nuovi).length ? JSON.stringify(nuovi) : null); d.close(); finito();
   };
   // Con la tastiera aperta il pannello occupa solo la parte di schermo che si vede.
-  const vv = window.visualViewport, misuraSchermo = () => { d.style.height = `${vv.height}px`; d.style.top = `${vv.offsetTop}px`; prova.scrollTop = card.tipo === 'piena' || card.tipo === 'flash' ? prova.scrollHeight : 0; };
+  const vv = window.visualViewport, misuraSchermo = () => { d.style.height = `${vv.height}px`; d.style.top = `${vv.offsetTop}px`; prova.scrollTop = ['piena', 'flash', 'gioco'].includes(card.tipo) ? prova.scrollHeight : 0; };
   d.showModal(); d.focus();
   if (vv) { misuraSchermo(); vv.addEventListener('resize', misuraSchermo); vv.addEventListener('scroll', misuraSchermo); }
   d.onclose = () => { vv?.removeEventListener('resize', misuraSchermo); vv?.removeEventListener('scroll', misuraSchermo); };
@@ -646,6 +709,7 @@ async function correzioni(ed) {
   let foto = [];
   try { foto = await archivio('readonly', (s) => s.getAllKeys()); } catch { /* senza archivio si elencano solo i testi */ }
   for (const r of ed.rubriche) {
+    if (eGioco(r)) continue; // non sta nel file dell'edizione
     for (const [i, card] of r.card.entries()) {
       let t = {}; try { t = JSON.parse(localStorage.getItem(chiaveCapo(ed, r, i)) || '{}'); } catch { /* nessuna */ }
       for (const [k, v] of Object.entries(t)) righe.push(`- ${r.id}, card ${i + 1}, ${k}: ${pieno(v) ? JSON.stringify(v) : '(tolto)'}`);
@@ -661,8 +725,8 @@ async function correzioni(ed) {
 }
 
 // ---- Pubblica su Instagram ----
-// #frigonews sta nella frase finale e non conta tra i 3 hashtag.
-const hashtagDi = (t) => (t.match(/#[\p{L}\p{N}_]+/gu) || []).filter((h) => h.toLowerCase() !== '#frigonews');
+// #frigonews sta nella frase finale e non conta tra i 3 hashtag. Lo stesso per i due della dicitura Keymailer.
+const hashtagDi = (t) => (t.match(/#[\p{L}\p{N}_]+/gu) || []).filter((h) => !/^#(frigonews|frigogames|keymailer)$/i.test(h));
 const dici = (t) => { $('#stato').textContent = t; };
 
 async function salva(file) {
@@ -674,10 +738,10 @@ async function mandaUna(rubrica, pista, n) {
   if (!navigator.canShare?.({ files: [f] })) return salva(f);
   navigator.share({ files: [f] }).catch((e) => { if (e.name !== 'AbortError') salva(f); });
 }
-const chiaveCaption = (ed, r) => `caption:${ed.data}:${ed.numero}:${r.id}`;
-const chiavePubblicato = (ed, r) => `pubblicato:${ed.data}:${ed.numero}:${r.id}`;
+const chiaveCaption = (ed, r) => `caption:${radice(ed, r)}`;
+const chiavePubblicato = (ed, r) => `pubblicato:${radice(ed, r)}`;
 // Con più fonti si scrive "Fonti:".
-const captionDi = (r) => `${r.caption.replace(/^Fonte: (?=.*,)/m, 'Fonti: ')}\n\n${r.hashtag.slice(0, 3).map((h) => '#' + h.replace(/^#+/, '')).join(' ')}`;
+const captionDi = (r) => eGioco(r) ? (r.card[0].titolo ? `Gioco adesso a ${r.card[0].titolo.replaceAll('**', '').replace(/\s+/g, ' ')}. ` : '') : `${r.caption.replace(/^Fonte: (?=.*,)/m, 'Fonti: ')}\n\n${r.hashtag.slice(0, 3).map((h) => '#' + h.replace(/^#+/, '')).join(' ')}`;
 
 async function apriFoglio(rubrica, pista, ed, vaiA) {
   const d = $('#foglio'), box = $('#immagini'), testo = $('#caption'), via = $('#condividi'), segna = $('#segna'), avvisi = $('#avvisi');
@@ -688,13 +752,16 @@ async function apriFoglio(rubrica, pista, ed, vaiA) {
   const controlla = () => {
     avvisi.textContent = '';
 const m = senzaFoto(rubrica);
-    if (m.length) {
+    if (eGioco(rubrica)) {
+      if (!rubrica.card[0].titolo) avvisi.append(el('p', '', 'Manca il titolo: chiudi e scrivilo con “Testi”.'));
+      if (m.length) avvisi.append(el('p', '', 'Manca la foto: chiudi e mettila con “Foto”.'));
+    } else if (m.length) {
       const b = el('button', 'riga', m.length === 1 ? `Manca la foto nella slide ${m[0] + 1}` : `Mancano ${m.length} foto`);
       b.append(el('small', '', m.length === 1 ? 'Tocca per andarci' : `Slide ${m.map((n) => n + 1).join(', ')}. Tocca per andare alla prima`));
       b.onclick = () => { d.close(); vaiA(m[0]); }; avvisi.append(b);
     }
-    if (!rubrica.card.some((c) => c.fonti?.length) && !/^Font[ei]:/m.test(testo.value)) avvisi.append(el('p', '', 'Non ci sono fonti: né in una slide né nella caption.'));
-    const n = hashtagDi(testo.value).length; if (n > 3) avvisi.append(el('p', '', `Ci sono ${n} hashtag oltre a #frigonews: il massimo è 3.`));
+    if (!eGioco(rubrica) && !rubrica.card.some((c) => c.fonti?.length) && !/^Font[ei]:/m.test(testo.value)) avvisi.append(el('p', '', 'Non ci sono fonti: né in una slide né nella caption.'));
+    const n = hashtagDi(testo.value).length; if (n > 3) avvisi.append(el('p', '', `Ci sono ${n} hashtag${eGioco(rubrica) ? '' : ' oltre a #frigonews'}: il massimo è 3.`));
   };
   testo.oninput = () => { ricorda(chiaveCaption(ed, rubrica), testo.value); controlla(); }; controlla();
   const pubblicato = () => { const si = leggi(chiavePubblicato(ed, rubrica)); segna.textContent = si ? 'Pubblicato. Tocca per annullare' : 'Segna come pubblicato'; return si; };
@@ -709,7 +776,8 @@ const m = senzaFoto(rubrica);
     fig.append(img, b); box.append(fig);
   });
   const puo = navigator.canShare?.({ files: file });
-  via.disabled = false; via.textContent = puo ? 'Copia la caption e condividi' : 'Copia la caption';
+  via.disabled = eGioco(rubrica) && !rubrica.card[0].titolo; // mai una card senza testo
+  via.textContent = puo ? 'Copia la caption e condividi' : 'Copia la caption';
   via.onclick = () => {
     // Prima la copia, poi la condivisione, nello stesso tocco: il telefono le permette solo così.
     const copia = navigator.clipboard ? navigator.clipboard.writeText(testo.value) : Promise.reject(new Error('senza appunti'));
@@ -788,6 +856,7 @@ async function avvia() {
   const ed = await leggiEdizione(), pubblicata = JSON.stringify(ed);
   await Promise.all([document.fonts.load('80px Knewave'), document.fonts.load('400 40px Poppins'), document.fonts.load('700 40px Poppins')]);
   frigo = new Image(); frigo.src = 'img/frigo.png'; await frigo.decode();
+  if (!inArchivio) ed.rubriche.push(giocoAdesso());
   // Le foto le mette solo Luca: quelle scritte nell'edizione non si usano, al loro posto c'è l'ingombro.
   for (const r of ed.rubriche) for (const k of r.card) k.foto = vuota(k);
   try { await ripristinaFoto(ed); } catch { /* senza memoria restano le foto dell'edizione */ }
@@ -800,7 +869,7 @@ async function avvia() {
     r.card.forEach((k, i) => { try { if (localStorage.getItem(chiaveEtichetta(ed, r, i))) k.senzaEtichetta = true; } catch { /* resta */ } });
     try { if (localStorage.getItem(chiaveVia(ed, r)) && r.card.at(-1)?.tipo === 'chiusa') r.tolta = r.card.pop(); } catch { /* resta */ }
     // La slide fissa chiude ogni carosello da pubblicare: la mette l'app, nel file dell'edizione non c'è.
-    if (!interna(r)) r.card.push({ tipo: 'segui' });
+    if (!interna(r) && !eGioco(r)) r.card.push({ tipo: 'segui' });
   }
   const sommario = el('section', 'pagina sommario');
   const testa = el('header'); testa.append(el('h2', '', '@frigogames'), el('p', '', `${new Date(ed.data + 'T12:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })} · N. ${ed.numero}`));
@@ -825,24 +894,24 @@ async function avvia() {
   const rubriche = ed.rubriche.map((r) => paginaCarosello(r, ed, true));
   // Quando si toglie o si rimette una slide si rifà la pagina e si resta sull'ultima card.
   const monta = (i) => {
-    rubriche[i].rifai = () => {
+    rubriche[i].rifai = (n = primaDiSegui(ed.rubriche[i]) - 1) => {
       const vecchia = rubriche[i], nuova = paginaCarosello(ed.rubriche[i], ed, true);
       pagine[pagine.indexOf(vecchia)] = nuova; rubriche[i] = nuova; monta(i); vecchia.replaceWith(nuova);
-      const pista = nuova.querySelector('.pista'); pista.scrollLeft = (primaDiSegui(ed.rubriche[i]) - 1) * pista.clientWidth; pista.dispatchEvent(new Event('scroll'));
+      const pista = nuova.querySelector('.pista'); pista.scrollLeft = n * pista.clientWidth; pista.dispatchEvent(new Event('scroll')); aggiornaSommario();
     };
   };
   rubriche.forEach((_, i) => monta(i));
   // Grande solo il primo (l'Approfondimento), gli altri a quadretti nell'ordine dell'edizione: con 7 rubriche fanno 4 righe.
   // La stella con il perché segna i due consigliati.
   const riquadri = ed.rubriche.map((r, i) => {
-    const prima = r.card[0], b = el('button', i ? 'riquadro' : 'riquadro grande');
+    const b = el('button', i ? 'riquadro' : 'riquadro grande');
     b.style.setProperty('--c', r.colore); b.style.setProperty('--t', scuroSu(r.colore) ? '#111' : '#fff');
     const stato = el('em'), titolo = el('span');
     b.append(stato, el('small', '', r.id === 'approfondimento' ? 'APPROFONDIMENTO' : testataDi(r)), titolo); if (r.consigliato) { const p = el('p', '', `★ ${r.consigliato}`); p.title = 'Consigliato'; b.append(p); }
-    b.onclick = () => vai(rubriche[i]); griglia.append(b);
+    b.onclick = () => { if (eGioco(r)) rubriche[i].vaiA(r.card.indexOf(vetrina(r)), true); vai(rubriche[i]); }; griglia.append(b);
     return () => {
-      const s = statoDi(ed, r), anteprima = prima.foto?.img?.src;
-      stato.textContent = s.testo; stato.className = s.tipo; titolo.textContent = (prima.titolo || r.nome).replaceAll('\n', ' ');
+      const s = statoDi(ed, r), prima = vetrina(r), anteprima = prima.foto?.img?.src;
+      stato.textContent = s.testo; stato.className = s.tipo; titolo.textContent = (prima.titolo || (eGioco(r) ? 'Scegli titolo e foto' : r.nome)).replaceAll('\n', ' ').replaceAll('**', '');
       b.classList.toggle('con-foto', Boolean(anteprima)); if (anteprima) b.style.setProperty('--f', `url("${anteprima}")`);
     };
   });
