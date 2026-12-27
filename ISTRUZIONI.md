@@ -98,7 +98,7 @@ Le rubriche in `rubriche_in_pausa` di `config.json` (tra cui Lettera dal Giappon
 La lista `fonti` in `config.json` è internazionale: un bacino, non tutta da leggere ogni giorno. Cerca le notizie nelle testate in lista, nella lingua originale. Le fonti in `fonti_solo_verifica` (produttori, store, istituzioni) si aprono solo quando serve verificare un nome, una cifra o una data: non servono a trovare le notizie. Cerca ogni giorno almeno in italiano, inglese e giapponese. Se usi una fonte fuori lista, scrivilo nel registro.
 
 ## File
-Salva in `edizioni/AAAA-MM-GG.json` e copia lo stesso contenuto in `edizioni/ultima.json` (è il file che legge il sito): `data`, `numero`, `rubriche[]` con `id`, `nome`, `colore`, `card[]`, `caption`, `hashtag[]` (massimo 3).
+Salva in `edizioni/AAAA-MM-GG.json` e copia lo stesso contenuto in `edizioni/ultima.json` (è il file che legge il sito): `data`, `numero`, `rubriche[]` con `id`, `nome`, `colore`, `card[]`, `caption`, `hashtag[]` (massimo 3, senza cancelletto: lo aggiunge l’app).
 Tipi di card: `piena` (titolo, sotto, foto), `scheda` (titolo, quando, dove, prezzo, italiano, testo, foto), `flash` (titoletto, numero o chi facoltativi, testo, foto), `chiusa` (posizione, domanda, fonti), `apertura` (titolo, sotto, foto), `testo` (titolo facoltativo, testo, oppure numero/etichetta/testo, oppure titolo/fatti, foto), `lista` (titolo, voci), `domanda` (testo), `fonti` (fonti[] con nome e url). `**così**` è grassetto.
 Aggiorna `storico.json` (rubriche, argomenti e tipi di attacco degli ultimi 14 giorni).
 Registra rubriche, fonti e card scartate in `registri/AAAA-MM-GG.md`.

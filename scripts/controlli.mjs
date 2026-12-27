@@ -9,6 +9,7 @@ for (const r of ed.rubriche) {
   if (notizia && (r.card.length < 5 || r.card.length > 7)) no('-', `${r.card.length} slide, ne servono da 5 a 7`);
   if (!r.card.some((c) => c.fonti?.length)) no('-', 'mancano le fonti');
   if (r.hashtag.length > 3) no('-', 'più di 3 hashtag');
+  if (r.hashtag.some((h) => h.startsWith('#'))) no('-', 'hashtag con il cancelletto: lo aggiunge già l’app');
   if (['stima', 'voce'].includes(r.tipo_notizia) && !r.card.some((c) => /stima|voce|rumor|leak/i.test(`${c.testo} ${c.sotto}`))) no('-', 'stima o voce non dichiarata in nessuna slide');
   r.card.forEach((c, i) => {
     const n = i + 1;

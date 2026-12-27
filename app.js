@@ -1,6 +1,8 @@
 // Frigogames: legge l'edizione (JSON) e disegna ogni card 1080x1440.
 // La card che vedi è la stessa immagine che scarichi.
 const W = 1080, H = 1440, M = 80;
+// Corpo minimo sulla card: 52 px su 1080 sono circa 16 px sullo schermo di un telefono.
+const CORPO = 52;
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
 let frigo;
@@ -30,10 +32,11 @@ function righe(ctx, testo, size, larghezza, grassetto, stretto) {
   }
   return out;
 }
-// Scrive un blocco; se è troppo alto riduce il corpo (minimo 44 px).
+// Scrive un blocco; se è troppo alto riduce il corpo fino al minimo.
 function blocco(ctx, testo, { y, size = 56, altezza = 600, grassetto = false, centro = false, colore, stretto = false, evidenzia }) {
   let r = righe(ctx, testo, size, W - 2 * M, grassetto, stretto);
-  while (r.length * size * 1.3 > altezza && size > 34) { size -= 2; r = righe(ctx, testo, size, W - 2 * M, grassetto, stretto); }
+  const min = Math.min(size, CORPO);
+  while (r.length * size * 1.3 > altezza && size > min) { size -= 2; r = righe(ctx, testo, size, W - 2 * M, grassetto, stretto); }
   ctx.fillStyle = colore; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
   r.forEach((riga, i) => {
     let x = centro ? (W - riga.reduce((s, p) => s + p.w, 0)) / 2 : M;
@@ -76,7 +79,7 @@ function freccia(ctx, colore) {
 // Misura un blocco senza scriverlo, per centrarlo.
 function misura(ctx, testo, size, altezza, grassetto, stretto) {
   let r = righe(ctx, testo, size, W - 2 * M, grassetto, stretto);
-  while (r.length * size * 1.3 > altezza && size > 44) { size -= 2; r = righe(ctx, testo, size, W - 2 * M, grassetto, stretto); }
+  while (r.length * size * 1.3 > altezza && size > CORPO) { size -= 2; r = righe(ctx, testo, size, W - 2 * M, grassetto, stretto); }
   return { size, h: r.length * size * 1.3 };
 }
 // La prima frase va in grassetto, come nei post pubblicati.
@@ -126,7 +129,7 @@ function disegna(card, rubrica, i, tot, ed) {
   } else if (card.tipo === 'piena') {
     sfondo(ctx, f); sfuma(ctx, 620, H, 0, .93);
     fascia(ctx, rubrica);
-    const t = misura(ctx, card.titolo, 86, 330, true, true), s = misura(ctx, card.sotto, 46, 250, false);
+    const t = misura(ctx, card.titolo, 86, 330, true, true), s = misura(ctx, card.sotto, CORPO, 280, false);
     const y = 1300 - s.h - t.h - 24;
     ctx.fillStyle = GIALLO; ctx.fillRect(M, y - 34, 120, 12);
     blocco(ctx, card.titolo, { y, size: t.size, altezza: t.h + 1, grassetto: true, stretto: true, colore: '#fff' });
@@ -138,13 +141,13 @@ function disegna(card, rubrica, i, tot, ed) {
     const t = misura(ctx, card.testo, 58, 400, false);
     let n = 0;
     if (card.numero) { n = 180; ctx.font = `700 ${n}px Poppins`; while (largo(ctx, card.numero, STRETTO * n) > W - 2 * M) ctx.font = `700 ${n -= 4}px Poppins`; }
-    const hn = n * 1.15, hc = card.chi ? 120 : 0, alto = 1300 - t.h - hc - hn - 90;
+    const hn = n * 1.15, hc = card.chi ? 24 + misura(ctx, card.chi, CORPO, 140, false).h : 0, alto = 1300 - t.h - hc - hn - 90;
     filo(ctx, rubrica); sfuma(ctx, 0, 280, .75, 0); sfuma(ctx, alto - 240, alto + 40, 0, .82); ctx.fillStyle = '#000000d1'; ctx.fillRect(0, alto + 40, W, H - alto - 40);
     titolo(ctx, testataDi(rubrica), 90, 96, '#fff');
     blocco(ctx, card.titoletto, { y: alto, size: 56, altezza: 80, grassetto: true, stretto: true, colore: GIALLO });
     if (n) { ctx.font = `700 ${n}px Poppins`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; scritta(ctx, card.numero, M, alto + 90, STRETTO * n); }
     const y = blocco(ctx, card.testo, { y: alto + 90 + hn, size: t.size, altezza: t.h + 1, colore: '#fff', evidenzia: GIALLO });
-    if (card.chi) blocco(ctx, card.chi, { y: y + 24, size: 40, altezza: 110, colore: '#ffffffc0' });
+    if (card.chi) blocco(ctx, card.chi, { y: y + 24, size: CORPO, altezza: 140, colore: '#ffffffc0' });
     credito(ctx, f);
   } else if (card.tipo === 'chiusa') {
     // Ultima slide: la lettura di Frigogames, una domanda precisa e le fonti.
@@ -170,15 +173,15 @@ function disegna(card, rubrica, i, tot, ed) {
       while (largo(ctx, card.numero, STRETTO * s) > W - 2 * M) ctx.font = `700 ${s -= 4}px Poppins`;
       scritta(ctx, card.numero, M, y, STRETTO * s); y += s * 1.18;
       y = blocco(ctx, card.etichetta, { y, size: 52, grassetto: true, stretto: true, altezza: 140, colore: ink }) + 30;
-      blocco(ctx, card.testo, { y, size: 46, altezza: 1310 - y, colore: ink });
+      blocco(ctx, card.testo, { y, size: CORPO, altezza: 1310 - y, colore: ink });
     } else {
       y = blocco(ctx, card.titolo, { y, size: 72, grassetto: true, stretto: true, altezza: 100, colore: ink }) + 24;
       for (const fatto of card.fatti) {
         ctx.fillStyle = chiaro ? '#111111' : GIALLO; ctx.fillRect(M, y + 16, 22, 22);
-        const r = righe(ctx, fatto, 46, W - 2 * M - 52, false);
+        const r = righe(ctx, fatto, CORPO, W - 2 * M - 52, false);
         ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-        r.forEach((riga, n) => { let x = M + 52; for (const p of riga) { ctx.font = `${p.bold ? 700 : 400} 46px Poppins`; ctx.fillText(p.t, x, y + n * 58); x += p.w; } });
-        y += r.length * 58 + 26;
+        r.forEach((riga, n) => { let x = M + 52; for (const p of riga) { ctx.font = `${p.bold ? 700 : 400} ${CORPO}px Poppins`; ctx.fillText(p.t, x, y + n * 66); x += p.w; } });
+        y += r.length * 66 + 26;
       }
     }
   } else if (card.tipo === 'apertura') {
@@ -195,7 +198,7 @@ function disegna(card, rubrica, i, tot, ed) {
     const titoletto = card.titolo ? 120 : 0;
     const scriviTitolo = (y) => { if (!titoletto) return; let s = 84; ctx.font = `700 ${s}px Poppins`; while (largo(ctx, card.titolo, STRETTO * s) > W - 2 * M) ctx.font = `700 ${s -= 2}px Poppins`; ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; scritta(ctx, card.titolo, M, y, STRETTO * s); };
     if (f) {
-      const m = misura(ctx, testo, 50, 1100 - titoletto - 420, false);
+      const m = misura(ctx, testo, CORPO, 1100 - titoletto - 420, false);
       const alto = m.h + titoletto, hf = Math.min(820, 1280 - alto);
       if (i % 2) { foto(ctx, f, 0, 0, W, hf); scriviTitolo(hf + 45); blocco(ctx, testo, { y: hf + 45 + titoletto, size: m.size, altezza: m.h + 1, colore: ink }); }
       else { scriviTitolo(70); blocco(ctx, testo, { y: 70 + titoletto, size: m.size, altezza: m.h + 1, colore: ink }); foto(ctx, f, 0, 120 + alto, W, 1310 - 120 - alto); }
@@ -207,13 +210,19 @@ function disegna(card, rubrica, i, tot, ed) {
     ctx.fillStyle = f && !(i % 2 === 0) ? rubrica.colore : ink; ctx.fillRect(0, 0, W, 10);
   } else if (card.tipo === 'scheda') {
     // Un gioco per slide: quando, dove, quanto costa, se c'è l'italiano.
-    const hf = f ? 600 : 180;
+    // La foto si accorcia quanto serve perché il testo stia nella card.
+    const alta = (t, size, max) => misura(ctx, t, size, max, false).h;
+    const serve = 40 + misura(ctx, card.titolo, 76, 190, true, true).h + 16
+      + alta(`**${card.quando}** · ${card.dove}`, CORPO, 140) + 16
+      + alta(`Prezzo: **${card.prezzo}**\n\nItaliano: **${card.italiano}**`, CORPO, 210) + 34
+      + alta(card.testo, CORPO, 400);
+    const hf = f ? Math.max(300, Math.min(600, 1310 - serve)) : 180;
     if (f) foto(ctx, f, 0, 0, W, hf); else titolo(ctx, testataDi(rubrica), 84, 96, ink);
     filo(ctx, rubrica);
     let y = blocco(ctx, card.titolo, { y: hf + 40, size: 76, altezza: 190, grassetto: true, stretto: true, colore: ink }) + 16;
-    y = blocco(ctx, `**${card.quando}** · ${card.dove}`, { y, size: 44, altezza: 120, colore: ink }) + 16;
-    y = blocco(ctx, `Prezzo: **${card.prezzo}**\n\nItaliano: **${card.italiano}**`, { y, size: 42, altezza: 180, colore: ink }) + 34;
-    blocco(ctx, card.testo, { y, size: 46, altezza: 1310 - y, colore: ink });
+    y = blocco(ctx, `**${card.quando}** · ${card.dove}`, { y, size: CORPO, altezza: 140, colore: ink }) + 16;
+    y = blocco(ctx, `Prezzo: **${card.prezzo}**\n\nItaliano: **${card.italiano}**`, { y, size: CORPO, altezza: 210, colore: ink }) + 34;
+    blocco(ctx, card.testo, { y, size: CORPO, altezza: 1310 - y, colore: ink });
   } else if (card.tipo === 'lista') {
     const hf = f ? 620 : 200;
     if (f) foto(ctx, f, 0, 0, W, hf); else titolo(ctx, testataDi(rubrica), 84, 96, ink);
@@ -221,7 +230,7 @@ function disegna(card, rubrica, i, tot, ed) {
     card.voci.forEach(([nome, quando], n) => {
       const y = hf + 180 + n * 200;
       blocco(ctx, nome, { y, size: 56, grassetto: true, stretto: true, altezza: 90, colore: ink });
-      blocco(ctx, quando, { y: y + 82, size: 46, altezza: 90, colore: ink });
+      blocco(ctx, quando, { y: y + 82, size: CORPO, altezza: 90, colore: ink });
     });
   } else if (card.tipo === 'domanda') {
     blocco(ctx, card.testo, { y: 180, size: 96, altezza: 460, grassetto: true, centro: true, colore: ink });
@@ -260,7 +269,14 @@ function paginaCarosello(rubrica, ed, scaricabile) {
     } });
   const barra = el('div', 'barra'), conta = el('span', 'conta', `1/${rubrica.card.length}`);
   const indice = () => Math.round(pista.scrollLeft / pista.clientWidth);
-  p.sfoglia = (d) => pista.scrollTo({ left: (indice() + d) * pista.clientWidth, behavior: 'smooth' });
+  // Con tocchi veloci si parte dalla card di destinazione, non da dove è arrivata l'animazione.
+  let meta = null;
+  p.sfoglia = (d) => {
+    meta = Math.max(0, Math.min(rubrica.card.length - 1, (meta ?? indice()) + d));
+    pista.scrollTo({ left: meta * pista.clientWidth, behavior: 'smooth' });
+  };
+  pista.addEventListener('scroll', () => { if (meta !== null && Math.abs(pista.scrollLeft - meta * pista.clientWidth) < 2) meta = null; }, { passive: true });
+  for (const e of ['pointerdown', 'wheel']) pista.addEventListener(e, () => { meta = null; }, { passive: true });
   if (rubrica.card.length > 1) {
     const indietro = el('button', '', '‹'), avanti = el('button', '', '›');
     indietro.ariaLabel = 'Card precedente'; avanti.ariaLabel = 'Card successiva';
@@ -336,7 +352,7 @@ async function apriFoglio(rubrica, pista) {
   const share = $('#condividi');
   share.hidden = !navigator.canShare?.({ files: file });
   share.onclick = () => navigator.share({ files: file }).catch((e) => { if (e.name !== 'AbortError') dici('Qui la condivisione non è disponibile: usa i tasti Salva.'); });
-  $('#caption').value = `${rubrica.caption}\n\n${rubrica.hashtag.slice(0, 3).map((h) => '#' + h).join(' ')}`;
+  $('#caption').value = `${rubrica.caption}\n\n${rubrica.hashtag.slice(0, 3).map((h) => '#' + h.replace(/^#+/, '')).join(' ')}`;
   $('#foglio').showModal();
 }
 $('#chiudi').onclick = () => $('#foglio').close();
