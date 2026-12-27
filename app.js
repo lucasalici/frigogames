@@ -5,14 +5,23 @@ const $ = (s) => document.querySelector(s);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
 let frigo;
 
+// Spaziatura dei titoli: -40 come in Canva. Si disegna lettera per lettera, così vale anche su iPhone.
+const STRETTO = -0.04;
+const largo = (ctx, t, sp) => ctx.measureText(t).width + sp * t.length;
+function scritta(ctx, t, x, y, sp) {
+  if (!sp) return ctx.fillText(t, x, y);
+  for (let n = 0; n < t.length; n++) ctx.fillText(t[n], x + largo(ctx, t.slice(0, n), sp), y);
+}
+
 // Testo a capo; **così** diventa grassetto. Restituisce le righe.
-function righe(ctx, testo, size, larghezza, grassetto) {
+function righe(ctx, testo, size, larghezza, grassetto, stretto) {
+  const sp = stretto ? STRETTO * size : 0;
   let bold = grassetto; const out = [[]]; let x = 0;
   for (const pezzo of testo.split(/(\*\*|\s+)/)) {
     if (!pezzo) continue;
     if (pezzo === '**') { bold = !bold; continue; }
     ctx.font = `${bold ? 700 : 400} ${size}px Poppins`;
-    const w = ctx.measureText(pezzo).width;
+    const w = largo(ctx, pezzo, sp);
     if (/^\s+$/.test(pezzo)) { if (x) { out.at(-1).push({ t: ' ', bold, w }); x += w; } continue; }
     if (x && x + w > larghezza) { out.push([]); x = 0; }
     out.at(-1).push({ t: pezzo, bold, w }); x += w;
@@ -20,13 +29,13 @@ function righe(ctx, testo, size, larghezza, grassetto) {
   return out;
 }
 // Scrive un blocco; se è troppo alto riduce il corpo (minimo 44 px).
-function blocco(ctx, testo, { y, size = 56, altezza = 600, grassetto = false, centro = false, colore }) {
-  let r = righe(ctx, testo, size, W - 2 * M, grassetto);
-  while (r.length * size * 1.3 > altezza && size > 34) { size -= 2; r = righe(ctx, testo, size, W - 2 * M, grassetto); }
+function blocco(ctx, testo, { y, size = 56, altezza = 600, grassetto = false, centro = false, colore, stretto = false }) {
+  let r = righe(ctx, testo, size, W - 2 * M, grassetto, stretto);
+  while (r.length * size * 1.3 > altezza && size > 34) { size -= 2; r = righe(ctx, testo, size, W - 2 * M, grassetto, stretto); }
   ctx.fillStyle = colore; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
   r.forEach((riga, i) => {
     let x = centro ? (W - riga.reduce((s, p) => s + p.w, 0)) / 2 : M;
-    for (const p of riga) { ctx.font = `${p.bold ? 700 : 400} ${size}px Poppins`; ctx.fillText(p.t, x, y + i * size * 1.3); x += p.w; }
+    for (const p of riga) { ctx.font = `${p.bold ? 700 : 400} ${size}px Poppins`; scritta(ctx, p.t, x, y + i * size * 1.3, stretto ? STRETTO * size : 0); x += p.w; }
   });
   return y + r.length * size * 1.3;
 }
@@ -57,9 +66,9 @@ function freccia(ctx, colore) {
   ctx.moveTo(652, 1342); ctx.lineTo(694, 1368); ctx.lineTo(650, 1392); ctx.stroke();
 }
 // Misura un blocco senza scriverlo, per centrarlo.
-function misura(ctx, testo, size, altezza, grassetto) {
-  let r = righe(ctx, testo, size, W - 2 * M, grassetto);
-  while (r.length * size * 1.3 > altezza && size > 44) { size -= 2; r = righe(ctx, testo, size, W - 2 * M, grassetto); }
+function misura(ctx, testo, size, altezza, grassetto, stretto) {
+  let r = righe(ctx, testo, size, W - 2 * M, grassetto, stretto);
+  while (r.length * size * 1.3 > altezza && size > 44) { size -= 2; r = righe(ctx, testo, size, W - 2 * M, grassetto, stretto); }
   return { size, h: r.length * size * 1.3 };
 }
 // La prima frase va in grassetto, come nei post pubblicati.
@@ -106,10 +115,10 @@ function disegna(card, rubrica, i, tot, ed) {
     const sfuma = (y0, y1, a0, a1) => { const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, `rgba(0,0,0,${a0})`); g.addColorStop(1, `rgba(0,0,0,${a1})`); ctx.fillStyle = g; ctx.fillRect(0, y0, W, y1 - y0); };
     sfuma(0, 280, .75, 0); sfuma(620, H, 0, .93);
     titolo(ctx, testataDi(rubrica), 90, 96, '#fff');
-    const t = misura(ctx, card.titolo, 86, 330, true), s = misura(ctx, card.sotto, 46, 250, false);
+    const t = misura(ctx, card.titolo, 86, 330, true, true), s = misura(ctx, card.sotto, 46, 250, false);
     const y = 1300 - s.h - t.h - 24;
     ctx.fillStyle = GIALLO; ctx.fillRect(M, y - 34, 120, 12);
-    blocco(ctx, card.titolo, { y, size: t.size, altezza: t.h + 1, grassetto: true, colore: '#fff' });
+    blocco(ctx, card.titolo, { y, size: t.size, altezza: t.h + 1, grassetto: true, stretto: true, colore: '#fff' });
     blocco(ctx, card.sotto, { y: y + t.h + 24, size: s.size, altezza: s.h + 1, colore: '#fff' });
     if (f?.credito) { ctx.font = '400 22px Poppins'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#ffffffb0'; ctx.fillText(f.credito, W - 20, H - 14, W - 40); }
   } else if (card.tipo === 'testo' && (card.numero || card.fatti)) {
@@ -118,12 +127,12 @@ function disegna(card, rubrica, i, tot, ed) {
     let y = (f ? hf : 200) + 40;
     if (card.numero) {
       ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; let s = 190; ctx.font = `700 ${s}px Poppins`;
-      while (ctx.measureText(card.numero).width > W - 2 * M) ctx.font = `700 ${s -= 4}px Poppins`;
-      ctx.fillText(card.numero, M, y); y += s * 1.18;
-      y = blocco(ctx, card.etichetta, { y, size: 52, grassetto: true, altezza: 140, colore: ink }) + 30;
+      while (largo(ctx, card.numero, STRETTO * s) > W - 2 * M) ctx.font = `700 ${s -= 4}px Poppins`;
+      scritta(ctx, card.numero, M, y, STRETTO * s); y += s * 1.18;
+      y = blocco(ctx, card.etichetta, { y, size: 52, grassetto: true, stretto: true, altezza: 140, colore: ink }) + 30;
       blocco(ctx, card.testo, { y, size: 46, altezza: 1310 - y, colore: ink });
     } else {
-      y = blocco(ctx, card.titolo, { y, size: 72, grassetto: true, altezza: 100, colore: ink }) + 24;
+      y = blocco(ctx, card.titolo, { y, size: 72, grassetto: true, stretto: true, altezza: 100, colore: ink }) + 24;
       for (const fatto of card.fatti) {
         ctx.fillStyle = chiaro ? '#111111' : GIALLO; ctx.fillRect(M, y + 16, 22, 22);
         const r = righe(ctx, fatto, 46, W - 2 * M - 52, false);
@@ -135,16 +144,16 @@ function disegna(card, rubrica, i, tot, ed) {
   } else if (card.tipo === 'apertura') {
     titolo(ctx, testataDi(rubrica), 84, 96, ink);
     const testo = `**${card.titolo}** ${card.sotto || ''}`;
-    if (f) { foto(ctx, f, 0, 165, W, 720); blocco(ctx, testo, { y: 935, size: 74, altezza: 360, colore: ink }); }
+    if (f) { foto(ctx, f, 0, 165, W, 720); blocco(ctx, testo, { y: 935, size: 74, altezza: 360, stretto: true, colore: ink }); }
     else {
-      const m = misura(ctx, testo, 92, 640, false);
-      blocco(ctx, testo, { y: 210 + (620 - m.h) / 2, size: m.size, altezza: 640, colore: ink });
+      const m = misura(ctx, testo, 92, 640, false, true);
+      blocco(ctx, testo, { y: 210 + (620 - m.h) / 2, size: m.size, altezza: 640, stretto: true, colore: ink });
       ctx.drawImage(frigo, (W - 360) / 2, 880, 360, 360 * frigo.height / frigo.width);
     }
   } else if (card.tipo === 'testo') {
     const testo = attacco(card.testo);
     const titoletto = card.titolo ? 120 : 0;
-    const scriviTitolo = (y) => { if (!titoletto) return; let s = 84; ctx.font = `700 ${s}px Poppins`; while (ctx.measureText(card.titolo).width > W - 2 * M) ctx.font = `700 ${s -= 2}px Poppins`; ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(card.titolo, M, y); };
+    const scriviTitolo = (y) => { if (!titoletto) return; let s = 84; ctx.font = `700 ${s}px Poppins`; while (largo(ctx, card.titolo, STRETTO * s) > W - 2 * M) ctx.font = `700 ${s -= 2}px Poppins`; ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; scritta(ctx, card.titolo, M, y, STRETTO * s); };
     if (f) {
       const m = misura(ctx, testo, 50, 1100 - titoletto - 420, false);
       const alto = m.h + titoletto, hf = Math.min(820, 1280 - alto);
@@ -157,10 +166,10 @@ function disegna(card, rubrica, i, tot, ed) {
   } else if (card.tipo === 'lista') {
     const hf = f ? 620 : 200;
     if (f) foto(ctx, f, 0, 0, W, hf); else titolo(ctx, testataDi(rubrica), 84, 96, ink);
-    blocco(ctx, card.titolo, { y: hf + 35, size: 76, grassetto: true, colore: ink });
+    blocco(ctx, card.titolo, { y: hf + 35, size: 76, grassetto: true, stretto: true, colore: ink });
     card.voci.forEach(([nome, quando], n) => {
       const y = hf + 180 + n * 200;
-      blocco(ctx, nome, { y, size: 56, grassetto: true, altezza: 90, colore: ink });
+      blocco(ctx, nome, { y, size: 56, grassetto: true, stretto: true, altezza: 90, colore: ink });
       blocco(ctx, quando, { y: y + 82, size: 46, altezza: 90, colore: ink });
     });
   } else if (card.tipo === 'domanda') {

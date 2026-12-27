@@ -27,6 +27,7 @@ In ogni card: `"foto": {"da": "cerca:parole in inglese"}` cerca su Commons; `"fo
 Dopo il push del ramo `bozza-…` l'azione GitHub "Foto dell'edizione" scarica le foto e fa un commit: aspetta un paio di minuti, `git pull`, apri ogni immagine e controlla che c'entri. Se è sbagliata, togli `foto` o cambia ricerca.
 
 ## Impaginazione (come i caroselli Instagram pubblicati)
+- I titoli hanno spaziatura tra le lettere -40 (richiesta di Luca): lo fa l'app, non serve nulla nel JSON.
 - Prima pagina: card `piena` (foto a tutto schermo, `titolo` breve, `sotto` che inizia con Confermato, Rumor o Leak). Per le foto di prodotto su fondo bianco o trasparente aggiungi `"intera": true` dentro `foto`.
 - Card con un numero: `testo` con `numero` (la cifra grande), `etichetta` (cosa conta) e `testo`. Card di fatti: `testo` con `titolo` e `fatti` (3 righe brevi). Solo numeri e fatti controllati sulle fonti.
 - Ogni rubrica inizia con `apertura`: `titolo` (grassetto, breve), `sotto` (continua la frase), foto. Poi le card `testo`, poi `fonti`. La slide "segui @frigogames" la aggiunge l'app.

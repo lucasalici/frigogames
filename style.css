@@ -38,5 +38,5 @@ textarea{width:100%;font:16px Poppins,system-ui,sans-serif;border-radius:8px;pad
 .riquadro{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:4px;min-height:0;overflow:hidden;text-align:left;border-radius:14px;padding:10px;border-bottom:6px solid var(--c);background:linear-gradient(#0000 10%,#000d),var(--f,none) center/cover,#35312b;text-shadow:0 1px 3px #000}
 .riquadro.grande{grid-column:1/-1}
 .riquadro small{background:var(--c);color:#111;text-shadow:none;border-radius:4px;padding:1px 6px;font-size:11px}
-.riquadro span{font-size:15px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.riquadro span{letter-spacing:-.04em;font-size:15px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .riquadro.grande span{font-size:20px}
