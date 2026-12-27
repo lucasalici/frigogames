@@ -22,7 +22,7 @@ function righe(ctx, testo, size, larghezza, grassetto, stretto) {
     if (pezzo === '**') { bold = !bold; continue; }
     ctx.font = `${bold ? 700 : 400} ${size}px Poppins`;
     const w = largo(ctx, pezzo, sp);
-    if (/^\s+$/.test(pezzo)) { if (x) { out.at(-1).push({ t: ' ', bold, w }); x += w; } continue; }
+    if (/^\s+$/.test(pezzo)) { if (pezzo.includes('\n\n')) { out.push([], []); x = 0; } else if (x) { out.at(-1).push({ t: ' ', bold, w }); x += w; } continue; }
     if (x && x + w > larghezza) { out.push([]); x = 0; }
     out.at(-1).push({ t: pezzo, bold, w }); x += w;
   }
@@ -46,7 +46,7 @@ function titolo(ctx, t, y, size, colore) {
 }
 // ---- Impaginazione come i caroselli Instagram di Frigogames ----
 const GIALLO = '#ffbd59', VERDE = '#5b8a72', ROSSO = '#ea6358';
-const CON_FOTO = ['piena', 'flash', 'apertura', 'testo', 'lista', 'fonti'];
+const CON_FOTO = ['piena', 'flash', 'scheda', 'apertura', 'testo', 'lista', 'fonti'];
 const testataDi = (r) => r.testata || (r.id.startsWith('news') ? 'FRIGO NEWS' : r.nome.toUpperCase());
 
 // Foto ritagliata per riempire il riquadro, con il credito in basso.
@@ -181,6 +181,14 @@ function disegna(card, rubrica, i, tot, ed) {
       const m = misura(ctx, testo, 62, 1020, false), y = Math.max(90, (1310 - m.h - titoletto) / 2);
       scriviTitolo(y); blocco(ctx, testo, { y: y + titoletto, size: m.size, altezza: 1020, colore: ink });
     }
+  } else if (card.tipo === 'scheda') {
+    // Un gioco per slide: quando, dove, quanto costa, se c'è l'italiano.
+    const hf = f ? 600 : 180;
+    if (f) foto(ctx, f, 0, 0, W, hf); else titolo(ctx, testataDi(rubrica), 84, 96, ink);
+    let y = blocco(ctx, card.titolo, { y: hf + 40, size: 76, altezza: 190, grassetto: true, stretto: true, colore: ink }) + 16;
+    y = blocco(ctx, `**${card.quando}** · ${card.dove}`, { y, size: 44, altezza: 120, colore: ink }) + 16;
+    y = blocco(ctx, `Prezzo: **${card.prezzo}**\n\nItaliano: **${card.italiano}**`, { y, size: 42, altezza: 180, colore: ink }) + 34;
+    blocco(ctx, card.testo, { y, size: 46, altezza: 1310 - y, colore: ink });
   } else if (card.tipo === 'lista') {
     const hf = f ? 620 : 200;
     if (f) foto(ctx, f, 0, 0, W, hf); else titolo(ctx, testataDi(rubrica), 84, 96, ink);
@@ -209,7 +217,7 @@ function disegna(card, rubrica, i, tot, ed) {
     ctx.fillStyle = card.tipo === 'piena' || card.tipo === 'flash' ? '#ffffff' : ink; ctx.fillText(`${i + 1}/${tot}`, W - M, 1368);
   }
   c.setAttribute('role', 'img');
-  c.setAttribute('aria-label', [card.titolo, card.titoletto, card.numero, card.sotto, card.testo, card.chi, card.posizione, card.domanda, card.voci?.join('. ')].filter(Boolean).join('. ').replaceAll('**', '') || rubrica.nome);
+  c.setAttribute('aria-label', [card.titolo, card.titoletto, card.numero, card.sotto, card.quando, card.dove, card.prezzo && `Prezzo: ${card.prezzo}`, card.italiano && `Italiano: ${card.italiano}`, card.testo, card.chi, card.posizione, card.domanda, card.voci?.join('. ')].filter(Boolean).join('. ').replaceAll('**', '') || rubrica.nome);
   return c;
 }
 

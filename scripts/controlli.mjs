@@ -18,6 +18,11 @@ for (const r of ed.rubriche) {
       if (parole(c.titoletto) < 1 || parole(c.titoletto) > 5) no(n, 'titoletto da 5 parole al massimo');
     }
     if (c.tipo === 'testo' && parole(c.testo) > 70) no(n, 'oltre 70 parole');
+    if (c.tipo === 'testo' && c.testo?.split('\n\n').length > 2) no(n, 'più di due paragrafi');
+    if (c.tipo === 'scheda') {
+      if (parole(c.testo) > 30) no(n, `${parole(c.testo)} parole, massimo 30`);
+      if (!c.quando || !c.dove || !c.prezzo || !c.italiano) no(n, 'scheda incompleta');
+    }
     if (c.tipo === 'chiusa' && parole(c.posizione, c.domanda) > 30) no(n, `chiusura di ${parole(c.posizione, c.domanda)} parole, massimo 30`);
     const testo = [c.titolo, c.sotto, c.titoletto, c.testo, c.posizione, c.domanda, ...(c.fatti || [])].filter(Boolean).join(' | ');
     if (/, e /.test(testo)) no(n, 'virgola prima di "e"');

@@ -401,7 +401,7 @@
     {
      "tipo": "apertura",
      "titolo": "Le uscite della settimana",
-     "sotto": "da lunedì 28 a giovedì 31 dicembre. Su Steam mancano ancora i prezzi",
+     "sotto": "quattro giochi da lunedì 28 a giovedì 31",
      "foto": {
       "da": "cerca:gaming keyboard mouse",
       "file": "img/foto/2026-12-27/uscite-1.jpg",
@@ -410,48 +410,56 @@
      }
     },
     {
-     "tipo": "lista",
-     "titolo": "Questa settimana",
-     "voci": [
-      [
-       "Borrowed Glow",
-       "lun 28 · PC, Mac, Linux · senza italiano"
-      ],
-      [
-       "Overbooked",
-       "mar 29 · PC · con italiano"
-      ]
-     ],
+     "tipo": "scheda",
+     "titolo": "Borrowed Glow",
+     "quando": "Lunedì 28",
+     "dove": "PC, Mac, Linux",
+     "prezzo": "non ancora su Steam",
+     "italiano": "no",
+     "testo": "Mistero in un palazzo cinese che sta per essere demolito. La lanterna di tuo padre riporta una notte di vent’anni prima.",
      "foto": {
-      "da": "cerca:gaming computer setup",
-      "file": "img/foto/2026-12-27/uscite-2-87faab.jpg",
-      "credito": "Brian Wong · CC BY-SA 2.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Gaming_PC-Setup_-_Astaroth-_The_Completed_System.jpg"
+      "da": "cerca:hand crank lantern|kerosene lantern night|paper lantern dark"
      }
     },
     {
-     "tipo": "lista",
-     "titolo": "Fine anno",
-     "voci": [
-      [
-       "Epic Car Factory 2",
-       "gio 31 · accesso anticipato · senza italiano"
-      ],
-      [
-       "Touhou Niku Danmaku",
-       "gio 31 (Giappone) · PC"
-      ]
-     ],
+     "tipo": "scheda",
+     "titolo": "Overbooked",
+     "quando": "Martedì 29",
+     "dove": "PC Windows",
+     "prezzo": "non ancora su Steam",
+     "italiano": "sì",
+     "testo": "Costruisci stanze per ospiti animali con un mazzo di carte, mentre le prenotazioni superano i posti.",
      "foto": {
-      "da": "cerca:arcade joystick buttons",
-      "file": "img/foto/2026-12-27/uscite-3-571adb.jpg",
-      "credito": "bucklava · CC BY 2.0",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Joystick_Maquina_Arcade.jpg"
+      "da": "cerca:hotel reception desk bell|hotel room keys|hotel reception"
+     }
+    },
+    {
+     "tipo": "scheda",
+     "titolo": "Epic Car Factory 2",
+     "quando": "Giovedì 31",
+     "dove": "PC Windows, accesso anticipato",
+     "prezzo": "non ancora su Steam",
+     "italiano": "no",
+     "testo": "Fondi una casa automobilistica in pixel art, la guidi per 80 anni di gioco e ti allarghi in Europa.",
+     "foto": {
+      "da": "cerca:vintage car assembly line|car factory assembly line"
+     }
+    },
+    {
+     "tipo": "scheda",
+     "titolo": "Touhou Niku Danmaku",
+     "quando": "Giovedì 31, ora giapponese",
+     "dove": "PC Windows",
+     "prezzo": "versione gratuita, completa non indicato",
+     "italiano": "no",
+     "testo": "Picchiaduro amatoriale su Touhou, fatto da una persona sola. La versione gratis ha due personaggi e il primo episodio.",
+     "foto": {
+      "da": "cerca:arcade cabinet joystick|arcade game machines"
      }
     },
     {
      "tipo": "chiusa",
-     "posizione": "Settimana corta, buona per chi cerca cose piccole tra un pranzo e l’altro.",
+     "posizione": "Settimana corta, buona per chi cerca cose piccole. Con l’italiano ce n’è uno solo su quattro.",
      "domanda": "Quale dei quattro proveresti per primo?",
      "fonti": [
       {
@@ -473,7 +481,7 @@
      ]
     }
    ],
-   "caption": "Settimana corta di uscite. Un mistero in un palazzo cinese degli anni Novanta, un panda rosso alla reception, fabbriche d’auto e botte tra personaggi di Touhou.\n\nFonte: Pagine Steam e AREA-ZERO.",
+   "caption": "Quattro giochi piccoli per chiudere l’anno.\n\nDa lunedì 28: un mistero in un palazzo cinese, un albergo per animali, una fabbrica di auto e un picchiaduro su Touhou. Solo Overbooked ha l’italiano. I prezzi su Steam non ci sono ancora.\n\nFonte: pagine Steam e AREA-ZERO.",
    "hashtag": [
     "indiegame",
     "uscite",
@@ -489,7 +497,7 @@
     {
      "tipo": "apertura",
      "titolo": "Caro 2027",
-     "sotto": "182 autori giapponesi scrivono a Famitsu",
+     "sotto": "tante promesse dal Giappone. Cosa ci riguarda?",
      "foto": {
       "da": "cerca:Akihabara street",
       "file": "img/foto/2026-12-27/giappone-1.jpg",
@@ -499,8 +507,8 @@
     },
     {
      "tipo": "testo",
-     "titolo": "Caro 2027",
-     "testo": "**Confermato.** Come ogni fine anno, la rivista Famitsu ha chiesto agli autori giapponesi che cosa si aspettano dai prossimi mesi. Hanno risposto in 182.",
+     "titolo": "Molti auguri, poche date",
+     "testo": "Come ogni fine anno, Famitsu ha chiesto agli autori giapponesi che 2027 si aspettano. Hanno risposto in 182.\n\nTornano due parole: ritorni e anniversari.",
      "foto": {
       "da": "cerca:Tokyo Game Show",
       "file": "img/foto/2026-12-27/giappone-2.jpg",
@@ -510,8 +518,8 @@
     },
     {
      "tipo": "testo",
-     "titolo": "Chi promette",
-     "testo": "Tai Yasue di Square Enix dice che il 2027 sarà l’anno in cui finiranno lo sviluppo di Kingdom Hearts IV. Katsura Hashino di Atlus lavora a un nuovo GdR, ancora lontano. Takuma Endou di ACQUIRE ha una parola sola (rinascita) e pensa ai vecchi titoli dello studio.",
+     "titolo": "La promessa più attesa",
+     "testo": "**Confermato.** Tai Yasue vuole finire e pubblicare Kingdom Hearts IV nel 2027.\n\nÈ un obiettivo dichiarato. Una data ancora non c’è.",
      "foto": {
       "da": "cerca:Shibuya night|Tokyo neon",
       "file": "img/foto/2026-12-27/giappone-3-fd2f65.jpg",
@@ -521,8 +529,8 @@
     },
     {
      "tipo": "testo",
-     "titolo": "Gli anniversari",
-     "testo": "Il 2027 porta i 40 anni di Final Fantasy. La serie Atelier ne compie 30, come il team Omega Force. Preparate lo spazio sugli scaffali (e un po’ di pazienza).",
+     "titolo": "Il calendario delle feste",
+     "testo": "Final Fantasy fa 40 anni, Shin Megami Tensei 35 a ottobre. Atelier e lo studio Omega Force arrivano a 30.\n\nLe feste per i 40 di Dragon Quest finiscono a maggio.",
      "foto": {
       "da": "cerca:Square Enix",
       "file": "img/foto/2026-12-27/giappone-4-c5ac72.jpg",
@@ -531,8 +539,30 @@
      }
     },
     {
+     "tipo": "testo",
+     "titolo": "Chi guarda al passato",
+     "testo": "Takuma Endou di ACQUIRE ha scelto una parola: rinascita. Vuole riportare titoli di un tempo.\n\nHideaki Itsuno spera di annunciare presto il suo nuovo gioco d’azione.",
+     "foto": {
+      "da": "cerca:Tokyo Game Show",
+      "file": "img/foto/2026-12-27/giappone-2.jpg",
+      "credito": "No machine-readable author provided. Calton assume · CC BY-SA 3.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Sega_booth,_Tokyo_Game_Show_20040926b.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Vista dall’Italia",
+     "testo": "I 40 anni di Final Fantasy sono giapponesi. Qui la storia è più corta.\n\nIl primo capitolo principale pubblicato in Europa fu il VII, nel novembre 1997.",
+     "foto": {
+      "da": "cerca:Shibuya night|Tokyo neon",
+      "file": "img/foto/2026-12-27/giappone-3-fd2f65.jpg",
+      "credito": "Benh LIEU SONG (Flickr) · CC BY-SA 2.0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg"
+     }
+    },
+    {
      "tipo": "chiusa",
-     "posizione": "Tra tanti auguri ci teniamo la parola di Endou: rinascita.",
+     "posizione": "Segniamo i desideri e aspettiamo le date. Da qui contano quelle europee.",
      "domanda": "Quale serie ferma da anni vorresti rivedere nel 2027?",
      "fonti": [
       {
@@ -542,11 +572,19 @@
       {
        "nome": "Gaming Route",
        "url": "https://gamingroute.com/gaming-news-today-december-26-2026/"
+      },
+      {
+       "nome": "Date europee di FF VII (Gematsu)",
+       "url": "https://gematsu.com/tag/final-fantasy-vii"
+      },
+      {
+       "nome": "VidaExtra",
+       "url": "https://www.vidaextra.com/cultura/como-final-fantasy-vii-se-convirtio-embajador-definitivo-jrpgs-occidente"
       }
      ]
     }
    ],
-   "caption": "182 autori giapponesi raccontano il loro 2027 a Famitsu.\n\nFonte: Gematsu, Gaming Route.",
+   "caption": "Che 2027 si aspetta chi fa videogiochi in Giappone.\n\nKingdom Hearts IV, i 40 anni di Final Fantasy, qualche ritorno. Di date se ne vedono poche.\n\nFonte: Famitsu via Gematsu, Gaming Route.",
    "hashtag": [
     "famitsu",
     "jrpg",
@@ -561,8 +599,8 @@
    "card": [
     {
      "tipo": "apertura",
-     "titolo": "Quanti fanno giochi in Italia",
-     "sotto": "e a che punto sono gli studi",
+     "titolo": "I giochi italiani ci sono",
+     "sotto": "bisogna sapere dove cercarli",
      "foto": {
       "da": "cerca:Milan Games Week",
       "file": "img/foto/2026-12-27/italy-1.jpg",
@@ -572,8 +610,8 @@
     },
     {
      "tipo": "testo",
-     "titolo": "Un catalogo",
-     "testo": "**Confermato.** C’è un posto dove cercare i videogiochi fatti in Italia. Si chiama Games in Italy, lo cura l’associazione di categoria IIDEA ed è diventato un database di studi e titoli.",
+     "titolo": "Un indirizzo da salvare",
+     "testo": "**Confermato.** Si chiama Games in Italy, lo cura l’associazione di categoria IIDEA.\n\nRaccoglie studi e titoli in un database che si può sfogliare.",
      "foto": {
       "da": "cerca:Milan Duomo square",
       "file": "img/foto/2026-12-27/italy-2-8dda67.jpg",
@@ -583,8 +621,8 @@
     },
     {
      "tipo": "testo",
-     "titolo": "I numeri",
-     "testo": "A fine novembre la promozione Steam di Games in Italy raccoglieva oltre 900 giochi e contenuti aggiuntivi italiani. Secondo il censimento IIDEA del 2025, il 42% del fatturato degli studi arriva dall’Europa, il 37% dal Nord America e il 12% dall’Italia.",
+     "titolo": "Oltre 900 su Steam",
+     "testo": "A fine novembre la promozione Steam di Games in Italy metteva insieme oltre 900 prodotti italiani.\n\nDentro ci sono giochi e contenuti aggiuntivi.",
      "foto": {
       "da": "cerca:gaming computer setup",
       "file": "img/foto/2026-12-27/uscite-2-87faab.jpg",
@@ -594,8 +632,19 @@
     },
     {
      "tipo": "testo",
-     "titolo": "Da dove partire",
-     "testo": "Tra i nomi grandi c’è Ubisoft Milan, che ha lavorato con Montpellier a Rayman Legends Retold. Poi ci sono gli studi piccoli, quelli che in quel catalogo si trovano scorrendo con calma.",
+     "titolo": "Da dove arrivano i ricavi",
+     "testo": "Secondo il censimento IIDEA del 2025, il 42% del fatturato degli studi arriva dall’Europa.\n\nIl Nord America vale il 37%, l’Italia il 12%.",
+     "foto": {
+      "da": "cerca:Milano skyline",
+      "file": "img/foto/2026-12-27/italy-4-b958e8.jpg",
+      "credito": "Michael Raimondo 02 · CC0",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Skyline_di_Milano,_visto_dal_tetto_della_stazione_centrale.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Un nome per cominciare",
+     "testo": "Ubisoft Milan ha lavorato con Montpellier a Rayman Legends Retold.\n\nPoi ci sono gli studi piccoli, da scoprire nel catalogo con calma.",
      "foto": {
       "da": "cerca:Milano skyline",
       "file": "img/foto/2026-12-27/italy-4-b958e8.jpg",

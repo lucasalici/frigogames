@@ -65,9 +65,21 @@ Caption: prima riga che regge da sola, 2-3 paragrafi con il contesto, “Fonte: 
 Tema: a parità di peso, vince quello che tutti stanno guardando questa settimana.
 Prima di salvare: `node scripts/controlli.mjs` deve dire “Controlli superati”.
 
+## Un modello per ogni rubrica (ok di Luca, 27 dicembre)
+| Modello | Rubriche | Slide |
+|---|---|---|
+| Flash, 30 parole | Frigo News, Il numero del giorno, Accadde oggi, Rumor alla prova, Ma che roba era?, Dentro l’industria | 5-7 |
+| Approfondimento, 70 parole in due paragrafi | Un gioco, una storia; Chi l’ha fatto; Lettera dal Giappone; Made in Italy; Duello | fino a 8 |
+| Schede, un gioco per slide | Box uscite, 3 da giocare, Tutto d’un fiato | copertina, schede, `chiusa` |
+
+La Prima pagina resta con 4 card `piena`.
+- Approfondimento: `apertura`, poi card `testo` con `titolo` di 3-5 parole e `testo` di due paragrafi separati da `\n\n`, tesi entro la seconda slide, `chiusa`. Se i fatti controllati bastano per 6 slide, si fanno 6.
+- Scheda (`tipo`: `scheda`): `titolo`, `quando`, `dove`, `prezzo` (listino in euro, oppure “non ancora su Steam”), `italiano` (sì o no, dalla pagina dello store), `testo` (30 parole), `foto`.
+- Aggancio italiano di ogni rubrica: Giappone, cosa e quando arriva in Europa; Duello, quanto costa oggi recuperare i due giochi; Un gioco, una storia e Chi l’ha fatto, come e quando è arrivato in Italia; Accadde oggi, la data europea. Se non si verifica, si lascia fuori.
+
 ## File
 Salva in `edizioni/AAAA-MM-GG.json` e copia lo stesso contenuto in `edizioni/ultima.json` (è il file che legge il sito): `data`, `numero`, `rubriche[]` con `id`, `nome`, `colore`, `card[]`, `caption`, `hashtag[]` (massimo 3).
-Tipi di card: `piena` (titolo, sotto, foto), `flash` (titoletto, numero o chi facoltativi, testo, foto), `chiusa` (posizione, domanda, fonti), `apertura` (titolo, sotto, foto), `testo` (titolo facoltativo, testo, oppure numero/etichetta/testo, oppure titolo/fatti, foto), `lista` (titolo, voci), `domanda` (testo), `fonti` (fonti[] con nome e url). `**così**` è grassetto.
+Tipi di card: `piena` (titolo, sotto, foto), `scheda` (titolo, quando, dove, prezzo, italiano, testo, foto), `flash` (titoletto, numero o chi facoltativi, testo, foto), `chiusa` (posizione, domanda, fonti), `apertura` (titolo, sotto, foto), `testo` (titolo facoltativo, testo, oppure numero/etichetta/testo, oppure titolo/fatti, foto), `lista` (titolo, voci), `domanda` (testo), `fonti` (fonti[] con nome e url). `**così**` è grassetto.
 Aggiorna `storico.json` (rubriche, argomenti e tipi di attacco degli ultimi 14 giorni).
 Registra rubriche, fonti e card scartate in `registri/AAAA-MM-GG.md`.
 In modalità "bozza" l'edizione va su un ramo `bozza-AAAA-MM-GG` e aspetta l'ok di Luca prima di passare su `main`.
