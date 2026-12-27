@@ -154,7 +154,7 @@ function disegna(card, rubrica, i, tot, ed) {
     // Ultima slide: la lettura di Frigogames, una domanda precisa e le fonti.
     fascia(ctx, rubrica);
     if (card.posizione) {
-      let y = blocco(ctx, 'La nostra', { y: 220, size: 56, grassetto: true, stretto: true, colore: chiaro ? '#b3362b' : GIALLO });
+      let y = blocco(ctx, 'La nostra opinione', { y: 220, size: 56, grassetto: true, stretto: true, colore: chiaro ? '#b3362b' : GIALLO });
       y = blocco(ctx, card.posizione, { y: y + 20, size: 70, altezza: 430, grassetto: true, stretto: true, colore: ink }) + 50;
       ctx.fillStyle = ink; ctx.fillRect(M, y, 120, 12);
       blocco(ctx, card.domanda, { y: y + 60, size: 62, altezza: 320, colore: ink });
@@ -402,7 +402,7 @@ const CAMPI = { piena: ['titolo', 'sotto'], apertura: ['titolo', 'sotto'], sched
   lista: ['titolo', 'voci'], domanda: ['testo'], fonti: ['fonti'] };
 // Campi che possono mancare: si aggiungono scrivendoli e si tolgono svuotandoli.
 const FACOLTATIVI = { flash: ['numero', 'chi'] };
-const NOMI = { titolo: 'Titolo', sotto: 'Sottotitolo', titoletto: 'Titoletto', testo: 'Testo', posizione: 'La nostra', domanda: 'Domanda',
+const NOMI = { titolo: 'Titolo', sotto: 'Sottotitolo', titoletto: 'Titoletto', testo: 'Testo', posizione: 'La nostra opinione', domanda: 'Domanda',
   quando: 'Quando', dove: 'Dove', prezzo: 'Prezzo', italiano: 'Italiano', numero: 'Numero grande', chi: 'Chi lo dice', etichetta: 'Etichetta',
   fatti: 'Fatti (uno per riga)', voci: 'Voci (nome | quando, una per riga)', fonti: 'Fonti (nome | indirizzo, una per riga)' };
 const pieno = (v) => (Array.isArray(v) ? v.length > 0 : v != null && v !== '');
