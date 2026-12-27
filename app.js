@@ -182,7 +182,7 @@ function segui(ctx, fondo) {
   });
   scrivi('e magari condividi', 141, 602, 700, piccolo, '#fff');
   scrivi('storia', scrivi('il carosello ', 141, 623.5, 700, piccolo, '#fff'), 623.5, 700, piccolo, ROSSO);
-  scrivi('!', scrivi('ripubblica', scrivi('o ', 141, 645, 700, piccolo, '#fff'), 645, 700, piccolo, uno), 645, 700, piccolo, '#fff');
+  scrivi('ripubblica', scrivi('o ', 141, 645, 700, piccolo, '#fff'), 645, 700, piccolo, uno);
   ctx.restore();
 }
 
@@ -299,7 +299,7 @@ function disegna(card, rubrica, i, tot, ed) {
     const serve = 40 + misura(ctx, card.titolo, 76, 190, true, true).h + 16
       + alta(`**${card.quando}**\n${card.dove}`, CORPO, 140) + 16 + riga + 18
       + alta(card.testo, CORPO, 400);
-    const hf = f ? Math.max(300, Math.min(700, 1295 - serve)) : 180;
+    const hf = f ? Math.max(160, Math.min(700, 1295 - serve)) : 180;
     if (f) foto(ctx, f, 0, 0, W, hf); else titolo(ctx, testataDi(rubrica), 84, 96, ink);
     filo(ctx, rubrica);
     let y = blocco(ctx, card.titolo, { y: hf + 40, size: 76, altezza: 190, grassetto: true, stretto: true, colore: ink }) + 16;
@@ -608,7 +608,8 @@ function apriTesti(rubrica, n, ed, finito) {
   const ridisegna = () => { prova.replaceChildren(disegna(calcola().dest, rubrica, n, rubrica.card.length, ed)); };
   const conta = (t) => {
     const k = t.dataset.campo, parole = t.value.replaceAll('**', '').split(/\s+/).filter(Boolean).length;
-    const troppo = k === 'testo' && (card.tipo === 'flash' ? parole > 30 && `${parole} parole, il massimo è 30` : t.value.length > 350 && `${t.value.length} caratteri, il massimo è 350`);
+    const lunghi = t.value.replaceAll('**', '').length, massimo = rubrica.id === 'approfondimento' ? 280 : 350;
+    const troppo = k === 'testo' && (card.tipo === 'flash' ? parole > 30 && `${parole} parole, il massimo è 30` : lunghi > massimo && `${lunghi} caratteri, il massimo è ${massimo}`);
     t.previousElementSibling.textContent = troppo || ''; };
   const riempi = (da) => {
     box.textContent = '';

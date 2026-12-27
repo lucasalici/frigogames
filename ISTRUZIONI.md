@@ -65,7 +65,7 @@ Nel riepilogo ricorda a Luca che le sue foto restano sul telefono per 60 giorni:
 - Card con un numero: `testo` con `numero` (la cifra grande), `etichetta` (cosa conta) e `testo`. Card di fatti: `testo` con `titolo` e `fatti` (3 righe brevi). Solo numeri e fatti controllati sulle fonti.
 - La slide `chiusa` è facoltativa. È quella con opinione, domanda e fonti: Luca può toglierla dall’app con “Slide”, poi “Togli la slide opinione”. Scrivila sempre, per ultima.
 - Ogni carosello da pubblicare chiude con la slide `chiusa`: `posizione` (l'opinione di Luca in una o due frasi, in prima persona singolare: “Per me…”, “Penso che…”. Il titolo “La mia opinione” lo mette l'app), `domanda` (precisa), `fonti`. In tutto al massimo 30 parole. La posizione è una proposta: in bozza la approva Luca.
-- Rubriche diverse dalle notizie (modello approfondimento): `apertura`, card `testo` con titoletto di 3-5 parole e al massimo 70 parole, `chiusa`. Il contatore lo mette l’app.
+- Rubriche diverse dalle notizie (modello approfondimento): `apertura`, card `testo` con titoletto di 3-5 parole e al massimo 70 parole e 350 caratteri (oltre, la foto si riduce a una striscia), `chiusa`. Il contatore lo mette l’app.
 - `testata`: "FRIGO NEWS" per le notizie, "DAL FRIGO" per le sue sotto-rubriche (verde #5b8a72), altrimenti il nome della rubrica.
 
 ## I quattro trigger delle Frigo News (decisione di Luca, 27 dicembre)
@@ -116,7 +116,7 @@ Prima di salvare: `node scripts/controlli.mjs` deve dire “Controlli superati�
 | Schede, un gioco per slide | Box uscite, 3 da giocare, Tutto d’un fiato | copertina, schede, `chiusa` (Box uscite: `fonti`) |
 
 - Rubriche in modello approfondimento (diverse dall'Approfondimento quotidiano): `apertura`, poi card `testo` con `titolo` di 3-5 parole e `testo` di due paragrafi separati da `\n\n`, tesi entro la seconda slide, `chiusa`. Se i fatti controllati bastano per 6 slide, si fanno 6.
-- Scheda (`tipo`: `scheda`): `titolo`, `quando` (nel Box uscite la data di lancio completa: `28 dicembre 2026`), `dove` (piattaforme), `prezzo` (solo se il listino in euro è pubblicato, scritto `19,99 €`; altrimenti il campo non si mette), `italiano` (`sì` se c'è, dalla pagina dello store: l'app disegna la bandierina; altrimenti il campo non si mette), `testo` (30 parole), `foto`.
+- Scheda (`tipo`: `scheda`): `titolo`, `quando` (nel Box uscite la data di lancio completa: `28 dicembre 2026`), `dove` (piattaforme), `prezzo` (solo se il listino in euro è pubblicato, scritto `19,99 €`; altrimenti il campo non si mette), `italiano` (`sì` se c'è, dalla pagina dello store: l'app disegna la bandierina; altrimenti il campo non si mette), `testo` (30 parole e 180 caratteri), `foto`. `dove` sta in 60 caratteri: abbrevia (PS5, Switch 2, Xbox).
 - Aggancio italiano di ogni rubrica: Giappone, cosa e quando arriva in Europa; Duello, quanto costa oggi recuperare i due giochi; Un gioco, una storia e Chi l’ha fatto, come e quando è arrivato in Italia; Accadde oggi, la data europea. Se non si verifica, si lascia fuori.
 
 ## Struttura di ogni edizione (ok di Luca, 27 dicembre)

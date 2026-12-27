@@ -47,6 +47,9 @@ for (const r of ed.rubriche) {
     if (c.tipo === 'scheda') {
       if (parole(c.testo) > 30) no(n, `${parole(c.testo)} parole, massimo 30`);
       if (!c.quando || !c.dove) no(n, 'scheda incompleta');
+      // Oltre queste misure la foto si riduce a una striscia o il testo tocca la freccia.
+      if ((c.testo || '').length > 180) no(n, `scheda di ${c.testo.length} caratteri, massimo 180`);
+      if ((c.dove || '').length > 60) no(n, `piattaforme: ${c.dove.length} caratteri, massimo 60 (abbrevia: PS5, Switch 2, Xbox)`);
       if (r.nome === 'Box uscite' && !/^\d{1,2}°? (gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre) \d{4}(,|$)/.test(c.quando || '')) no(n, 'data di lancio con giorno, mese e anno');
       if (ed.data >= '2026-12-27' && c.prezzo && !/^\d{1,3}(\.\d{3})*,\d{2} €$/.test(c.prezzo)) no(n, 'prezzo: solo se pubblicato, scritto come 19,99 €');
       if (c.italiano && c.italiano !== 'sì') no(n, 'italiano: "sì" oppure niente');
