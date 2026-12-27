@@ -105,7 +105,7 @@
     "nintendo64",
     "retrogaming"
    ],
-   "consigliato": "materiale raro su un gioco che conoscono tutti."
+   "consigliato": "Materiale raro su un gioco che conoscono tutti"
   },
   {
    "id": "news3",
@@ -271,7 +271,7 @@
    ],
    "testata": "FRIGO NEWS",
    "tipo_notizia": "confermato",
-   "consigliato": "il gioco sparisce il 29 dicembre, tra due giorni."
+   "consigliato": "Il gioco sparisce il 29 dicembre"
   },
   {
    "id": "news2",
@@ -417,7 +417,7 @@
     {
      "tipo": "apertura",
      "titolo": "Le uscite della settimana",
-     "sotto": "Quattro giochi da lunedì 28 a giovedì 31",
+     "sotto": "Quattro giochi dal 28 al 31 dicembre 2026",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
@@ -425,7 +425,7 @@
     {
      "tipo": "scheda",
      "titolo": "Borrowed Glow",
-     "quando": "Lunedì 28",
+     "quando": "28 dicembre 2026",
      "dove": "PC, Mac, Linux",
      "testo": "Mistero in un palazzo cinese che sta per essere demolito. La lanterna di tuo padre riporta una notte di vent’anni prima.",
      "foto": {
@@ -435,7 +435,7 @@
     {
      "tipo": "scheda",
      "titolo": "Overbooked",
-     "quando": "Martedì 29",
+     "quando": "29 dicembre 2026",
      "dove": "PC Windows",
      "italiano": "sì",
      "testo": "Costruisci stanze per ospiti animali con un mazzo di carte, mentre le prenotazioni superano i posti.",
@@ -446,7 +446,7 @@
     {
      "tipo": "scheda",
      "titolo": "Epic Car Factory 2",
-     "quando": "Giovedì 31",
+     "quando": "31 dicembre 2026",
      "dove": "PC Windows, accesso anticipato",
      "testo": "Fondi una casa automobilistica in pixel art, la guidi per 80 anni di gioco e ti allarghi in Europa.",
      "foto": {
@@ -456,7 +456,7 @@
     {
      "tipo": "scheda",
      "titolo": "Touhou Niku Danmaku",
-     "quando": "Giovedì 31, ora giapponese",
+     "quando": "31 dicembre 2026, ora giapponese",
      "dove": "PC Windows",
      "testo": "Picchiaduro amatoriale su Touhou, fatto da una persona sola. La versione gratis ha due personaggi e il primo episodio.",
      "foto": {

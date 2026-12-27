@@ -4,7 +4,7 @@ Leggi `config.json`, `storico.json` e l'ultima edizione in `edizioni/`.
 
 ## Prodotto (decisione di Luca, 27 dicembre)
 - Il prodotto principale sono i caroselli Instagram su @frigogames. L’app è redazione e anteprima.
-- Su Instagram escono 1 o 2 caroselli al giorno e li sceglie Luca. Nel registro indica i 2 che proponi e perché, in una riga ciascuno. Scrivi lo stesso perché nel campo `consigliato` della rubrica (90 caratteri al massimo, solo in quelle 2): l'app le mette in cima al sommario.
+- Su Instagram escono 1 o 2 caroselli al giorno e li sceglie Luca. Nel registro indica i 2 che proponi e perché, in una riga ciascuno. Scrivi lo stesso perché nel campo `consigliato` della rubrica (60 caratteri al massimo, solo in quelle 2): l'app lo scrive nel sommario con una stella.
 - Fino al 3 gennaio 2027 le regole non cambiano: si correggono solo gli errori.
 
 ## Rubriche
@@ -16,7 +16,7 @@ Leggi `config.json`, `storico.json` e l'ultima edizione in `edizioni/`.
 - Recenti davvero (richiesta di Luca, 27 dicembre). Conta la data del fatto, non quella dell'articolo che lo racconta: un annuncio di un mese fa ripreso oggi è vecchio. Cerca la fonte originale (comunicato, post, pagina dello store) e leggi lì la data. Se non la trovi, la notizia non entra.
 - Scrivi la data del fatto in `data_fatto` (AAAA-MM-GG): nella rubrica, per l'Approfondimento e le Frigo News. Fino a 3 giorni si può, dichiarandolo nel registro. Oltre non entra: `scripts/controlli.mjs` la blocca. Meglio un carosello in meno che una notizia vecchia.
 - Limiti per rubrica (decisione di Luca, 27 dicembre): Approfondimento e Frigo News 3 giorni; Made in Italy al massimo un mese (`data_fatto` nella rubrica: il fatto più vecchio che cita); retrogaming nessun limite (`"retro": true` nella rubrica, con `data_fatto` lo stesso). Retrogaming vuol dire che il soggetto è un gioco o una console di una volta: non si usa per far passare una notizia vecchia su giochi di oggi. Dal Frigo e Box uscite seguono le loro regole.
-- Etichetta visibile: Confermato, Rumor o Leak. L'app la disegna in un riquadro separato: nell'Approfondimento e nelle Frigo News in copertina, dal campo `tipo_notizia` della rubrica. Non ripeterla nei testi.
+- Etichetta (decisione di Luca, 27 dicembre): una notizia confermata non porta etichetta, è scontato. Rumor, Leak e Stima si vedono sempre: l'app li disegna in un riquadro rosso in copertina, dal campo `tipo_notizia` della rubrica (`confermato`, `rumor`, `leak`, `stima`). Il campo si scrive sempre, anche quando è `confermato`. Non ripetere la parola nei testi.
 - Mai inventare cifre, date, nomi, citazioni o esperienze di Luca.
 - Una notizia già data torna solo con una novità vera, segnata come "Aggiornamento".
 - Ogni carosello chiude con le fonti e i link.
@@ -54,7 +54,7 @@ Eccezioni volute nelle card: la prima frase in grassetto, titoli dei giochi senz
 
 ## Immagini (decisione di Luca, 27 dicembre)
 Le foto le mette Luca dall’app. Non cercare e non scaricare immagini, tu curi solo testi e impaginazione.
-L'app non usa mai foto scritte nell'edizione: al loro posto disegna l'ingombro FOTO, finché Luca non carica la sua. In ogni card che prevede una foto (`piena`, `flash`, `scheda`, `apertura`, `testo`, `lista`) scrivi esattamente `"foto": {"file": "img/segnaposto.jpg"}`: senza `da`, senza credito.
+L'app non usa mai foto scritte nell'edizione: al loro posto lascia uno sfondo neutro senza scritte, finché Luca non carica la sua. In ogni card che prevede una foto (`piena`, `flash`, `scheda`, `apertura`, `testo`, `lista`) scrivi esattamente `"foto": {"file": "img/segnaposto.jpg"}`: senza `da`, senza credito.
 Nel riepilogo ricorda a Luca che le sue foto restano sul telefono per 60 giorni: sul sito pubblico e sugli altri dispositivi si vedono i segnaposto.
 
 ## Impaginazione (come i caroselli Instagram pubblicati)
@@ -99,7 +99,7 @@ Prima di salvare: `node scripts/controlli.mjs` deve dire “Controlli superati�
 | Schede, un gioco per slide | Box uscite, 3 da giocare, Tutto d’un fiato | copertina, schede, `chiusa` (Box uscite: `fonti`) |
 
 - Rubriche in modello approfondimento (diverse dall'Approfondimento quotidiano): `apertura`, poi card `testo` con `titolo` di 3-5 parole e `testo` di due paragrafi separati da `\n\n`, tesi entro la seconda slide, `chiusa`. Se i fatti controllati bastano per 6 slide, si fanno 6.
-- Scheda (`tipo`: `scheda`): `titolo`, `quando`, `dove`, `prezzo` (solo se il listino in euro è pubblicato, scritto `19,99 €`; altrimenti il campo non si mette), `italiano` (`sì` se c'è, dalla pagina dello store: l'app disegna la bandierina; altrimenti il campo non si mette), `testo` (30 parole), `foto`.
+- Scheda (`tipo`: `scheda`): `titolo`, `quando` (nel Box uscite la data di lancio completa: `28 dicembre 2026`), `dove` (piattaforme), `prezzo` (solo se il listino in euro è pubblicato, scritto `19,99 €`; altrimenti il campo non si mette), `italiano` (`sì` se c'è, dalla pagina dello store: l'app disegna la bandierina; altrimenti il campo non si mette), `testo` (30 parole), `foto`.
 - Aggancio italiano di ogni rubrica: Giappone, cosa e quando arriva in Europa; Duello, quanto costa oggi recuperare i due giochi; Un gioco, una storia e Chi l’ha fatto, come e quando è arrivato in Italia; Accadde oggi, la data europea. Se non si verifica, si lascia fuori.
 
 ## Struttura di ogni edizione (ok di Luca, 27 dicembre)
@@ -127,5 +127,5 @@ Registra rubriche, fonti e card scartate in `registri/AAAA-MM-GG.md`.
 Nel registro aggiungi due sezioni: “Foto da mettere” (una riga per card: rubrica, numero della card e che foto cercare, a parole) e “Correzioni di Luca” (card corrette o scartate dopo la bozza e perché).
 Aggiungi una riga a `registri/lavoro.csv`: `data`, `esito` (riuscita o fallita), `card_scartate` in verifica. `minuti_luca` e `card_corrette` si compilano solo con quello che dice Luca: se non lo dice, restano vuoti.
 Se la generazione fallisce, scrivi comunque la riga con esito “fallita” sul ramo di bozza.
-In modalità "bozza" l'edizione va su un ramo `bozza-AAAA-MM-GG` e aspetta l'ok di Luca prima di passare su `main`. Luca la vede nell'app con il tasto “Apri la bozza di oggi” del sommario (indirizzo `?bozza=AAAA-MM-GG`): l'app la legge dal ramo, senza pubblicarla.
+In modalità "bozza" l'edizione va su un ramo `bozza-AAAA-MM-GG` e aspetta l'ok di Luca prima di passare su `main`. Luca la vede nell'app con il tasto “Bozza di oggi” del sommario (indirizzo `?bozza=AAAA-MM-GG`): l'app la legge dal ramo, senza pubblicarla.
 Se la generazione fallisce, lascia online l'edizione precedente. Mai card vuote.

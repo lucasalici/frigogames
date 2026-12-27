@@ -71,14 +71,8 @@ const GIALLO = '#ffbd59', VERDE = '#5b8a72', ROSSO = '#ea6358';
 const CON_FOTO = ['piena', 'flash', 'scheda', 'apertura', 'testo', 'lista', 'fonti'];
 const testataDi = (r) => r.testata || (r.id.startsWith('news') ? 'FRIGO NEWS' : r.nome.toUpperCase());
 
-// Lo spazio della foto finché Luca non ne mette una sua. A tutta slide la scritta sta sopra i testi.
-function ingombro(ctx, x, y, w, h) {
-  const piena = h === H, cy = piena ? 420 : y + h / 2;
-  ctx.fillStyle = '#9c9386'; ctx.fillRect(x, y, w, h);
-  ctx.font = '700 64px Poppins'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5; ctx.setLineDash([22, 16]); ctx.strokeRect(x + w / 2 - 170, cy - 75, 340, 150); ctx.setLineDash([]);
-  ctx.fillStyle = '#ffffff'; ctx.fillText('FOTO', x + w / 2, cy + 5);
-}
+// Lo spazio della foto finché Luca non ne mette una sua: solo lo sfondo, senza scritte.
+function ingombro(ctx, x, y, w, h) { ctx.fillStyle = '#9c9386'; ctx.fillRect(x, y, w, h); }
 // Mette la foto nel riquadro. fx e fy (da 0 a 1) dicono quale parte resta in vista, zoom la ingrandisce:
 // li sceglie Luca con il tasto "Sposta". "intera": foto di prodotto, per intero su fondo bianco.
 function metti(ctx, f, x, y, w, h) {
@@ -143,14 +137,13 @@ const TIPI = { confermato: 'Confermato', rumor: 'Rumor', voce: 'Rumor', leak: 'L
 const senzaPrefisso = (t) => t?.replace(PREFISSO, '');
 const prefisso = (c) => TIPI[(c.sotto || c.testo || '').match(PREFISSO)?.[1].toLowerCase()];
 function etichettaDi(card, rubrica, i) {
-  if (!rubrica.tipo_notizia) return prefisso(card);
-  return i === 0 ? TIPI[rubrica.tipo_notizia] || rubrica.card.map(prefisso).find(Boolean) : undefined;
+  const parola = !rubrica.tipo_notizia ? prefisso(card) : i === 0 ? TIPI[rubrica.tipo_notizia] || rubrica.card.map(prefisso).find(Boolean) : undefined;
+  return parola === 'Confermato' ? undefined : parola; // "Confermato" è scontato e non si scrive (Luca, 27 dicembre)
 }
 function riquadro(ctx, parola, y) {
-  const certo = parola === 'Confermato';
   ctx.font = '700 36px Poppins'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-  ctx.fillStyle = certo ? '#fdeed1' : '#b3362b'; ctx.fillRect(M, y, ctx.measureText(parola).width + 48, 64);
-  ctx.fillStyle = certo ? '#111111' : '#ffffff'; ctx.fillText(parola, M + 24, y + 34);
+  ctx.fillStyle = '#b3362b'; ctx.fillRect(M, y, ctx.measureText(parola).width + 48, 64);
+  ctx.fillStyle = '#ffffff'; ctx.fillText(parola, M + 24, y + 34);
 }
 
 function disegna(card, rubrica, i, tot, ed) {
@@ -162,17 +155,8 @@ function disegna(card, rubrica, i, tot, ed) {
   ctx.fillStyle = fondo; ctx.fillRect(0, 0, W, H);
   // Frigo News e Approfondimento portano la testatina anche sulle card di testo.
   const sopra = testataDi(rubrica) === 'FRIGO NEWS' ? 156 : 0;
-  const data = new Date(ed.data + 'T12:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
 
-  if (card.tipo === 'cover') {
-    titolo(ctx, 'FRIGO', 280, 210, ink); titolo(ctx, 'GAMES', 500, 210, ink);
-    blocco(ctx, data, { y: 660, size: 56, centro: true, colore: ink, grassetto: true });
-    blocco(ctx, 'N. ' + ed.numero, { y: 750, size: 48, centro: true, colore: ink });
-    ctx.drawImage(frigo, (W - 420) / 2, 860, 420, 420 * frigo.height / frigo.width);
-  } else if (card.tipo === 'chiusura') {
-    titolo(ctx, 'A DOMANI', 420, 180, ink);
-    ctx.drawImage(frigo, (W - 500) / 2, 660, 500, 500 * frigo.height / frigo.width);
-  } else if (card.tipo === 'piena') {
+  if (card.tipo === 'piena') {
     sfondo(ctx, f); sfuma(ctx, 620, H, 0, .93);
     fascia(ctx, rubrica);
     const sotto = senzaPrefisso(card.sotto);
@@ -271,13 +255,13 @@ function disegna(card, rubrica, i, tot, ed) {
     // Bandierina solo se c'è l'italiano, prezzo solo se è pubblicato: altrimenti la riga non esiste.
     const italiano = /^s[iì]/i.test(card.italiano || ''), prezzo = /\d/.test(card.prezzo || '') ? card.prezzo : '', riga = italiano || prezzo ? 88 : 0;
     const serve = 40 + misura(ctx, card.titolo, 76, 190, true, true).h + 16
-      + alta(`**${card.quando}** · ${card.dove}`, CORPO, 140) + 16 + riga + 18
+      + alta(`**${card.quando}**\n${card.dove}`, CORPO, 140) + 16 + riga + 18
       + alta(card.testo, CORPO, 400);
     const hf = f ? Math.max(300, Math.min(700, 1295 - serve)) : 180;
     if (f) foto(ctx, f, 0, 0, W, hf); else titolo(ctx, testataDi(rubrica), 84, 96, ink);
     filo(ctx, rubrica);
     let y = blocco(ctx, card.titolo, { y: hf + 40, size: 76, altezza: 190, grassetto: true, stretto: true, colore: ink }) + 16;
-    y = blocco(ctx, `**${card.quando}** · ${card.dove}`, { y, size: CORPO, altezza: 140, colore: ink }) + 16;
+    y = blocco(ctx, `**${card.quando}**\n${card.dove}`, { y, size: CORPO, altezza: 140, colore: ink }) + 16;
     if (riga) {
       if (italiano) ['#008c45', '#f4f5f0', '#cd212a'].forEach((c, n) => { ctx.fillStyle = c; ctx.fillRect(M + n * 28, y + 8, 28, 56); });
       if (prezzo) { ctx.font = `700 ${CORPO}px Poppins`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = ink; ctx.fillText(prezzo, M + (italiano ? 112 : 0), y + 38); }
@@ -542,7 +526,7 @@ const CAMPI = { piena: ['titolo', 'sotto'], apertura: ['titolo', 'sotto'], sched
 // Campi che possono mancare: si aggiungono scrivendoli e si tolgono svuotandoli.
 const FACOLTATIVI = { flash: ['numero', 'chi'], scheda: ['prezzo', 'italiano'] };
 const NOMI = { titolo: 'Titolo', sotto: 'Sottotitolo', titoletto: 'Titoletto', testo: 'Testo', posizione: 'La nostra opinione', domanda: 'Domanda',
-  quando: 'Quando', dove: 'Dove', prezzo: 'Prezzo in € (vuoto se non è pubblicato)', italiano: 'Italiano (scrivi sì per la bandierina)', numero: 'Numero grande', chi: 'Chi lo dice', etichetta: 'Etichetta',
+  quando: 'Data di lancio (giorno, mese, anno)', dove: 'Piattaforme', prezzo: 'Prezzo in € (vuoto se non è pubblicato)', italiano: 'Italiano (scrivi sì per la bandierina)', numero: 'Numero grande', chi: 'Chi lo dice', etichetta: 'Etichetta',
   fatti: 'Fatti (uno per riga)', voci: 'Voci (nome | quando, una per riga)', fonti: 'Fonti (nome | indirizzo, una per riga)' };
 const pieno = (v) => (Array.isArray(v) ? v.length > 0 : v != null && v !== '');
 const campiDi = (card) => (CAMPI[card?.tipo] || []).filter((k) => pieno(card[k]) || FACOLTATIVI[card.tipo]?.includes(k));
@@ -750,7 +734,7 @@ async function cercaBozza(pubblicata, dove) {
   try {
     const g = oggi(), r = await fetch(`${REPO}bozza-${g}/edizioni/${g}.json`, { cache: 'no-cache' });
     if (!r.ok || JSON.stringify(await r.json()) === pubblicata) return;
-    const b = el('button', 'forte', 'Apri la bozza di oggi'); b.onclick = () => { location.search = '?bozza=' + g; }; dove.append(b);
+    const b = el('button', 'forte', 'Bozza di oggi'); b.onclick = () => { location.search = '?bozza=' + g; }; dove.append(b);
   } catch { /* senza rete o senza bozza non si mostra nulla */ }
 }
 
@@ -770,9 +754,8 @@ async function avvia() {
     r.card.forEach((k, i) => { try { if (localStorage.getItem(chiaveEtichetta(ed, r, i))) k.senzaEtichetta = true; } catch { /* resta */ } });
     try { if (localStorage.getItem(chiaveVia(ed, r)) && r.card.at(-1)?.tipo === 'chiusa') r.tolta = r.card.pop(); } catch { /* resta */ }
   }
-  const giallo = (nome, tipo) => ({ id: tipo, nome, colore: '#ffbd59', card: [{ tipo }] });
   const sommario = el('section', 'pagina sommario');
-  const testa = el('header'); testa.append(el('h2', '', 'Frigogames'), el('p', '', `${new Date(ed.data + 'T12:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })} · N. ${ed.numero}`));
+  const testa = el('header'); testa.append(el('h2', '', '@frigogames'), el('p', '', `${new Date(ed.data + 'T12:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })} · N. ${ed.numero}`));
   const griglia = el('div', 'griglia'); sommario.append(testa, griglia);
   if (base) {
     const b = el('button', 'forte', 'Torna all’edizione online'); b.onclick = () => { location.search = ''; };
@@ -783,7 +766,14 @@ async function avvia() {
   } else if (avviso) testa.append(el('p', 'bozza', avviso));
   else cercaBozza(pubblicata, testa);
   const apri = el('button', '', 'Archivio'); apri.onclick = apriArchivio;
-  const info = el('button', '', 'Informazioni'); info.onclick = () => $('#info').showModal(); testa.append(apri, info);
+  // Le correzioni fatte sul telefono si copiano e si incollano a Claude, per aggiornare file e registro.
+  const copia = el('button', '', 'Correzioni'); copia.ariaLabel = 'Copia le correzioni da mandare a Claude';
+  copia.onclick = async () => {
+    const t = await correzioni(ed);
+    if (!t) return avvisa('Nessuna correzione da copiare.');
+    navigator.clipboard.writeText(t).then(() => avvisa('Correzioni copiate: incollale a Claude.')).catch(() => avvisa('Copia non riuscita.'));
+  };
+  testa.append(apri, copia);
   const rubriche = ed.rubriche.map((r) => paginaCarosello(r, ed, true));
   // Quando si toglie o si rimette una slide si rifà la pagina e si resta sull'ultima card.
   const monta = (i) => {
@@ -794,14 +784,14 @@ async function avvia() {
     };
   };
   rubriche.forEach((_, i) => monta(i));
-  // In alto i caroselli consigliati con il perché, poi gli altri nell'ordine dell'edizione.
-  const scelti = ed.rubriche.filter((r) => r.consigliato), ordine = [...scelti, ...ed.rubriche.filter((r) => !r.consigliato)];
-  const riquadri = ordine.map((r, i) => {
-    const prima = r.card[0], b = el('button', scelti.length ? (i < scelti.length ? 'riquadro grande' : 'riquadro') : i ? 'riquadro' : 'riquadro grande');
+  // Grande solo il primo (l'Approfondimento), gli altri a quadretti nell'ordine dell'edizione: con 7 rubriche fanno 4 righe.
+  // La stella con il perché segna i due consigliati.
+  const riquadri = ed.rubriche.map((r, i) => {
+    const prima = r.card[0], b = el('button', i ? 'riquadro' : 'riquadro grande');
     b.style.setProperty('--c', r.colore); b.style.setProperty('--t', scuroSu(r.colore) ? '#111' : '#fff');
     const stato = el('em'), titolo = el('span');
-    b.append(stato, el('small', '', r.id === 'approfondimento' ? 'APPROFONDIMENTO' : testataDi(r)), titolo); if (r.consigliato) b.append(el('p', '', `Consigliato: ${r.consigliato}`));
-    b.onclick = () => vai(rubriche[ed.rubriche.indexOf(r)]); griglia.append(b);
+    b.append(stato, el('small', '', r.id === 'approfondimento' ? 'APPROFONDIMENTO' : testataDi(r)), titolo); if (r.consigliato) { const p = el('p', '', `★ ${r.consigliato}`); p.title = 'Consigliato'; b.append(p); }
+    b.onclick = () => vai(rubriche[i]); griglia.append(b);
     return () => {
       const s = statoDi(ed, r), anteprima = prima.foto?.img?.src;
       stato.textContent = s.testo; stato.className = s.tipo; titolo.textContent = (prima.titolo || r.nome).replaceAll('\n', ' ');
@@ -809,15 +799,7 @@ async function avvia() {
     };
   });
   aggiornaSommario = () => riquadri.forEach((f) => f()); aggiornaSommario();
-  const fine = paginaCarosello(giallo('Fine', 'chiusura'), ed, false), copia = el('button', '', 'Copia correzioni');
-  copia.onclick = async () => {
-    const t = await correzioni(ed);
-    const detto = (x) => { copia.textContent = x; setTimeout(() => { copia.textContent = 'Copia correzioni'; }, 2500); };
-    if (!t) return detto('Nessuna correzione');
-    navigator.clipboard.writeText(t).then(() => detto('Copiate')).catch(() => detto('Copia non riuscita'));
-  };
-  fine.barra.append(copia);
-  pagine = [sommario, ...rubriche, fine];
+  pagine = [sommario, ...rubriche];
   $('#giornale').replaceChildren(...pagine);
   const meta = ed.rubriche.findIndex((r) => r.id === new URLSearchParams(location.search).get('vai'));
   if (meta >= 0) rubriche[meta].scrollIntoView({ block: 'nearest' });

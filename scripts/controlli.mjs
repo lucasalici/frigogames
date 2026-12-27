@@ -28,6 +28,7 @@ for (const r of ed.rubriche) {
     if (c.tipo === 'scheda') {
       if (parole(c.testo) > 30) no(n, `${parole(c.testo)} parole, massimo 30`);
       if (!c.quando || !c.dove) no(n, 'scheda incompleta');
+      if (r.nome === 'Box uscite' && !/^\d{1,2}°? (gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre) \d{4}(,|$)/.test(c.quando || '')) no(n, 'data di lancio con giorno, mese e anno');
       if (ed.data >= '2026-12-27' && c.prezzo && !/^\d{1,3}(\.\d{3})*,\d{2} €$/.test(c.prezzo)) no(n, 'prezzo: solo se pubblicato, scritto come 19,99 €');
       if (c.italiano && c.italiano !== 'sì') no(n, 'italiano: "sì" oppure niente');
     }
@@ -39,7 +40,7 @@ for (const r of ed.rubriche) {
 }
 const scelti = ed.rubriche.filter((r) => r.consigliato);
 if (scelti.length > 2) errori.push(`${scelti.length} caroselli consigliati, massimo 2`);
-for (const r of scelti) if (typeof r.consigliato !== 'string' || r.consigliato.length > 90) errori.push(`${r.id}: "consigliato" è il perché, 90 caratteri al massimo`);
+for (const r of scelti) if (typeof r.consigliato !== 'string' || r.consigliato.length > 60) errori.push(`${r.id}: "consigliato" è il perché, 60 caratteri al massimo`);
 // Calendario delle rubriche (in vigore dal 28 dicembre 2026).
 if (ed.data >= '2026-12-28') {
   const { calendario } = JSON.parse(await readFile('config.json', 'utf8'));
