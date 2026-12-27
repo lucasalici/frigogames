@@ -296,6 +296,8 @@ function paginaCarosello(rubrica, ed, scaricabile) {
       card.foto = { img };
       pista.children[n].firstChild.replaceWith(disegna(card, rubrica, n, rubrica.card.length, ed));
       scegli.value = '';
+      try { const copia = await ridotta(img); await archivio('readwrite', (s) => s.put(copia, chiaveFoto(ed, rubrica, n))); }
+      catch { alert('La foto è nella card ma non sono riuscito a salvarla: scarica prima di chiudere.'); }
     };
     const aggiorna = () => { tasto.hidden = !CON_FOTO.includes(rubrica.card[indice()]?.tipo); };
     pista.addEventListener('scroll', aggiorna, { passive: true });
@@ -309,6 +311,30 @@ function paginaCarosello(rubrica, ed, scaricabile) {
   const som = el('button', '', 'Sommario'); som.onclick = () => vai(pagine[1]); barra.append(som);
   if (scaricabile) { const s = el('button', 'forte', 'Scarica'); s.onclick = () => apriFoglio(rubrica, pista); barra.append(s); }
   p.append(pista, barra); return p;
+}
+
+// ---- Le foto messe da Luca restano sul telefono (IndexedDB) fino all'edizione successiva ----
+async function archivio(modo, fai) {
+  const db = await new Promise((ok, no) => { const q = indexedDB.open('frigo-foto', 1); q.onupgradeneeded = () => q.result.createObjectStore('foto'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
+  return new Promise((ok, no) => { const tx = db.transaction('foto', modo), r = fai(tx.objectStore('foto')); tx.oncomplete = () => { db.close(); ok(r.result); }; tx.onerror = tx.onabort = () => { db.close(); no(tx.error); }; });
+}
+const chiaveFoto = (ed, r, i) => `${ed.data}:${r.id}:${i}`;
+// Si salva una copia ridotta: basta per una card 1080x1440 e pesa poco.
+function ridotta(img) {
+  const k = Math.min(1, 2160 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+  return new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.9));
+}
+async function ripristinaFoto(ed) {
+  const chiavi = await archivio('readonly', (s) => s.getAllKeys());
+  for (const k of chiavi) if (!k.startsWith(ed.data + ':')) await archivio('readwrite', (s) => s.delete(k));
+  for (const r of ed.rubriche) for (const [i, card] of r.card.entries()) {
+    if (!chiavi.includes(chiaveFoto(ed, r, i)) || !CON_FOTO.includes(card.tipo)) continue;
+    const blob = await archivio('readonly', (s) => s.get(chiaveFoto(ed, r, i))), img = new Image();
+    img.src = URL.createObjectURL(blob);
+    try { await img.decode(); card.foto = { img }; } catch { /* resta la foto dell'edizione */ }
+  }
 }
 
 // ---- A capo a mano: Luca spezza le righe dei titoli dal telefono ----
@@ -380,6 +406,7 @@ async function avvia() {
     let ultima = r.card.find((k) => k.foto?.img)?.foto;
     for (const k of r.card) { if (k.foto?.img) ultima = k.foto; else if (ultima && CON_FOTO.includes(k.tipo)) k.foto = ultima; }
   }
+  try { await ripristinaFoto(ed); } catch { /* senza memoria restano le foto dell'edizione */ }
   for (const r of ed.rubriche) r.card.forEach((k, i) => {
     try { Object.assign(k, JSON.parse(localStorage.getItem(chiaveCapo(ed, r, i)) || '{}')); } catch { /* niente da ripristinare */ }
   });
@@ -392,7 +419,8 @@ async function avvia() {
   ed.rubriche.forEach((r, i) => {
     const prima = r.card[0], b = el('button', i ? 'riquadro' : 'riquadro grande');
     b.style.setProperty('--c', r.colore);
-    if (prima.foto?.file) b.style.setProperty('--f', `url("${prima.foto.file}")`);
+    const anteprima = prima.foto?.file || prima.foto?.img?.src;
+    if (anteprima) b.style.setProperty('--f', `url("${anteprima}")`);
     b.style.setProperty('--t', scuroSu(r.colore) ? '#111' : '#fff');
     b.append(el('small', '', testataDi(r)), el('span', '', prima.titolo || r.nome));
     b.onclick = () => vai(rubriche[i]); griglia.append(b);
