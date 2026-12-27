@@ -16,9 +16,6 @@ canvas{max-width:100%;max-height:100%;aspect-ratio:3/4;border-radius:10px}
 .barra{flex:none;display:flex;gap:8px;align-items:center;justify-content:center;padding:8px}
 button{font:700 16px Poppins,system-ui,sans-serif;background:#35312b;color:#fff;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
 button.forte{background:#ffbd59;color:#111}
-.sommario{justify-content:center;gap:10px;padding:24px;overflow:auto}
-.sommario h2{font:400 40px Knewave,cursive;margin:0;text-align:center;color:#ffbd59}
-.sommario button{text-align:left;border-radius:12px;padding:12px 16px;border-left:8px solid var(--c)}
 dialog{width:min(100%,520px);max-height:92dvh;border:0;border-radius:16px;background:#fdeed1;color:#111;padding:16px}
 dialog::backdrop{background:#000a}
 dialog header{display:flex;justify-content:space-between;align-items:center}
@@ -32,3 +29,14 @@ textarea{width:100%;font:16px Poppins,system-ui,sans-serif;border-radius:8px;pad
 .conta{min-width:3ch;text-align:center}
 .barra{flex-wrap:wrap;gap:6px;padding:8px 4px}
 .barra button{padding:8px 11px}
+
+.sommario{gap:8px;padding:12px}
+.sommario header{text-align:center;flex:none}
+.sommario h2{font:400 34px Knewave,cursive;margin:0;color:#ffbd59}
+.sommario p{margin:0}
+.griglia{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.4fr repeat(3,1fr);gap:8px;width:100%;max-width:520px;margin:0 auto}
+.riquadro{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:4px;min-height:0;overflow:hidden;text-align:left;border-radius:14px;padding:10px;border-bottom:6px solid var(--c);background:linear-gradient(#0000 10%,#000d),var(--f,none) center/cover,#35312b;text-shadow:0 1px 3px #000}
+.riquadro.grande{grid-column:1/-1}
+.riquadro small{background:var(--c);color:#111;text-shadow:none;border-radius:4px;padding:1px 6px;font-size:11px}
+.riquadro span{letter-spacing:-.04em;font-size:15px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.riquadro.grande span{font-size:20px}

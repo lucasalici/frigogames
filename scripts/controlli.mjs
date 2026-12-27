@@ -1,0 +1,28 @@
+// Controlli automatici sui caroselli: node scripts/controlli.mjs
+import { readFile } from 'node:fs/promises';
+const ed = JSON.parse(await readFile('edizioni/ultima.json', 'utf8'));
+const parole = (...t) => t.filter(Boolean).join(' ').replaceAll('**', '').split(/\s+/).filter(Boolean).length;
+const errori = [];
+for (const r of ed.rubriche) {
+  const no = (n, msg) => errori.push(`${r.id} card ${n}: ${msg}`);
+  const notizia = r.id.startsWith('news');
+  if (notizia && (r.card.length < 5 || r.card.length > 7)) no('-', `${r.card.length} slide, ne servono da 5 a 7`);
+  if (!r.card.some((c) => c.fonti?.length)) no('-', 'mancano le fonti');
+  if (r.hashtag.length > 3) no('-', 'più di 3 hashtag');
+  if (['stima', 'voce'].includes(r.tipo_notizia) && !r.card.some((c) => /stima|voce|rumor|leak/i.test(`${c.testo} ${c.sotto}`))) no('-', 'stima o voce non dichiarata in nessuna slide');
+  r.card.forEach((c, i) => {
+    const n = i + 1;
+    if (notizia && i === 0 && parole(c.titolo, c.sotto) > 16) no(n, 'copertina oltre 16 parole');
+    if (c.tipo === 'flash') {
+      if (parole(c.testo) > 30) no(n, `${parole(c.testo)} parole, massimo 30`);
+      if (parole(c.titoletto) < 1 || parole(c.titoletto) > 5) no(n, 'titoletto da 5 parole al massimo');
+    }
+    if (c.tipo === 'testo' && parole(c.testo) > 70) no(n, 'oltre 70 parole');
+    if (c.tipo === 'chiusa' && parole(c.posizione, c.domanda) > 30) no(n, `chiusura di ${parole(c.posizione, c.domanda)} parole, massimo 30`);
+    const testo = [c.titolo, c.sotto, c.titoletto, c.testo, c.posizione, c.domanda, ...(c.fatti || [])].filter(Boolean).join(' | ');
+    if (/, e /.test(testo)) no(n, 'virgola prima di "e"');
+    if (/[—–!]/.test(testo)) no(n, 'trattino lungo o punto esclamativo');
+  });
+}
+console.log(errori.join('\n') || 'Controlli superati');
+process.exit(errori.length ? 1 : 0);
