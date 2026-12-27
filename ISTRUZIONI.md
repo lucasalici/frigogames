@@ -15,6 +15,7 @@ Leggi `config.json`, `storico.json` e l'ultima edizione in `edizioni/`.
 - Notizie delle ultime 24 ore. Ogni notizia principale ha due fonti e una data di pubblicazione controllata.
 - Recenti davvero (richiesta di Luca, 27 dicembre). Conta la data del fatto, non quella dell'articolo che lo racconta: un annuncio di un mese fa ripreso oggi è vecchio. Cerca la fonte originale (comunicato, post, pagina dello store) e leggi lì la data. Se non la trovi, la notizia non entra.
 - Scrivi la data del fatto in `data_fatto` (AAAA-MM-GG): nella rubrica per le Frigo News, in ogni card `piena` della Prima pagina. Fino a 3 giorni si può, dichiarandolo nel registro. Oltre non entra: `scripts/controlli.mjs` la blocca. Meglio un carosello in meno che una notizia vecchia.
+- Limiti per rubrica (decisione di Luca, 27 dicembre): Prima pagina e Frigo News 3 giorni; Made in Italy al massimo un mese (`data_fatto` nella rubrica: il fatto più vecchio che cita); retrogaming nessun limite (`"retro": true` nella rubrica o nella card `piena`, con `data_fatto` lo stesso). Retrogaming vuol dire che il soggetto è un gioco o una console di una volta: non si usa per far passare una notizia vecchia su giochi di oggi. Dal Frigo e Box uscite seguono le loro regole.
 - Etichetta visibile: Confermato, Rumor o Leak.
 - Mai inventare cifre, date, nomi, citazioni o esperienze di Luca.
 - Una notizia già data torna solo con una novità vera, segnata come "Aggiornamento".
@@ -26,7 +27,7 @@ Leggi `config.json`, `storico.json` e l'ultima edizione in `edizioni/`.
 Vale su ogni regola di rotazione precedente. Il giorno è quello di Roma e sta anche in `config.calendario`.
 - Tutti i giorni: Prima pagina e tre Frigo News.
 - Martedì e giovedì: anche Dal Frigo.
-- Venerdì: anche Box uscite con i giochi della settimana successiva (da lunedì a domenica) e Made in Italy come riepilogo degli ultimi 7 giorni. Per queste due rubriche non vale il limite delle 24 ore: ogni voce porta la sua data. Se in settimana non c’è materiale italiano verificato, Made in Italy salta e lo scrivi nel registro.
+- Venerdì: anche Box uscite con i giochi della settimana successiva (da lunedì a domenica) e Made in Italy come riepilogo degli ultimi 7 giorni, con fatti di un mese al massimo. Per queste due rubriche non vale il limite delle 24 ore: ogni voce porta la sua data. Se in settimana non c’è materiale italiano verificato, Made in Italy salta e lo scrivi nel registro.
 
 ## Punto di vista italiano ed europeo (richiesta di Luca)
 - Si sceglie in base a quanto conta per chi gioca in Italia: esce qui, costa qui, è in italiano, c'è di mezzo uno studio italiano o europeo, o una regola europea (DSA, PEGI, tutela dei consumatori). Una notizia solo americana o giapponese entra se cambia qualcosa anche qui, o se è troppo grossa per saltarla.
