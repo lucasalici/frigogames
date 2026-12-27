@@ -109,7 +109,7 @@ function disegna(card, rubrica, i, tot, ed) {
     const titoletto = card.titolo ? 120 : 0;
     const scriviTitolo = (y) => { if (!titoletto) return; let s = 84; ctx.font = `700 ${s}px Poppins`; while (ctx.measureText(card.titolo).width > W - 2 * M) ctx.font = `700 ${s -= 2}px Poppins`; ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(card.titolo, M, y); };
     if (f) {
-      const m = misura(ctx, testo, 48, 1100 - titoletto - 420, false);
+      const m = misura(ctx, testo, 50, 1100 - titoletto - 420, false);
       const alto = m.h + titoletto, hf = Math.min(820, 1280 - alto);
       if (i % 2) { foto(ctx, f, 0, 0, W, hf); scriviTitolo(hf + 45); blocco(ctx, testo, { y: hf + 45 + titoletto, size: m.size, altezza: m.h + 1, colore: ink }); }
       else { scriviTitolo(70); blocco(ctx, testo, { y: 70 + titoletto, size: m.size, altezza: m.h + 1, colore: ink }); foto(ctx, f, 0, 120 + alto, W, 1310 - 120 - alto); }
