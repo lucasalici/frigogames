@@ -97,7 +97,12 @@ function disegna(card, rubrica, i, tot, ed) {
     titolo(ctx, 'A DOMANI', 420, 180, ink);
     ctx.drawImage(frigo, (W - 500) / 2, 660, 500, 500 * frigo.height / frigo.width);
   } else if (card.tipo === 'piena') {
-    if (f) foto(ctx, { img: f.img }, 0, 0, W, H);
+    // "intera": le foto di prodotto restano per intero su fondo bianco, invece di essere ritagliate.
+    if (f?.intera) {
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+      const k = Math.min((W - 60) / f.img.width, 680 / f.img.height), w = f.img.width * k, h = f.img.height * k;
+      ctx.drawImage(f.img, (W - w) / 2, 200 + (680 - h) / 2, w, h);
+    } else if (f) foto(ctx, { img: f.img }, 0, 0, W, H);
     const sfuma = (y0, y1, a0, a1) => { const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, `rgba(0,0,0,${a0})`); g.addColorStop(1, `rgba(0,0,0,${a1})`); ctx.fillStyle = g; ctx.fillRect(0, y0, W, y1 - y0); };
     sfuma(0, 280, .75, 0); sfuma(620, H, 0, .93);
     titolo(ctx, testataDi(rubrica), 90, 96, '#fff');
