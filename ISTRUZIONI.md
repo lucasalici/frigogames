@@ -16,7 +16,7 @@ Leggi `config.json`, `storico.json` e l'ultima edizione in `edizioni/`.
 - Recenti davvero (richiesta di Luca, 27 dicembre). Conta la data del fatto, non quella dell'articolo che lo racconta: un annuncio di un mese fa ripreso oggi è vecchio. Cerca la fonte originale (comunicato, post, pagina dello store) e leggi lì la data. Se non la trovi, la notizia non entra.
 - Scrivi la data del fatto in `data_fatto` (AAAA-MM-GG): nella rubrica per le Frigo News, in ogni card `piena` della Prima pagina. Fino a 3 giorni si può, dichiarandolo nel registro. Oltre non entra: `scripts/controlli.mjs` la blocca. Meglio un carosello in meno che una notizia vecchia.
 - Limiti per rubrica (decisione di Luca, 27 dicembre): Prima pagina e Frigo News 3 giorni; Made in Italy al massimo un mese (`data_fatto` nella rubrica: il fatto più vecchio che cita); retrogaming nessun limite (`"retro": true` nella rubrica o nella card `piena`, con `data_fatto` lo stesso). Retrogaming vuol dire che il soggetto è un gioco o una console di una volta: non si usa per far passare una notizia vecchia su giochi di oggi. Dal Frigo e Box uscite seguono le loro regole.
-- Etichetta visibile: Confermato, Rumor o Leak.
+- Etichetta visibile: Confermato, Rumor o Leak. L'app la disegna in un riquadro separato: nelle Frigo News in copertina (campo `tipo_notizia`), in Prima pagina su ogni card (parola a inizio `sotto`).
 - Mai inventare cifre, date, nomi, citazioni o esperienze di Luca.
 - Una notizia già data torna solo con una novità vera, segnata come "Aggiornamento".
 - Ogni carosello chiude con le fonti e i link.

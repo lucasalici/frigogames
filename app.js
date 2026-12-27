@@ -110,6 +110,23 @@ function fascia(ctx, r) {
 }
 const filo = (ctx, r) => { ctx.fillStyle = r.colore; ctx.fillRect(0, 0, W, 22); };
 
+// Etichetta della notizia in un riquadro, fuori dal testo. Nelle Frigo News sta solo in copertina (dal campo
+// tipo_notizia), altrove su ogni card che inizia con la parola. La parola viene tolta dal testo disegnato.
+const PREFISSO = /^\s*(?:\*\*)?(Confermato|Rumor|Leak)\.(?:\*\*)?\s*/i;
+const TIPI = { confermato: 'Confermato', rumor: 'Rumor', voce: 'Rumor', leak: 'Leak', stima: 'Stima' };
+const senzaPrefisso = (t) => t?.replace(PREFISSO, '');
+const prefisso = (c) => TIPI[(c.sotto || c.testo || '').match(PREFISSO)?.[1].toLowerCase()];
+function etichettaDi(card, rubrica, i) {
+  if (!rubrica.tipo_notizia) return prefisso(card);
+  return i === 0 ? TIPI[rubrica.tipo_notizia] || rubrica.card.map(prefisso).find(Boolean) : undefined;
+}
+function riquadro(ctx, parola, y) {
+  const certo = parola === 'Confermato';
+  ctx.font = '700 36px Poppins'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = certo ? '#fdeed1' : '#b3362b'; ctx.fillRect(M, y, ctx.measureText(parola).width + 48, 64);
+  ctx.fillStyle = certo ? '#111111' : '#ffffff'; ctx.fillText(parola, M + 24, y + 34);
+}
+
 function disegna(card, rubrica, i, tot, ed) {
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const ctx = c.getContext('2d');
@@ -130,16 +147,18 @@ function disegna(card, rubrica, i, tot, ed) {
   } else if (card.tipo === 'piena') {
     sfondo(ctx, f); sfuma(ctx, 620, H, 0, .93);
     fascia(ctx, rubrica);
-    const t = misura(ctx, card.titolo, 86, 330, true, true), s = misura(ctx, card.sotto, CORPO, 280, false);
+    const sotto = senzaPrefisso(card.sotto);
+    const t = misura(ctx, card.titolo, 86, 330, true, true), s = misura(ctx, sotto, CORPO, 280, false);
     const y = 1300 - s.h - t.h - 24;
     ctx.fillStyle = GIALLO; ctx.fillRect(M, y - 34, 120, 12);
     blocco(ctx, card.titolo, { y, size: t.size, altezza: t.h + 1, grassetto: true, stretto: true, colore: '#fff' });
-    blocco(ctx, card.sotto, { y: y + t.h + 24, size: s.size, altezza: s.h + 1, colore: '#fff' });
+    blocco(ctx, sotto, { y: y + t.h + 24, size: s.size, altezza: s.h + 1, colore: '#fff' });
     credito(ctx, f);
   } else if (card.tipo === 'flash') {
     // Modello "flash": foto piena, un titoletto, un solo fatto (numero o citazione).
     ctx.fillStyle = '#1c1a17'; ctx.fillRect(0, 0, W, H); sfondo(ctx, f);
-    const t = misura(ctx, card.testo, 58, 400, false);
+    const testo = senzaPrefisso(card.testo);
+    const t = misura(ctx, testo, 58, 400, false);
     let n = 0;
     if (card.numero) { n = 180; ctx.font = `700 ${n}px Poppins`; while (largo(ctx, card.numero, STRETTO * n) > W - 2 * M) ctx.font = `700 ${n -= 4}px Poppins`; }
     const hn = n * 1.15, hc = card.chi ? 24 + misura(ctx, card.chi, CORPO, 140, false).h : 0, alto = 1300 - t.h - hc - hn - 90;
@@ -147,7 +166,7 @@ function disegna(card, rubrica, i, tot, ed) {
     titolo(ctx, testataDi(rubrica), 90, 96, '#fff');
     blocco(ctx, card.titoletto, { y: alto, size: 56, altezza: 80, grassetto: true, stretto: true, colore: GIALLO });
     if (n) { ctx.font = `700 ${n}px Poppins`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; scritta(ctx, card.numero, M, alto + 90, STRETTO * n); }
-    const y = blocco(ctx, card.testo, { y: alto + 90 + hn, size: t.size, altezza: t.h + 1, colore: '#fff', evidenzia: GIALLO });
+    const y = blocco(ctx, testo, { y: alto + 90 + hn, size: t.size, altezza: t.h + 1, colore: '#fff', evidenzia: GIALLO });
     if (card.chi) blocco(ctx, card.chi, { y: y + 24, size: CORPO, altezza: 140, colore: '#ffffffc0' });
     credito(ctx, f);
   } else if (card.tipo === 'chiusa') {
@@ -246,13 +265,16 @@ function disegna(card, rubrica, i, tot, ed) {
     for (const nome of elenco) y = blocco(ctx, nome, { y, size: corpo, altezza: 140, centro: true, colore: ink }) + 10;
   }
 
+  const parola = (card.tipo === 'piena' || card.tipo === 'flash') && etichettaDi(card, rubrica, i);
+  if (parola) riquadro(ctx, parola, 188);
+
   if (i < tot - 1) freccia(ctx, '#ffffff');
   if (tot > 1) { // contatore di percorso
     ctx.font = '700 34px Poppins'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
     ctx.fillStyle = card.tipo === 'piena' || card.tipo === 'flash' ? '#ffffff' : ink; ctx.fillText(`${i + 1}/${tot}`, W - M, 1368);
   }
   c.setAttribute('role', 'img');
-  c.setAttribute('aria-label', [card.titolo, card.titoletto, card.numero, card.sotto, card.quando, card.dove, card.prezzo && `Prezzo: ${card.prezzo}`, card.italiano && `Italiano: ${card.italiano}`, card.testo, card.chi, card.posizione, card.domanda, card.voci?.join('. ')].filter(Boolean).join('. ').replaceAll('**', '') || rubrica.nome);
+  c.setAttribute('aria-label', [etichettaDi(card, rubrica, i), card.titolo, card.titoletto, card.numero, senzaPrefisso(card.sotto), card.quando, card.dove, card.prezzo && `Prezzo: ${card.prezzo}`, card.italiano && `Italiano: ${card.italiano}`, senzaPrefisso(card.testo), card.chi, card.posizione, card.domanda, card.voci?.join('. ')].filter(Boolean).join('. ').replaceAll('**', '') || rubrica.nome);
   return c;
 }
 
