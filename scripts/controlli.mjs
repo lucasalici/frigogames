@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 const ed = JSON.parse(await readFile('edizioni/ultima.json', 'utf8'));
 const parole = (...t) => t.filter(Boolean).join(' ').replaceAll('**', '').split(/\s+/).filter(Boolean).length;
 const errori = [];
+const VIETATE = /(?<!\p{L})(iconic[oaieh]+|leggendari[oae]?|rivoluzionari[oae]?|imperdibil[ei])(?!\p{L})/iu;
 for (const r of ed.rubriche) {
   const no = (n, msg) => errori.push(`${r.id} card ${n}: ${msg}`);
   const notizia = r.id.startsWith('news');
@@ -13,7 +14,7 @@ for (const r of ed.rubriche) {
   if (r.id === 'approfondimento') {
     if (r.testata !== 'FRIGO NEWS') no('-', 'la testatina deve essere FRIGO NEWS');
     if (r.card.length < 5 || r.card.length > 7) no('-', `${r.card.length} slide, ne servono da 5 a 7`);
-    r.card.forEach((c, i) => { if (c.tipo === 'testo' && c.testo.replaceAll('**', '').length > 280) no(i + 1, `${c.testo.length} caratteri, massimo 280`); });
+    r.card.forEach((c, i) => { const lungo = (c.testo || '').replaceAll('**', '').length; if (c.tipo === 'testo' && lungo > 280) no(i + 1, `${lungo} caratteri, massimo 280`); });
   }
   // Slide = punti + 2 (regola in ISTRUZIONI.md, "Quante slide servono").
   if ((notizia || r.id === 'approfondimento') && ed.data >= '2026-12-28') {
@@ -24,6 +25,13 @@ for (const r of ed.rubriche) {
   }
   if (!r.card.some((c) => c.fonti?.length)) no('-', 'mancano le fonti');
   if (/(^|[^\p{L}])(noi|nostr[aoie]|abbiamo|sappiamo|siamo|vediamo)(?!\p{L})/iu.test((r.caption || '').replace(/“[^”]*”/g, ''))) no('-', 'plurale di redazione nella caption');
+  if (/[—–!]/.test(r.caption || '')) no('-', 'trattino lungo o punto esclamativo nella caption');
+  if (/, e /.test(r.caption || '')) no('-', 'virgola prima di "e" nella caption');
+  if (VIETATE.test(r.caption || '')) no('-', `parola vietata nella caption: ${r.caption.match(VIETATE)[0]}`);
+  if ((notizia || r.id === 'approfondimento') && !/^Font[ei]: /m.test(r.caption || '')) no('-', 'nella caption manca la riga "Fonte:" o "Fonti:"');
+  if ((notizia || r.id === 'approfondimento') && !/Manda questa #frigonews a chi /.test(r.caption || '')) no('-', 'la caption chiude con "Manda questa #frigonews a chi…"');
+  // Ogni notizia principale ha due fonti (dal 28 dicembre).
+  if ((notizia || r.id === 'approfondimento') && ed.data >= '2026-12-28' && r.card.flatMap((c) => c.fonti || []).length < 2) no('-', 'servono almeno due fonti');
   if (r.hashtag.length > 3) no('-', 'più di 3 hashtag');
   if (r.hashtag.some((h) => h.startsWith('#'))) no('-', 'hashtag con il cancelletto: lo aggiunge già l’app');
   if (['stima', 'voce'].includes(r.tipo_notizia) && !r.card.some((c) => /stima|voce|rumor|leak/i.test(`${c.testo} ${c.sotto}`))) no('-', 'stima o voce non dichiarata in nessuna slide');
@@ -48,10 +56,16 @@ for (const r of ed.rubriche) {
     if (/, e /.test(testo)) no(n, 'virgola prima di "e"');
     if (/(^|[^\p{L}])(noi|nostr[aoie]|abbiamo|sappiamo|siamo|vediamo)(?!\p{L})/iu.test(testo.replace(/“[^”]*”/g, ''))) no(n, 'plurale di redazione: Luca scrive in prima persona singolare');
     if (/[—–!]/.test(testo)) no(n, 'trattino lungo o punto esclamativo');
+    if (VIETATE.test(testo)) no(n, `parola vietata: ${testo.match(VIETATE)[0]}`);
+    if ((c.testo || '').replaceAll('**', '').length > 350) no(n, `${(c.testo || '').replaceAll('**', '').length} caratteri, massimo 350`);
+    // Le foto le mette Luca: nell'edizione c'è solo il segnaposto.
+    if (c.foto && (c.foto.file !== 'img/segnaposto.jpg' || Object.keys(c.foto).length !== 1)) no(n, 'foto: solo {"file": "img/segnaposto.jpg"}');
   });
 }
 const scelti = ed.rubriche.filter((r) => r.consigliato);
 if (scelti.length > 2) errori.push(`${scelti.length} caroselli consigliati, massimo 2`);
+if (ed.data >= '2026-12-28' && scelti.length !== 2) errori.push(`${scelti.length} caroselli consigliati: devono essere 2`);
+if (scelti.some((r) => r.interna || r.nome === 'Box uscite')) errori.push('una rubrica per uso interno non può essere tra i consigliati');
 for (const r of scelti) if (typeof r.consigliato !== 'string' || r.consigliato.length > 60) errori.push(`${r.id}: "consigliato" è il perché, 60 caratteri al massimo`);
 // Calendario delle rubriche (in vigore dal 28 dicembre 2026).
 if (ed.data >= '2026-12-28') {

@@ -238,7 +238,7 @@ function disegna(card, rubrica, i, tot, ed) {
       blocco(ctx, card.domanda, { y: 260 + (700 - m.h) / 2, size: m.size, altezza: 640, grassetto: true, stretto: true, colore: ink });
     }
     // Le fonti stanno in basso, grandi quanto lo spazio permette.
-    const fonti = 'Fonti: ' + card.fonti.map((x) => x.nome).join(', ');
+    const fonti = (card.fonti.length === 1 ? 'Fonte: ' : 'Fonti: ') + card.fonti.map((x) => x.nome).join(', ');
     let sf = 46; const altoFonti = () => righe(ctx, fonti, sf, W - 2 * M, false).length * sf * 1.3;
     while (altoFonti() > 1300 - fine - 50 && sf > 34) sf -= 2;
     blocco(ctx, fonti, { y: 1300 - altoFonti(), size: sf, altezza: 600, colore: ink });
@@ -441,6 +441,7 @@ function paginaCarosello(rubrica, ed, scaricabile) {
       scegli.value = '';
       // La foto entra subito nella card; il credito si chiede dopo e si può saltare.
       card.foto = { img, credito: '', mia: true }; ricorda(chiavePosto(ed, rubrica, n), null); cambiata(n);
+      navigator.storage?.persist?.().catch(() => {}); // chiede al telefono di non cancellare le foto salvate
       const credito = await chiediCredito() || '';
       card.foto.credito = credito; cambiata(n); iniziaSposta(n);
       try { const blob = await ridotta(img); await archivio('readwrite', (s) => s.put({ blob, credito }, chiaveFoto(ed, rubrica, n))); }
