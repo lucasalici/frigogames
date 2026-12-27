@@ -396,7 +396,7 @@
   {
    "id": "uscite",
    "nome": "Box uscite",
-   "colore": "#ffbd59",
+   "colore": "#2f6fb0",
    "card": [
     {
      "tipo": "apertura",
@@ -492,7 +492,7 @@
   {
    "id": "giappone",
    "nome": "Lettera dal Giappone",
-   "colore": "#5b8a72",
+   "colore": "#7a4fa3",
    "card": [
     {
      "tipo": "apertura",
@@ -595,7 +595,7 @@
   {
    "id": "italy",
    "nome": "Made in Italy",
-   "colore": "#5b8a72",
+   "colore": "#2e8b57",
    "card": [
     {
      "tipo": "apertura",
@@ -683,6 +683,56 @@
     "indiegame"
    ],
    "testata": "MADE IN ITALY"
+  },
+  {
+   "id": "roba",
+   "nome": "Ma che roba era?",
+   "testata": "MA CHE ROBA ERA?",
+   "colore": "#c2367a",
+   "hashtag": [
+    "#maccherobaera",
+    "#virtualboy",
+    "#retrogaming"
+   ],
+   "caption": "Virtual Boy, che fine ha fatto.\n\nNintendo lo ferma nel giro di un anno, con circa 770.000 pezzi venduti. Nel 2026 torna come accessorio per Switch, a 79,99 euro (l’insuccesso si ricompra).\n\nCi infileresti la faccia?",
+   "card": [
+    {
+     "tipo": "apertura",
+     "titolo": "Virtual Boy",
+     "sotto": "Ma che roba era?",
+     "foto": {
+      "da": "cerca:Virtual Boy Nintendo console Evan-Amos|Nintendo Virtual Boy set"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Cos’era",
+     "testo": "**Una console da tavolo col visore rosso.** Nintendo la mette in vendita in Giappone nel luglio 1995 e ad agosto negli Stati Uniti, a 179,95 dollari. La guida è di Gunpei Yokoi, quello del Game Boy."
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Il problema",
+     "testo": "**Lo schermo era tutto rosso.** Si guardava con la faccia dentro il visore, appoggiati a un tavolo. In Europa non è mai arrivato (fortuna o sfortuna, decidete voi)."
+    },
+    {
+     "tipo": "chiusa",
+     "domanda": "Tu ci infileresti la faccia?",
+     "fonti": [
+      {
+       "nome": "Virtual Boy (Wikipedia)",
+       "url": "https://en.wikipedia.org/wiki/Virtual_Boy"
+      },
+      {
+       "nome": "Super Mario Wiki",
+       "url": "https://www.mariowiki.com/Virtual_Boy"
+      },
+      {
+       "nome": "Multiplayer.it",
+       "url": "https://multiplayer.it/notizie/il-virtual-boy-per-nintendo-switch-e-switch-2-ha-un-prezzo-ufficiale-non-super-economico-ma-poteva-andare-peggio.html"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

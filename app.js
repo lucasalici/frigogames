@@ -90,6 +90,14 @@ function credito(ctx, f) {
   ctx.font = '400 22px Poppins'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#ffffffb0'; ctx.fillText(f.credito, W - 20, H - 14, W - 40);
 }
 
+// La rubrica si riconosce dal colore: fascia con il nome sulle card di apertura, filo colorato sulle altre.
+const scuroSu = (hex) => { const n = parseInt(hex.slice(1), 16); return 0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255) > 170; };
+function fascia(ctx, r) {
+  ctx.fillStyle = r.colore; ctx.fillRect(0, 0, W, 156);
+  titolo(ctx, testataDi(r), 82, 92, scuroSu(r.colore) ? '#111111' : '#ffffff');
+}
+const filo = (ctx, r) => { ctx.fillStyle = r.colore; ctx.fillRect(0, 0, W, 22); };
+
 function disegna(card, rubrica, i, tot, ed) {
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const ctx = c.getContext('2d');
@@ -108,8 +116,8 @@ function disegna(card, rubrica, i, tot, ed) {
     titolo(ctx, 'A DOMANI', 420, 180, ink);
     ctx.drawImage(frigo, (W - 500) / 2, 660, 500, 500 * frigo.height / frigo.width);
   } else if (card.tipo === 'piena') {
-    sfondo(ctx, f); sfuma(ctx, 0, 280, .75, 0); sfuma(ctx, 620, H, 0, .93);
-    titolo(ctx, testataDi(rubrica), 90, 96, '#fff');
+    sfondo(ctx, f); sfuma(ctx, 620, H, 0, .93);
+    fascia(ctx, rubrica);
     const t = misura(ctx, card.titolo, 86, 330, true, true), s = misura(ctx, card.sotto, 46, 250, false);
     const y = 1300 - s.h - t.h - 24;
     ctx.fillStyle = GIALLO; ctx.fillRect(M, y - 34, 120, 12);
@@ -123,7 +131,7 @@ function disegna(card, rubrica, i, tot, ed) {
     let n = 0;
     if (card.numero) { n = 180; ctx.font = `700 ${n}px Poppins`; while (largo(ctx, card.numero, STRETTO * n) > W - 2 * M) ctx.font = `700 ${n -= 4}px Poppins`; }
     const hn = n * 1.15, hc = card.chi ? 120 : 0, alto = 1300 - t.h - hc - hn - 90;
-    sfuma(ctx, 0, 280, .75, 0); sfuma(ctx, alto - 240, alto + 40, 0, .82); ctx.fillStyle = '#000000d1'; ctx.fillRect(0, alto + 40, W, H - alto - 40);
+    filo(ctx, rubrica); sfuma(ctx, 0, 280, .75, 0); sfuma(ctx, alto - 240, alto + 40, 0, .82); ctx.fillStyle = '#000000d1'; ctx.fillRect(0, alto + 40, W, H - alto - 40);
     titolo(ctx, testataDi(rubrica), 90, 96, '#fff');
     blocco(ctx, card.titoletto, { y: alto, size: 56, altezza: 80, grassetto: true, stretto: true, colore: GIALLO });
     if (n) { ctx.font = `700 ${n}px Poppins`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; scritta(ctx, card.numero, M, alto + 90, STRETTO * n); }
@@ -132,11 +140,17 @@ function disegna(card, rubrica, i, tot, ed) {
     credito(ctx, f);
   } else if (card.tipo === 'chiusa') {
     // Ultima slide: la lettura di Frigogames, una domanda precisa e le fonti.
-    titolo(ctx, testataDi(rubrica), 90, 96, ink);
-    let y = blocco(ctx, 'La nostra', { y: 220, size: 56, grassetto: true, stretto: true, colore: chiaro ? '#b3362b' : GIALLO });
-    y = blocco(ctx, card.posizione, { y: y + 20, size: 70, altezza: 430, grassetto: true, stretto: true, colore: ink }) + 50;
-    ctx.fillStyle = ink; ctx.fillRect(M, y, 120, 12);
-    blocco(ctx, card.domanda, { y: y + 60, size: 62, altezza: 320, colore: ink });
+    fascia(ctx, rubrica);
+    if (card.posizione) {
+      let y = blocco(ctx, 'La nostra', { y: 220, size: 56, grassetto: true, stretto: true, colore: chiaro ? '#b3362b' : GIALLO });
+      y = blocco(ctx, card.posizione, { y: y + 20, size: 70, altezza: 430, grassetto: true, stretto: true, colore: ink }) + 50;
+      ctx.fillStyle = ink; ctx.fillRect(M, y, 120, 12);
+      blocco(ctx, card.domanda, { y: y + 60, size: 62, altezza: 320, colore: ink });
+    } else {
+      // Slide frigo di "Dal Frigo": solo la domanda.
+      const m = misura(ctx, card.domanda, 104, 620, true, true);
+      blocco(ctx, card.domanda, { y: 260 + (700 - m.h) / 2, size: m.size, altezza: 640, grassetto: true, stretto: true, colore: ink });
+    }
     blocco(ctx, 'Fonti: ' + card.fonti.map((x) => x.nome).join(', '), { y: 1140, size: 36, altezza: 150, colore: ink });
     ctx.font = '700 40px Poppins'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = ink; ctx.fillText('@frigogames', M, 1368);
   } else if (card.tipo === 'testo' && (card.numero || card.fatti)) {
@@ -160,7 +174,7 @@ function disegna(card, rubrica, i, tot, ed) {
       }
     }
   } else if (card.tipo === 'apertura') {
-    titolo(ctx, testataDi(rubrica), 84, 96, ink);
+    fascia(ctx, rubrica);
     const testo = `**${card.titolo}** ${card.sotto || ''}`;
     if (f) { foto(ctx, f, 0, 165, W, 720); blocco(ctx, testo, { y: 935, size: 74, altezza: 360, stretto: true, colore: ink }); }
     else {
@@ -181,10 +195,13 @@ function disegna(card, rubrica, i, tot, ed) {
       const m = misura(ctx, testo, 62, 1020, false), y = Math.max(90, (1310 - m.h - titoletto) / 2);
       scriviTitolo(y); blocco(ctx, testo, { y: y + titoletto, size: m.size, altezza: 1020, colore: ink });
     }
+    // Il filo resta sopra la foto; sul fondo dello stesso colore serve un segno chiaro.
+    ctx.fillStyle = f && !(i % 2 === 0) ? rubrica.colore : ink; ctx.fillRect(0, 0, W, 10);
   } else if (card.tipo === 'scheda') {
     // Un gioco per slide: quando, dove, quanto costa, se c'è l'italiano.
     const hf = f ? 600 : 180;
     if (f) foto(ctx, f, 0, 0, W, hf); else titolo(ctx, testataDi(rubrica), 84, 96, ink);
+    filo(ctx, rubrica);
     let y = blocco(ctx, card.titolo, { y: hf + 40, size: 76, altezza: 190, grassetto: true, stretto: true, colore: ink }) + 16;
     y = blocco(ctx, `**${card.quando}** · ${card.dove}`, { y, size: 44, altezza: 120, colore: ink }) + 16;
     y = blocco(ctx, `Prezzo: **${card.prezzo}**\n\nItaliano: **${card.italiano}**`, { y, size: 42, altezza: 180, colore: ink }) + 34;

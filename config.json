@@ -19,7 +19,8 @@
     "Lettera dal Giappone",
     "Chi l'ha fatto",
     "Dentro l'industria",
-    "Rumor alla prova"
+    "Rumor alla prova",
+    "30 secondi"
   ],
   "rubriche_a_rotazione_al_giorno": [
     2,
@@ -52,5 +53,24 @@
     "upload.wikimedia.org"
   ],
   "punto_di_vista": "italiano ed europeo",
-  "valuta": "euro"
+  "valuta": "euro",
+  "colori_rubriche": {
+    "Prima pagina": "#ea6358",
+    "Frigo News": "#ffbd59",
+    "Box uscite": "#2f6fb0",
+    "Made in Italy": "#2e8b57",
+    "Lettera dal Giappone": "#7a4fa3",
+    "Ma che roba era?": "#c2367a",
+    "Un gioco, una storia": "#8c5a3c",
+    "Duello": "#c65d0e",
+    "3 da giocare": "#0f7f81",
+    "Tutto d’un fiato": "#4b4fc4",
+    "30 secondi": "#b91c1c",
+    "Top 10": "#222222",
+    "Il numero del giorno": "#0e7490",
+    "Accadde oggi": "#6b6b1f",
+    "Chi l’ha fatto": "#7c2d5e",
+    "Dentro l’industria": "#475569",
+    "Rumor alla prova": "#8f1d1d"
+  }
 }

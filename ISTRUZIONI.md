@@ -77,6 +77,10 @@ La Prima pagina resta con 4 card `piena`.
 - Scheda (`tipo`: `scheda`): `titolo`, `quando`, `dove`, `prezzo` (listino in euro, oppure “non ancora su Steam”), `italiano` (sì o no, dalla pagina dello store), `testo` (30 parole), `foto`.
 - Aggancio italiano di ogni rubrica: Giappone, cosa e quando arriva in Europa; Duello, quanto costa oggi recuperare i due giochi; Un gioco, una storia e Chi l’ha fatto, come e quando è arrivato in Italia; Accadde oggi, la data europea. Se non si verifica, si lascia fuori.
 
+## Dal Frigo e colori
+- Per Un gioco, una storia; Ma che roba era?; 3 da giocare; Tutto d’un fiato; Duello; 30 secondi e Top 10 segui DAL-FRIGO.md.
+- Ogni rubrica ha il suo colore in `config.json` (`colori_rubriche`): copialo in `colore` dentro l’edizione. La prima slide deve dire di che rubrica si tratta.
+
 ## File
 Salva in `edizioni/AAAA-MM-GG.json` e copia lo stesso contenuto in `edizioni/ultima.json` (è il file che legge il sito): `data`, `numero`, `rubriche[]` con `id`, `nome`, `colore`, `card[]`, `caption`, `hashtag[]` (massimo 3).
 Tipi di card: `piena` (titolo, sotto, foto), `scheda` (titolo, quando, dove, prezzo, italiano, testo, foto), `flash` (titoletto, numero o chi facoltativi, testo, foto), `chiusa` (posizione, domanda, fonti), `apertura` (titolo, sotto, foto), `testo` (titolo facoltativo, testo, oppure numero/etichetta/testo, oppure titolo/fatti, foto), `lista` (titolo, voci), `domanda` (testo), `fonti` (fonti[] con nome e url). `**così**` è grassetto.
