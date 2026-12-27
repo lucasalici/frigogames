@@ -10,7 +10,8 @@ Il quotidiano di Frigogames, da sfogliare a caroselli sul telefono: in verticale
 
 ## Cosa fa
 
-- Ogni edizione ha una copertina, un sommario toccabile e le sue rubriche.
+- L'app si apre sul sommario: ogni riquadro dice a che punto è il carosello.
+- In ogni carosello ci sono quattro tasti: Foto, Testi, Slide, Pubblica.
 - Ogni carosello si scarica come immagini per Instagram, con la caption da copiare.
 - Si installa come app sul telefono, senza passare da uno store.
 - L'ultima edizione letta resta disponibile anche senza rete.

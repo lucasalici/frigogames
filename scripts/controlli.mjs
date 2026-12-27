@@ -30,6 +30,9 @@ for (const r of ed.rubriche) {
     if (/[—–!]/.test(testo)) no(n, 'trattino lungo o punto esclamativo');
   });
 }
+const scelti = ed.rubriche.filter((r) => r.consigliato);
+if (scelti.length > 2) errori.push(`${scelti.length} caroselli consigliati, massimo 2`);
+for (const r of scelti) if (typeof r.consigliato !== 'string' || r.consigliato.length > 90) errori.push(`${r.id}: "consigliato" è il perché, 90 caratteri al massimo`);
 // Calendario delle rubriche (in vigore dal 28 dicembre 2026).
 if (ed.data >= '2026-12-28') {
   const { calendario } = JSON.parse(await readFile('config.json', 'utf8'));

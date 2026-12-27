@@ -34,34 +34,45 @@
 </head>
 <body>
 <main id="giornale"><p class="attesa">Sto impaginando…</p></main>
-<dialog id="foglio" aria-label="Carosello per Instagram">
-  <header><b>Per Instagram</b><button id="chiudi">Chiudi</button></header>
-  <p class="nota">Testi generati automaticamente con l'IA. Per segnalare un errore: github.com/lucasalici/frigogames/issues</p>
-  <button id="condividi" class="forte" hidden>Condividi tutte le immagini</button>
+<dialog id="foglio" class="basso" aria-labelledby="titolo-foglio">
+  <header><b id="titolo-foglio">Pubblica su Instagram</b><button id="chiudi">Chiudi</button></header>
+  <div id="avvisi"></div>
   <div id="immagini"></div>
-  <label for="caption">Caption (massimo 3 hashtag)</label>
-  <textarea id="caption" rows="6"></textarea>
-  <button id="copia" class="forte">Copia caption</button>
+  <label for="caption">Caption</label>
+  <textarea id="caption" rows="7"></textarea>
+  <button id="condividi" class="forte largo">Copia la caption e condividi</button>
   <p id="stato" role="status"></p>
+  <button id="segna" class="largo"></button>
 </dialog>
-<dialog id="acapo" aria-label="Testi della card">
-  <header><b>Testi della card</b><button id="chiudi-capo">Chiudi</button></header>
-  <p class="nota">Correggi quello che vuoi. Invio manda a capo, **così** fa il grassetto. Le modifiche restano su questo telefono.</p>
-  <div id="campi"></div>
-  <button id="salva-capo" class="forte">Applica</button>
-  <button id="ripristina-capo">Torna all’originale</button>
+<dialog id="menu" class="basso" aria-labelledby="titolo-menu">
+  <header><b id="titolo-menu"></b><button data-chiudi>Chiudi</button></header>
+  <div id="voci"></div>
 </dialog>
-<dialog id="credito" aria-label="Credito della foto">
-  <header><b>Credito della foto</b><button id="chiudi-credito">Senza credito</button></header>
+<dialog id="acapo" aria-label="Testi della slide" tabindex="-1">
+  <header><button id="chiudi-capo">Annulla</button><b>Testi</b><button id="salva-capo" class="forte">Fatto</button></header>
+  <div id="prova"></div>
+  <div class="sotto">
+    <div class="strumenti"><button id="grassetto">Grassetto</button><button id="ripristina-capo">Torna all’originale</button></div>
+    <div id="campi"></div>
+  </div>
+</dialog>
+<dialog id="credito" class="fermo" aria-labelledby="titolo-credito">
+  <header><b id="titolo-credito">Credito della foto</b></header>
   <p class="nota">Autore e licenza, come devono apparire sulla card. Esempio: Nintendo, press kit.</p>
   <input id="testo-credito" class="campo" maxlength="60" aria-label="Credito della foto">
-  <button id="salva-credito" class="forte">Applica</button>
+  <div class="coppia"><button id="chiudi-credito">Senza credito</button><button id="salva-credito" class="forte">Applica</button></div>
 </dialog>
-<dialog id="archivio" aria-label="Archivio delle edizioni">
+<dialog id="archivio" class="basso" aria-label="Archivio delle edizioni">
   <header><b>Archivio</b><button id="chiudi-archivio">Chiudi</button></header>
   <input id="cerca" class="campo" type="search" placeholder="Cerca un gioco o una rubrica" aria-label="Cerca nell’archivio">
   <div id="elenco"></div>
 </dialog>
+<dialog id="info" class="basso" aria-labelledby="titolo-info">
+  <header><b id="titolo-info">Informazioni</b><button data-chiudi>Chiudi</button></header>
+  <p>I testi sono generati automaticamente con l’IA.</p>
+  <p>Per segnalare un errore: <a href="https://github.com/lucasalici/frigogames/issues">github.com/lucasalici/frigogames/issues</a></p>
+</dialog>
+<p id="avviso" role="status" hidden></p>
 <script src="app.js"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>

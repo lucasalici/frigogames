@@ -4,7 +4,7 @@ Leggi `config.json`, `storico.json` e l'ultima edizione in `edizioni/`.
 
 ## Prodotto (decisione di Luca, 27 dicembre)
 - Il prodotto principale sono i caroselli Instagram su @frigogames. L’app è redazione e anteprima.
-- Su Instagram escono 1 o 2 caroselli al giorno e li sceglie Luca. Nel registro indica i 2 che proponi e perché, in una riga ciascuno.
+- Su Instagram escono 1 o 2 caroselli al giorno e li sceglie Luca. Nel registro indica i 2 che proponi e perché, in una riga ciascuno. Scrivi lo stesso perché nel campo `consigliato` della rubrica (90 caratteri al massimo, solo in quelle 2): l'app le mette in cima al sommario.
 - Fino al 3 gennaio 2027 le regole non cambiano: si correggono solo gli errori.
 
 ## Rubriche
@@ -61,7 +61,7 @@ Nel riepilogo ricorda a Luca che le sue foto restano sul telefono per 60 giorni:
 - I titoli hanno spaziatura tra le lettere -40 (richiesta di Luca): lo fa l'app, non serve nulla nel JSON.
 - Prima pagina: card `piena` (foto a tutto schermo, `titolo` breve, `sotto` che inizia con Confermato, Rumor o Leak). Per le foto di prodotto su fondo bianco o trasparente aggiungi `"intera": true` dentro `foto`.
 - Card con un numero: `testo` con `numero` (la cifra grande), `etichetta` (cosa conta) e `testo`. Card di fatti: `testo` con `titolo` e `fatti` (3 righe brevi). Solo numeri e fatti controllati sulle fonti.
-- L’ultima slide è facoltativa: Luca può toglierla dall’app con “Togli ultima slide”. Scrivila sempre, per ultima.
+- L’ultima slide è facoltativa: Luca può toglierla dall’app con “Slide”, poi “Togli l’ultima slide”. Scrivila sempre, per ultima.
 - Ogni carosello chiude con la slide `chiusa`: `posizione` (la lettura di Frigogames in una o due frasi), `domanda` (precisa), `fonti`. In tutto al massimo 30 parole. La posizione è una proposta: in bozza la approva Luca.
 - Rubriche diverse dalle notizie (modello approfondimento): `apertura`, card `testo` con titoletto di 3-5 parole e al massimo 70 parole, `chiusa`. Il contatore lo mette l’app.
 - `testata`: "FRIGO NEWS" per le notizie, "DAL FRIGO" per le sue sotto-rubriche (verde #5b8a72), altrimenti il nome della rubrica.
@@ -87,7 +87,7 @@ Notizia singola, modello flash, 6 slide (da 5 a 7):
 6. `chiusa`.
 Ogni `flash` ha `titoletto` (5 parole al massimo), `testo` (30 parole al massimo, parole chiave tra `**`: l’app le colora) e `foto`.
 Citazioni solo se lette nella fonte, tradotte fedelmente. Se la notizia è una stima o una voce (`tipo_notizia` nella rubrica), una slide lo dice.
-Caption: prima riga che regge da sola, 2-3 paragrafi con il contesto, “Fonte: …”, “Manda questa #frigonews a chi…” con un riferimento da giocatori, 3 hashtag.
+Caption: prima riga che regge da sola, 2-3 paragrafi con il contesto, “Fonte: …” (“Fonti: …” se sono più di una), “Manda questa #frigonews a chi…” con un riferimento da giocatori, 3 hashtag.
 Tema: a parità di peso, vince quello che tutti stanno guardando questa settimana.
 Prima di salvare: `node scripts/controlli.mjs` deve dire “Controlli superati”.
 

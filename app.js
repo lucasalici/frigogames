@@ -287,119 +287,161 @@ function collega(slide, card) {
   slide.classList.add('con-link'); slide.append(nav);
 }
 const vai = (nodo) => nodo.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-let pagine = [];
+let pagine = [], aggiornaSommario = () => {};
+
+// Memoria del telefono: se non c'è (navigazione privata) le scelte valgono fino alla chiusura.
+const leggi = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+const ricorda = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* vale fino alla chiusura */ } };
+
+// ---- A che punto è un carosello ----
+const mancaFoto = (c) => CON_FOTO.includes(c.tipo) && /segnaposto/.test(c.foto?.file || '');
+const senzaFoto = (r) => r.card.flatMap((c, i) => (mancaFoto(c) ? [i] : []));
+function statoDi(ed, r) {
+  if (leggi(chiavePubblicato(ed, r))) return { testo: 'Pubblicato', tipo: 'fatto' };
+  const n = senzaFoto(r).length;
+  return n ? { testo: n === 1 ? '1 foto da mettere' : `${n} foto da mettere`, tipo: 'manca' } : { testo: 'Pronto', tipo: 'pronto' };
+}
+
+// ---- Foglio con le azioni, dal basso ----
+function menu(titolo, voci) {
+  const d = $('#menu'), box = $('#voci'); $('#titolo-menu').textContent = titolo; box.textContent = '';
+  for (const [testo, fai, nota] of voci) {
+    const b = el('button', 'riga', testo); if (nota) b.append(el('small', '', nota));
+    b.onclick = () => { d.close(); fai(); }; box.append(b);
+  }
+  d.showModal();
+}
+const ICONE = {
+  foto: 'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.5 9.5h.01', testi: 'M5 6V4h14v2M12 4v16M9 20h6',
+  slide: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5', pubblica: 'M12 15V4M8 8l4-4 4 4M5 13v6h14v-6',
+};
+function azione(nome, icona, cls) {
+  const b = el('button', cls || ''), s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), t = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); t.setAttribute('d', ICONE[icona]); s.append(t); b.append(s, el('span', '', nome)); return b;
+}
 
 function paginaCarosello(rubrica, ed, scaricabile) {
-  const p = el('section', 'pagina'), testata = el('div', 'testata', (base ? 'Bozza · ' : '') + rubrica.nome); p.append(testata);
-  // La data del fatto si vede sopra la card: serve a Luca per controllare, non finisce nell'immagine.
-  const quando = (d) => (d ? ` · fatto del ${new Date(d + 'T12:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })}` : '');
+  const p = el('section', 'pagina'), testata = el('div', 'testata');
+  const torna = el('button', 'torna', '‹ Sommario'), nome = el('b', '', rubrica.nome), sotto = el('small');
+  torna.onclick = () => vai(pagine[0]);
+  const centro = el('div', 'nome'); centro.append(nome, sotto); testata.append(torna, centro);
   const pista = el('div', 'pista');
   rubrica.card.forEach((card, i) => { const s = el('div', 'slide'); s.append(disegna(card, rubrica, i, rubrica.card.length, ed)); pista.append(s);
     collega(s, card); });
-  const barra = el('div', 'barra'), conta = el('span', 'conta', `1/${rubrica.card.length}`);
-  let modo = null;
   const indice = () => Math.round(pista.scrollLeft / pista.clientWidth) || 0; // prima di essere in pagina la larghezza è 0
-  const nome = testata.textContent, data = () => { testata.textContent = nome + quando(rubrica.card[indice()]?.data_fatto || rubrica.data_fatto); };
-  testata.textContent = nome + quando(rubrica.card[0]?.data_fatto || rubrica.data_fatto);
-  pista.addEventListener('scroll', data, { passive: true });
+  const rifaiCard = (n) => { pista.children[n].firstChild.replaceWith(disegna(rubrica.card[n], rubrica, n, rubrica.card.length, ed)); collega(pista.children[n], rubrica.card[n]); };
   // Con tocchi veloci si parte dalla card di destinazione, non da dove è arrivata l'animazione.
   let meta = null;
-  p.sfoglia = (d) => {
-    meta = Math.max(0, Math.min(rubrica.card.length - 1, (meta ?? indice()) + d));
-    pista.scrollTo({ left: meta * pista.clientWidth, behavior: 'smooth' });
-  };
+  const vaiA = (n, subito) => { meta = Math.max(0, Math.min(rubrica.card.length - 1, n)); pista.scrollTo({ left: meta * pista.clientWidth, behavior: subito ? 'instant' : 'smooth' }); };
+  p.sfoglia = (d) => vaiA((meta ?? indice()) + d);
   pista.addEventListener('scroll', () => { if (meta !== null && Math.abs(pista.scrollLeft - meta * pista.clientWidth) < 2) meta = null; }, { passive: true });
   for (const e of ['pointerdown', 'wheel']) pista.addEventListener(e, () => { meta = null; }, { passive: true });
-  if (rubrica.card.length > 1) {
-    const indietro = el('button', '', '‹'), avanti = el('button', '', '›');
-    indietro.ariaLabel = 'Card precedente'; avanti.ariaLabel = 'Card successiva';
-    indietro.onclick = () => p.sfoglia(-1); avanti.onclick = () => p.sfoglia(1);
-    barra.append(indietro, conta, avanti);
-    pista.addEventListener('scroll', () => { conta.textContent = `${indice() + 1}/${rubrica.card.length}`; }, { passive: true });
-  }
+
+  // I numeri delle slide: si tocca per saltare, il bordo tratteggiato dice che manca la foto.
+  const punti = el('div', 'punti');
+  if (rubrica.card.length > 1) rubrica.card.forEach((_, i) => { const b = el('button', '', String(i + 1)); b.onclick = () => vaiA(i); punti.append(b); });
+
+  const barra = el('div', 'barra');
+  let bFoto, bTesti;
+  // La data del fatto si vede sopra la card: serve a Luca per controllare, non finisce nell'immagine.
+  const aggiorna = () => {
+    const n = Math.min(indice(), rubrica.card.length - 1), c = rubrica.card[n], d = c?.data_fatto || rubrica.data_fatto;
+    sotto.textContent = [base && 'Bozza', d && `fatto del ${new Date(d + 'T12:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })}`].filter(Boolean).join(' · ');
+    [...punti.children].forEach((b, i) => {
+      const manca = mancaFoto(rubrica.card[i]); b.className = `${i === n ? 'qui' : ''}${manca ? ' manca' : ''}`;
+      b.ariaLabel = `Slide ${i + 1}${manca ? ', manca la foto' : ''}`; b.ariaCurrent = i === n ? 'true' : null;
+    });
+    if (!scaricabile) return;
+    bFoto.disabled = !CON_FOTO.includes(c?.tipo); bTesti.disabled = !campiDi(c).length;
+  };
+
   if (scaricabile) {
-    const scegli = el('input'), tasto = el('button', '', 'Foto'); scegli.type = 'file'; scegli.accept = 'image/*'; scegli.hidden = true;
-    tasto.ariaLabel = 'Metti una tua foto in questa card';
-    tasto.onclick = () => scegli.click();
+    let bersaglio = 0;
+    const scegli = el('input'); scegli.type = 'file'; scegli.accept = 'image/*'; scegli.hidden = true;
+    const cambiata = (n) => { rifaiCard(n); aggiorna(); aggiornaSommario(); };
     scegli.onchange = async () => {
-      const n = indice(), card = rubrica.card[n], file = scegli.files[0];
+      const n = bersaglio, card = rubrica.card[n], file = scegli.files[0];
       if (!file || !CON_FOTO.includes(card.tipo)) return;
       const img = new Image(); img.src = URL.createObjectURL(file);
-      try { await img.decode(); } catch { return alert('Non riesco ad aprire questa foto. Prova con un JPG o PNG.'); }
+      try { await img.decode(); } catch { scegli.value = ''; return avvisa('Non riesco ad aprire questa foto. Prova con un JPG o PNG.'); }
       scegli.value = '';
-      const credito = await chiediCredito();
-      card.foto = { img, credito };
-      try { localStorage.removeItem(chiavePosto(ed, rubrica, n)); } catch { /* niente da togliere */ }
-      pista.children[n].firstChild.replaceWith(disegna(card, rubrica, n, rubrica.card.length, ed));
-      aggiorna();
+      // La foto entra subito nella card; il credito si chiede dopo e si può saltare.
+      card.foto = { img, credito: '', mia: true }; ricorda(chiavePosto(ed, rubrica, n), null); cambiata(n);
+      const credito = await chiediCredito() || '';
+      card.foto.credito = credito; cambiata(n); iniziaSposta(n);
       try { const blob = await ridotta(img); await archivio('readwrite', (s) => s.put({ blob, credito }, chiaveFoto(ed, rubrica, n))); }
-      catch { alert('La foto è nella card ma non sono riuscito a salvarla: scarica prima di chiudere.'); }
+      catch { avvisa('La foto è nella card ma non sono riuscito a salvarla: pubblica prima di chiudere.'); }
     };
-    // "Sposta": si trascina la foto dentro la card per scegliere cosa resta in vista; − e + per lo zoom.
-    const sposta = el('button', '', 'Sposta'); sposta.ariaLabel = 'Sposta la foto dentro la card';
+    const cambiaCredito = async (n) => {
+      const f = rubrica.card[n].foto, credito = await chiediCredito(f.credito);
+      if (credito === null) return;
+      f.credito = credito; cambiata(n);
+      try {
+        const k = chiaveFoto(ed, rubrica, n), v = await archivio('readonly', (s) => s.get(k)), blob = v instanceof Blob ? v : v?.blob || await ridotta(f.img);
+        await archivio('readwrite', (s) => s.put({ blob, credito }, k));
+      } catch { avvisa('Il credito è nella card ma non sono riuscito a salvarlo.'); }
+    };
+
+    // "Sposta": si trascina la foto dentro la card, con due dita o con − e + la si ingrandisce.
     const meno = el('button', '', '−'), piu = el('button', '', '+'), centra = el('button', '', 'Centra'), fatto = el('button', 'forte', 'Fatto');
     meno.ariaLabel = 'Rimpicciolisci la foto'; piu.ariaLabel = 'Ingrandisci la foto';
-    modo = el('div', 'barra'); modo.hidden = true; modo.append(el('span', '', 'Trascina la foto'), meno, piu, centra, fatto);
+    const modo = el('div', 'barra modo'); modo.hidden = true; modo.append(el('span', '', 'Trascina la foto'), meno, piu, centra, fatto);
     const limita = (v, a, b) => Math.max(a, Math.min(b, v));
-    let attiva = null, da = null, inAttesa = false;
-    const ridisegna = () => pista.children[attiva].firstChild.replaceWith(disegna(rubrica.card[attiva], rubrica, attiva, rubrica.card.length, ed));
-    const presto = () => { if (inAttesa) return; inAttesa = true; requestAnimationFrame(() => { inAttesa = false; if (attiva !== null) ridisegna(); }); };
-    sposta.onclick = () => { attiva = indice(); barra.hidden = true; modo.hidden = false; pista.style.overflowX = 'hidden'; pista.style.touchAction = 'none'; pista.style.cursor = 'grab'; };
+    let attiva = null, inAttesa = false; const dita = new Map();
+    const presto = () => { if (inAttesa) return; inAttesa = true; requestAnimationFrame(() => { inAttesa = false; if (attiva !== null) rifaiCard(attiva); }); };
+    const iniziaSposta = (n) => { attiva = n; vaiA(n, true); p.classList.add('sposta'); barra.hidden = true; punti.hidden = true; torna.hidden = true; modo.hidden = false; };
     fatto.onclick = () => {
       const f = rubrica.card[attiva].foto;
-      try { localStorage.setItem(chiavePosto(ed, rubrica, attiva), JSON.stringify({ fx: f.fx ?? 0.5, fy: f.fy ?? 0.5, zoom: f.zoom || 1 })); } catch { /* senza memoria vale fino alla chiusura */ }
-      attiva = null; da = null; barra.hidden = false; modo.hidden = true; pista.style.overflowX = ''; pista.style.touchAction = ''; pista.style.cursor = '';
+      ricorda(chiavePosto(ed, rubrica, attiva), JSON.stringify({ fx: f.fx ?? 0.5, fy: f.fy ?? 0.5, zoom: f.zoom || 1 }));
+      attiva = null; dita.clear(); p.classList.remove('sposta'); barra.hidden = false; punti.hidden = false; torna.hidden = false; modo.hidden = true;
     };
-    const zoom = (d) => { const f = rubrica.card[attiva].foto; f.zoom = limita((f.zoom || 1) * d, 1, 4); ridisegna(); };
+    const zoom = (d) => { const f = rubrica.card[attiva].foto; f.zoom = limita((f.zoom || 1) * d, 1, 4); presto(); };
     meno.onclick = () => zoom(1 / 1.15); piu.onclick = () => zoom(1.15);
-    centra.onclick = () => { Object.assign(rubrica.card[attiva].foto, { fx: 0.5, fy: 0.5, zoom: 1 }); ridisegna(); };
-    pista.addEventListener('pointerdown', (e) => { if (attiva === null || !pista.children[attiva].contains(e.target)) return; da = { x: e.clientX, y: e.clientY }; pista.setPointerCapture(e.pointerId); e.preventDefault(); });
+    centra.onclick = () => { Object.assign(rubrica.card[attiva].foto, { fx: 0.5, fy: 0.5, zoom: 1 }); presto(); };
+    pista.addEventListener('pointerdown', (e) => { if (attiva === null || !pista.children[attiva].contains(e.target)) return; dita.set(e.pointerId, { x: e.clientX, y: e.clientY }); pista.setPointerCapture(e.pointerId); e.preventDefault(); });
     pista.addEventListener('pointermove', (e) => {
-      if (attiva === null || !da) return;
+      const da = dita.get(e.pointerId); if (attiva === null || !da) return;
+      const qui = { x: e.clientX, y: e.clientY }, altro = [...dita].find(([id]) => id !== e.pointerId)?.[1];
+      dita.set(e.pointerId, qui);
+      if (altro) { const prima = Math.hypot(da.x - altro.x, da.y - altro.y); if (prima > 10) zoom(Math.hypot(qui.x - altro.x, qui.y - altro.y) / prima); return; }
       const f = rubrica.card[attiva].foto, g = f.geo, s = W / pista.children[attiva].firstChild.getBoundingClientRect().width;
-      const dx = (e.clientX - da.x) * s, dy = (e.clientY - da.y) * s; da = { x: e.clientX, y: e.clientY };
-      if (Math.abs(g.w - g.a) > 1) f.fx = limita((f.fx ?? 0.5) + dx / (g.w - g.a), 0, 1);
-      if (Math.abs(g.h - g.b) > 1) f.fy = limita((f.fy ?? 0.5) + dy / (g.h - g.b), 0, 1);
+      if (Math.abs(g.w - g.a) > 1) f.fx = limita((f.fx ?? 0.5) + (qui.x - da.x) * s / (g.w - g.a), 0, 1);
+      if (Math.abs(g.h - g.b) > 1) f.fy = limita((f.fy ?? 0.5) + (qui.y - da.y) * s / (g.h - g.b), 0, 1);
       presto();
     });
-    for (const t of ['pointerup', 'pointercancel']) pista.addEventListener(t, () => { da = null; });
-    // L'etichetta si toglie e si rimette card per card: la scelta resta sul telefono.
-    const bollino = el('button');
-    const aggiorna = () => {
-      const n = indice(), c = rubrica.card[n], si = CON_FOTO.includes(c?.tipo); tasto.hidden = !si; sposta.hidden = !(si && c.foto?.img);
-      bollino.hidden = !((c?.tipo === 'piena' || c?.tipo === 'flash') && etichettaDi(c, rubrica, n));
-      bollino.textContent = c?.senzaEtichetta ? 'Rimetti etichetta' : 'Togli etichetta';
+    for (const t of ['pointerup', 'pointercancel']) pista.addEventListener(t, (e) => { dita.delete(e.pointerId); });
+
+    bFoto = azione('Foto', 'foto'); bTesti = azione('Testi', 'testi');
+    const bSlide = azione('Slide', 'slide'), bPubblica = azione('Pubblica', 'pubblica', 'forte');
+    bFoto.onclick = () => {
+      const n = bersaglio = indice(), c = rubrica.card[n];
+      if (!c.foto?.img || mancaFoto(c)) return scegli.click();
+      menu(`Foto della slide ${n + 1}`, [['Cambia foto', () => scegli.click()], ['Sposta e ingrandisci', () => iniziaSposta(n)],
+        ...(c.foto.mia ? [['Cambia il credito', () => cambiaCredito(n), c.foto.credito || 'Ora non c’è']] : [])]);
     };
-    bollino.onclick = () => {
-      const n = indice(), c = rubrica.card[n]; c.senzaEtichetta = !c.senzaEtichetta;
-      try { if (c.senzaEtichetta) localStorage.setItem(chiaveEtichetta(ed, rubrica, n), '1'); else localStorage.removeItem(chiaveEtichetta(ed, rubrica, n)); } catch { /* senza memoria vale fino alla chiusura */ }
-      pista.children[n].firstChild.replaceWith(disegna(c, rubrica, n, rubrica.card.length, ed)); aggiorna();
+    bTesti.onclick = () => { const n = indice(); apriTesti(rubrica, n, ed, () => cambiata(n)); };
+    bSlide.onclick = () => {
+      const n = indice(), c = rubrica.card[n], voci = [];
+      // L'etichetta si toglie e si rimette card per card: la scelta resta sul telefono.
+      if ((c.tipo === 'piena' || c.tipo === 'flash') && etichettaDi(c, rubrica, n)) voci.push([c.senzaEtichetta ? 'Rimetti l’etichetta' : 'Togli l’etichetta', () => {
+        c.senzaEtichetta = !c.senzaEtichetta; ricorda(chiaveEtichetta(ed, rubrica, n), c.senzaEtichetta ? '1' : null); cambiata(n);
+      }, `“${etichettaDi(c, rubrica, n)}”, solo su questa slide`]);
+      // L'ultima slide (opinione, domanda e fonti) è facoltativa: Luca la toglie e la rimette.
+      if (rubrica.tolta || (rubrica.card.length > 1 && rubrica.card.at(-1).tipo === 'chiusa')) voci.push([rubrica.tolta ? 'Rimetti l’ultima slide' : 'Togli l’ultima slide', () => {
+        if (rubrica.tolta) { rubrica.card.push(rubrica.tolta); delete rubrica.tolta; } else rubrica.tolta = rubrica.card.pop();
+        ricorda(chiaveVia(ed, rubrica), rubrica.tolta ? '1' : null); p.rifai();
+      }, rubrica.tolta ? 'Opinione, domanda e fonti' : 'Opinione, domanda e fonti. Le fonti restano nella caption']);
+      voci.push(['Manda solo questa slide', () => mandaUna(rubrica, pista, n), 'Per le storie o per farla vedere a qualcuno']);
+      menu(`Slide ${n + 1} di ${rubrica.card.length}`, voci);
     };
-    pista.addEventListener('scroll', aggiorna, { passive: true }); aggiorna();
-    barra.append(tasto, scegli, sposta, bollino);
-    const capo = el('button', '', 'Testi'); capo.ariaLabel = 'Correggi i testi di questa card';
-    capo.onclick = () => apriACapo(rubrica, pista, indice(), ed);
-    const mostra = (n) => { capo.hidden = !campiDi(rubrica.card[n]).length; };
-    pista.addEventListener('scroll', () => mostra(indice()), { passive: true }); mostra(0);
-    barra.append(capo);
-  }
-  // L'ultima slide (opinione, domanda e fonti) è facoltativa: Luca la toglie e la rimette.
-  if (scaricabile && (rubrica.tolta || rubrica.card.at(-1)?.tipo === 'chiusa')) {
-    const via = el('button', '', rubrica.tolta ? 'Rimetti ultima slide' : 'Togli ultima slide');
-    const mostra = () => { via.hidden = indice() !== rubrica.card.length - 1; };
-    pista.addEventListener('scroll', mostra, { passive: true }); mostra();
-    if (rubrica.card.length === 1) via.hidden = false;
-    via.onclick = () => {
-      if (rubrica.tolta) { rubrica.card.push(rubrica.tolta); delete rubrica.tolta; } else rubrica.tolta = rubrica.card.pop();
-      try { if (rubrica.tolta) localStorage.setItem(chiaveVia(ed, rubrica), '1'); else localStorage.removeItem(chiaveVia(ed, rubrica)); } catch { /* senza memoria vale fino alla chiusura */ }
-      p.rifai();
-    };
-    barra.append(via);
-  }
-  const som = el('button', '', 'Sommario'); som.onclick = () => vai(pagine[1]); barra.append(som);
-  if (scaricabile) { const s = el('button', 'forte', 'Scarica'); s.onclick = () => apriFoglio(rubrica, pista, ed); barra.append(s); }
-  p.append(pista, barra); if (modo) p.append(modo); p.barra = barra; return p;
+    bPubblica.onclick = () => apriFoglio(rubrica, pista, ed, vaiA);
+    barra.append(bFoto, bTesti, bSlide, bPubblica, scegli); p.append(testata, pista, punti, barra, modo);
+  } else p.append(testata, pista, barra);
+  pista.addEventListener('scroll', aggiorna, { passive: true }); aggiorna();
+  p.barra = barra; return p;
 }
+// Messaggio breve in fondo allo schermo.
+function avvisa(t) { const a = $('#avviso'); a.textContent = t; a.hidden = false; clearTimeout(avvisa.fine); avvisa.fine = setTimeout(() => { a.hidden = true; }, 5000); }
 
 // ---- Le foto messe da Luca restano sul telefono (IndexedDB) per 60 giorni ----
 async function archivio(modo, fai) {
@@ -430,17 +472,17 @@ async function ripristinaFoto(ed) {
     if (!k || !CON_FOTO.includes(card.tipo)) continue;
     const v = await archivio('readonly', (s) => s.get(k)), img = new Image();
     img.src = URL.createObjectURL(v instanceof Blob ? v : v.blob);
-    try { await img.decode(); card.foto = { img, credito: v.credito || '' }; } catch { /* resta la foto dell'edizione */ }
+    try { await img.decode(); card.foto = { img, credito: v.credito || '', mia: true }; } catch { /* resta la foto dell'edizione */ }
   }
 }
 
-// Chi ha fatto la foto: si scrive quando la si carica e finisce sulla card.
-const chiediCredito = () => new Promise((ok) => {
-  const d = $('#credito'), t = $('#testo-credito'); t.value = '';
-  const fine = (v) => { d.close(); ok(v); };
+// Chi ha fatto la foto: si scrive quando la si carica e finisce sulla card. Si può saltare (null se si chiude).
+const chiediCredito = (iniziale = '') => new Promise((ok) => {
+  const d = $('#credito'), t = $('#testo-credito'); t.value = iniziale;
+  const fine = (v) => { d.oncancel = null; d.close(); ok(v); };
   $('#salva-credito').onclick = () => fine(t.value.trim());
   $('#chiudi-credito').onclick = () => fine('');
-  d.oncancel = () => ok('');
+  d.oncancel = () => ok(null);
   d.showModal();
 });
 
@@ -468,31 +510,56 @@ const chiaveCapo = (ed, r, i) => `acapo:${ed.data}:${ed.numero}:${r.id}:${i}`;
 function correggi(card, nuovi) {
   for (const [k, v] of Object.entries(nuovi)) { if (pieno(v)) card[k] = v; else if (FACOLTATIVI[card.tipo]?.includes(k)) delete card[k]; }
 }
-function apriACapo(rubrica, pista, n, ed) {
-  const card = rubrica.card[n], box = $('#campi'); box.textContent = '';
-  for (const k of campiDi(card)) {
-    const l = el('label', '', NOMI[k]), t = el('textarea'); t.value = inRighe(k, card[k]); t.dataset.campo = k;
-    t.rows = Math.min(6, Math.max(2, Math.ceil(t.value.length / 30), t.value.split('\n').length)); l.append(t); box.append(l);
-  }
-  const ridisegna = () => { pista.children[n].firstChild.replaceWith(disegna(card, rubrica, n, rubrica.card.length, ed)); collega(pista.children[n], card); $('#acapo').close(); };
-  $('#salva-capo').onclick = () => {
-    let nuovi = {};
-    try { nuovi = JSON.parse(localStorage.getItem(chiaveCapo(ed, rubrica, n)) || '{}'); } catch { /* si riparte da zero */ }
+// Editor: la card in alto si aggiorna mentre si scrive; "Annulla" non cambia nulla.
+function apriTesti(rubrica, n, ed, finito) {
+  const d = $('#acapo'), card = rubrica.card[n], box = $('#campi'), prova = $('#prova'), chiave = chiaveCapo(ed, rubrica, n);
+  let daCapo = false, inAttesa = false, ultimo = null;
+  const calcola = () => {
+    const dest = { ...card }; let nuovi = {};
+    if (daCapo) for (const k of CAMPI[card.tipo]) { if (card.originale[k] === undefined) delete dest[k]; else dest[k] = structuredClone(card.originale[k]); }
+    else try { nuovi = JSON.parse(leggi(chiave) || '{}'); } catch { /* si riparte da zero */ }
     for (const t of box.querySelectorAll('textarea')) {
-      const k = t.dataset.campo, v = daRighe(k, t.value, card[k]);
-      if (JSON.stringify(v) === JSON.stringify(card[k] ?? '')) continue; // non toccato
+      const k = t.dataset.campo, v = daRighe(k, t.value, dest[k]);
+      if (JSON.stringify(v) === JSON.stringify(dest[k] ?? '')) continue; // non toccato
       if (pieno(v) || FACOLTATIVI[card.tipo]?.includes(k)) nuovi[k] = v; // un campo obbligatorio svuotato resta com'era
     }
-    correggi(card, nuovi);
-    try { localStorage.setItem(chiaveCapo(ed, rubrica, n), JSON.stringify(nuovi)); } catch { /* senza memoria vale fino alla chiusura */ }
-    ridisegna();
+    correggi(dest, nuovi); return { dest, nuovi };
   };
-  $('#ripristina-capo').onclick = () => {
-    for (const k of CAMPI[card.tipo] || []) { if (card.originale[k] === undefined) delete card[k]; else card[k] = structuredClone(card.originale[k]); }
-    try { localStorage.removeItem(chiaveCapo(ed, rubrica, n)); } catch { /* niente da togliere */ }
-    ridisegna();
+  const ridisegna = () => { prova.replaceChildren(disegna(calcola().dest, rubrica, n, rubrica.card.length, ed)); };
+  const conta = (t) => {
+    const k = t.dataset.campo, parole = t.value.replaceAll('**', '').split(/\s+/).filter(Boolean).length;
+    const troppo = k === 'testo' && (card.tipo === 'flash' ? parole > 30 && `${parole} parole, il massimo è 30` : t.value.length > 350 && `${t.value.length} caratteri, il massimo è 350`);
+    t.previousElementSibling.textContent = troppo || ''; };
+  const riempi = (da) => {
+    box.textContent = '';
+    for (const k of campiDi(da)) {
+      const l = el('label', '', NOMI[k]), t = el('textarea'); t.value = inRighe(k, da[k]); t.dataset.campo = k;
+      t.rows = Math.min(6, Math.max(2, Math.ceil(t.value.length / 30), t.value.split('\n').length));
+      t.oninput = () => { conta(t); if (inAttesa) return; inAttesa = true; requestAnimationFrame(() => { inAttesa = false; if (d.open) ridisegna(); }); };
+      t.onfocus = () => { ultimo = t; };
+      l.append(el('small', 'troppo'), t); box.append(l); conta(t);
+    }
+    ultimo = box.querySelector('textarea');
   };
-  $('#acapo').showModal();
+  riempi(card); ridisegna();
+  $('#grassetto').onclick = () => {
+    const t = ultimo, a = t.selectionStart, b = t.selectionEnd;
+    if (a === b) return avvisa('Seleziona prima le parole da mettere in grassetto.');
+    const pezzo = t.value.slice(a, b), nuovo = pezzo.startsWith('**') && pezzo.endsWith('**') && pezzo.length > 4 ? pezzo.slice(2, -2) : `**${pezzo}**`;
+    t.setRangeText(nuovo, a, b, 'select'); t.focus(); t.oninput();
+  };
+  $('#ripristina-capo').onclick = () => { daCapo = true; box.textContent = ''; riempi(calcola().dest); ridisegna(); };
+  $('#chiudi-capo').onclick = () => d.close();
+  $('#salva-capo').onclick = () => {
+    const { dest, nuovi } = calcola();
+    for (const k of CAMPI[card.tipo]) { if (dest[k] === undefined) delete card[k]; else card[k] = dest[k]; }
+    ricorda(chiave, Object.keys(nuovi).length ? JSON.stringify(nuovi) : null); d.close(); finito();
+  };
+  // Con la tastiera aperta il pannello occupa solo la parte di schermo che si vede.
+  const vv = window.visualViewport, misuraSchermo = () => { d.style.height = `${vv.height}px`; d.style.top = `${vv.offsetTop}px`; prova.scrollTop = card.tipo === 'piena' || card.tipo === 'flash' ? prova.scrollHeight : 0; };
+  d.showModal(); d.focus();
+  if (vv) { misuraSchermo(); vv.addEventListener('resize', misuraSchermo); vv.addEventListener('scroll', misuraSchermo); }
+  d.onclose = () => { vv?.removeEventListener('resize', misuraSchermo); vv?.removeEventListener('scroll', misuraSchermo); };
 }
 // Elenco delle correzioni fatte sul telefono, da incollare a Claude per il registro e per il file dell'edizione.
 async function correzioni(ed) {
@@ -506,47 +573,67 @@ async function correzioni(ed) {
       if (foto.includes(chiaveFoto(ed, r, i))) righe.push(`- ${r.id}, card ${i + 1}, foto sostituita, credito: ${card.foto?.credito || '(nessuno)'}`);
     }
     r.card.forEach((c, i) => { if (c.senzaEtichetta) righe.push(`- ${r.id}, card ${i + 1}, etichetta tolta`); });
+    if (leggi(chiavePubblicato(ed, r))) righe.push(`- ${r.id}, pubblicato su Instagram`);
     if (r.tolta) righe.push(`- ${r.id}, ultima slide tolta`);
     let c = null; try { c = localStorage.getItem(chiaveCaption(ed, r)); } catch { /* nessuna */ }
     if (c !== null) righe.push(`- ${r.id}, caption: ${JSON.stringify(c)}`);
   }
   return righe.length > 1 ? righe.join('\n') : '';
 }
-$('#chiudi-capo').onclick = () => $('#acapo').close();
 
-// ---- Scarica per Instagram ----
-const hashtagDi = (t) => t.match(/#[\p{L}\p{N}_]+/gu) || [];
+// ---- Pubblica su Instagram ----
+// #frigonews sta nella frase finale e non conta tra i 3 hashtag.
+const hashtagDi = (t) => (t.match(/#[\p{L}\p{N}_]+/gu) || []).filter((h) => h.toLowerCase() !== '#frigonews');
 const dici = (t) => { $('#stato').textContent = t; };
 
 async function salva(file) {
   const a = el('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click();
 }
+const inFile = (c, r, i) => new Promise((ok) => c.toBlob((b) => ok(new File([b], `frigo-${r.id}-${i + 1}.png`, { type: 'image/png' })), 'image/png'));
+async function mandaUna(rubrica, pista, n) {
+  const f = await inFile(pista.children[n].firstChild, rubrica, n);
+  if (!navigator.canShare?.({ files: [f] })) return salva(f);
+  navigator.share({ files: [f] }).catch((e) => { if (e.name !== 'AbortError') salva(f); });
+}
 const chiaveCaption = (ed, r) => `caption:${ed.data}:${ed.numero}:${r.id}`;
-async function apriFoglio(rubrica, pista, ed) {
-  const box = $('#immagini'); box.textContent = ''; dici('');
-  const file = await Promise.all([...pista.querySelectorAll('canvas')].map((c, i) =>
-    new Promise((ok) => c.toBlob((b) => ok(new File([b], `frigo-${rubrica.id}-${i + 1}.png`, { type: 'image/png' })), 'image/png'))));
+const chiavePubblicato = (ed, r) => `pubblicato:${ed.data}:${ed.numero}:${r.id}`;
+// Con più fonti si scrive "Fonti:".
+const captionDi = (r) => `${r.caption.replace(/^Fonte: (?=.*,)/m, 'Fonti: ')}\n\n${r.hashtag.slice(0, 3).map((h) => '#' + h.replace(/^#+/, '')).join(' ')}`;
+
+async function apriFoglio(rubrica, pista, ed, vaiA) {
+  const d = $('#foglio'), box = $('#immagini'), testo = $('#caption'), via = $('#condividi'), segna = $('#segna'), avvisi = $('#avvisi');
+  const canvas = [...pista.children].map((s) => s.firstChild);
+  box.textContent = ''; dici(''); via.disabled = true; via.textContent = 'Preparo le immagini…';
+  // La caption corretta da Luca resta salvata sul telefono.
+  testo.value = leggi(chiaveCaption(ed, rubrica)) ?? captionDi(rubrica);
+  const controlla = () => {
+    avvisi.textContent = '';
+    for (const i of senzaFoto(rubrica)) { const b = el('button', 'riga', `Manca la foto nella slide ${i + 1}`); b.append(el('small', '', 'Tocca per andarci')); b.onclick = () => { d.close(); vaiA(i); }; avvisi.append(b); }
+    if (!rubrica.card.some((c) => c.fonti?.length) && !/^Font[ei]:/m.test(testo.value)) avvisi.append(el('p', '', 'Non ci sono fonti: né in una slide né nella caption.'));
+    const n = hashtagDi(testo.value).length; if (n > 3) avvisi.append(el('p', '', `Ci sono ${n} hashtag oltre a #frigonews: il massimo è 3.`));
+  };
+  testo.oninput = () => { ricorda(chiaveCaption(ed, rubrica), testo.value); controlla(); }; controlla();
+  const pubblicato = () => { const si = leggi(chiavePubblicato(ed, rubrica)); segna.textContent = si ? 'Pubblicato. Tocca per annullare' : 'Segna come pubblicato'; return si; };
+  segna.onclick = () => { ricorda(chiavePubblicato(ed, rubrica), pubblicato() ? null : new Date().toISOString()); pubblicato(); aggiornaSommario(); }; pubblicato();
+  d.showModal(); d.scrollTop = 0;
+
+  const file = await Promise.all(canvas.map((c, i) => inFile(c, rubrica, i)));
   file.forEach((f, i) => {
     const fig = el('figure'), img = el('img'), b = el('button', '', `Salva ${i + 1}`);
-    img.src = pista.querySelectorAll('canvas')[i].toDataURL('image/png'); img.alt = `Card ${i + 1}`;
+    img.src = URL.createObjectURL(f); img.alt = `Slide ${i + 1}`;
     b.onclick = () => salva(f).then(() => dici(`Immagine ${i + 1}: richiesta inviata.`)).catch(() => dici('Salvataggio non riuscito. Tieni premuta l\'immagine per salvarla.'));
     fig.append(img, b); box.append(fig);
   });
-  const share = $('#condividi');
-  share.hidden = !navigator.canShare?.({ files: file });
-  share.onclick = () => navigator.share({ files: file }).catch((e) => { if (e.name !== 'AbortError') dici('Qui la condivisione non è disponibile: usa i tasti Salva.'); });
-  // La caption corretta da Luca resta salvata sul telefono.
-  let salvata = null; try { salvata = localStorage.getItem(chiaveCaption(ed, rubrica)); } catch { /* si usa quella dell'edizione */ }
-  $('#caption').value = salvata ?? `${rubrica.caption}\n\n${rubrica.hashtag.slice(0, 3).map((h) => '#' + h.replace(/^#+/, '')).join(' ')}`;
-  $('#caption').oninput = () => { try { localStorage.setItem(chiaveCaption(ed, rubrica), $('#caption').value); } catch { /* vale fino alla chiusura */ } };
-  $('#foglio').showModal();
+  const puo = navigator.canShare?.({ files: file });
+  via.disabled = false; via.textContent = puo ? 'Copia la caption e condividi' : 'Copia la caption';
+  via.onclick = () => {
+    // Prima la copia, poi la condivisione, nello stesso tocco: il telefono le permette solo così.
+    const copia = navigator.clipboard ? navigator.clipboard.writeText(testo.value) : Promise.reject(new Error('senza appunti'));
+    copia.then(() => dici('Caption copiata: incollala su Instagram.')).catch(() => { testo.select(); dici('Copia a mano il testo selezionato.'); });
+    if (puo) navigator.share({ files: file }).catch((e) => { if (e.name !== 'AbortError') dici('Qui la condivisione non è disponibile: usa i tasti Salva.'); });
+  };
 }
 $('#chiudi').onclick = () => $('#foglio').close();
-$('#copia').onclick = () => {
-  const n = hashtagDi($('#caption').value).length;
-  if (n > 3) return dici(`Ci sono ${n} hashtag: togline ${n - 3}.`);
-  navigator.clipboard.writeText($('#caption').value).then(() => dici('Caption copiata.')).catch(() => { $('#caption').select(); dici('Copia a mano il testo selezionato.'); });
-};
 addEventListener('keydown', (e) => {
   if (document.querySelector('dialog[open]')) return;
   const g = $('#giornale'), n = Math.round(g.scrollTop / g.clientHeight);
@@ -638,7 +725,6 @@ async function avvia() {
     try { if (localStorage.getItem(chiaveVia(ed, r)) && r.card.at(-1)?.tipo === 'chiusa') r.tolta = r.card.pop(); } catch { /* resta */ }
   }
   const giallo = (nome, tipo) => ({ id: tipo, nome, colore: '#ffbd59', card: [{ tipo }] });
-  const cover = paginaCarosello(giallo('Scorri in su ↑', 'cover'), ed, false);
   const sommario = el('section', 'pagina sommario');
   const testa = el('header'); testa.append(el('h2', '', 'Frigogames'), el('p', '', `${new Date(ed.data + 'T12:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })} · N. ${ed.numero}`));
   const griglia = el('div', 'griglia'); sommario.append(testa, griglia);
@@ -650,7 +736,8 @@ async function avvia() {
     testa.append(el('p', 'bozza', 'Dall’archivio'), b);
   } else if (avviso) testa.append(el('p', 'bozza', avviso));
   else cercaBozza(pubblicata, testa);
-  const apri = el('button', '', 'Archivio'); apri.onclick = apriArchivio; testa.append(apri);
+  const apri = el('button', '', 'Archivio'); apri.onclick = apriArchivio;
+  const info = el('button', '', 'Informazioni'); info.onclick = () => $('#info').showModal(); testa.append(apri, info);
   const rubriche = ed.rubriche.map((r) => paginaCarosello(r, ed, true));
   // Quando si toglie o si rimette una slide si rifà la pagina e si resta sull'ultima card.
   const monta = (i) => {
@@ -661,15 +748,21 @@ async function avvia() {
     };
   };
   rubriche.forEach((_, i) => monta(i));
-  ed.rubriche.forEach((r, i) => {
-    const prima = r.card[0], b = el('button', i ? 'riquadro' : 'riquadro grande');
-    b.style.setProperty('--c', r.colore);
-    const anteprima = prima.foto?.url || prima.foto?.img?.src;
-    if (anteprima) b.style.setProperty('--f', `url("${anteprima}")`);
-    b.style.setProperty('--t', scuroSu(r.colore) ? '#111' : '#fff');
-    b.append(el('small', '', testataDi(r)), el('span', '', prima.titolo || r.nome));
-    b.onclick = () => vai(rubriche[i]); griglia.append(b);
+  // In alto i caroselli consigliati con il perché, poi gli altri nell'ordine dell'edizione.
+  const scelti = ed.rubriche.filter((r) => r.consigliato), ordine = [...scelti, ...ed.rubriche.filter((r) => !r.consigliato)];
+  const riquadri = ordine.map((r, i) => {
+    const prima = r.card[0], b = el('button', scelti.length ? (i < scelti.length ? 'riquadro grande' : 'riquadro') : i ? 'riquadro' : 'riquadro grande');
+    b.style.setProperty('--c', r.colore); b.style.setProperty('--t', scuroSu(r.colore) ? '#111' : '#fff');
+    const stato = el('em'), titolo = el('span');
+    b.append(stato, el('small', '', testataDi(r)), titolo); if (r.consigliato) b.append(el('p', '', `Consigliato: ${r.consigliato}`));
+    b.onclick = () => vai(rubriche[ed.rubriche.indexOf(r)]); griglia.append(b);
+    return () => {
+      const s = statoDi(ed, r), anteprima = prima.foto?.img?.src || prima.foto?.url;
+      stato.textContent = s.testo; stato.className = s.tipo; titolo.textContent = (prima.titolo || r.nome).replaceAll('\n', ' ');
+      if (anteprima) b.style.setProperty('--f', `url("${anteprima}")`);
+    };
   });
+  aggiornaSommario = () => riquadri.forEach((f) => f()); aggiornaSommario();
   const fine = paginaCarosello(giallo('Fine', 'chiusura'), ed, false), copia = el('button', '', 'Copia correzioni');
   copia.onclick = async () => {
     const t = await correzioni(ed);
@@ -678,9 +771,15 @@ async function avvia() {
     navigator.clipboard.writeText(t).then(() => detto('Copiate')).catch(() => detto('Copia non riuscita'));
   };
   fine.barra.append(copia);
-  pagine = [cover, sommario, ...rubriche, fine];
+  pagine = [sommario, ...rubriche, fine];
   $('#giornale').replaceChildren(...pagine);
   const meta = ed.rubriche.findIndex((r) => r.id === new URLSearchParams(location.search).get('vai'));
   if (meta >= 0) rubriche[meta].scrollIntoView({ block: 'nearest' });
 }
+// Un tocco fuori dal foglio lo chiude. Non vale dove si perderebbe quello che si sta scrivendo.
+for (const d of document.querySelectorAll('dialog.basso')) d.addEventListener('click', (e) => {
+  const r = d.getBoundingClientRect(); if (e.target === d && (e.clientY < r.top || e.clientX < r.left || e.clientX > r.right || e.clientY > r.bottom)) d.close();
+});
+for (const b of document.querySelectorAll('[data-chiudi]')) b.onclick = () => b.closest('dialog').close();
+
 avvia().catch((e) => { console.error(e); $('#giornale').textContent = 'Non riesco ad aprire l\'edizione. Ricarica la pagina.'; });
