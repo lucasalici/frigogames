@@ -319,7 +319,10 @@ async function archivio(modo, fai) {
   const db = await new Promise((ok, no) => { const q = indexedDB.open('frigo-foto', 1); q.onupgradeneeded = () => q.result.createObjectStore('foto'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
   return new Promise((ok, no) => { const tx = db.transaction('foto', modo), r = fai(tx.objectStore('foto')); tx.oncomplete = () => { db.close(); ok(r.result); }; tx.onerror = tx.onabort = () => { db.close(); no(tx.error); }; });
 }
-const chiaveFoto = (ed, r, i) => `${ed.data}:${r.id}:${i}`;
+// Foto e "a capo" valgono solo per l'edizione su cui sono stati messi: la chiave ha data e numero.
+// Quelli salvati prima di questa regola (senza numero) appartengono all'edizione 1.
+const chiaveFoto = (ed, r, i) => `${ed.data}:${ed.numero}:${r.id}:${i}`;
+const vecchia = (ed, r, i) => (String(ed.numero) === '1' ? `${ed.data}:${r.id}:${i}` : null);
 // Si salva una copia ridotta: basta per una card 1080x1440 e pesa poco.
 function ridotta(img) {
   const k = Math.min(1, 2160 / Math.max(img.width, img.height)), c = document.createElement('canvas');
@@ -331,8 +334,9 @@ async function ripristinaFoto(ed) {
   const chiavi = await archivio('readonly', (s) => s.getAllKeys());
   for (const k of chiavi) if (!k.startsWith(ed.data + ':')) await archivio('readwrite', (s) => s.delete(k));
   for (const r of ed.rubriche) for (const [i, card] of r.card.entries()) {
-    if (!chiavi.includes(chiaveFoto(ed, r, i)) || !CON_FOTO.includes(card.tipo)) continue;
-    const v = await archivio('readonly', (s) => s.get(chiaveFoto(ed, r, i))), img = new Image();
+    const k = [chiaveFoto(ed, r, i), vecchia(ed, r, i)].find((x) => chiavi.includes(x));
+    if (!k || !CON_FOTO.includes(card.tipo)) continue;
+    const v = await archivio('readonly', (s) => s.get(k)), img = new Image();
     img.src = URL.createObjectURL(v instanceof Blob ? v : v.blob);
     try { await img.decode(); card.foto = { img, credito: v.credito || '' }; } catch { /* resta la foto dell'edizione */ }
   }
@@ -352,7 +356,7 @@ const chiediCredito = () => new Promise((ok) => {
 const CAMPI = { piena: ['titolo', 'sotto'], apertura: ['titolo', 'sotto'], scheda: ['titolo'], flash: ['titoletto', 'testo'], chiusa: ['posizione', 'domanda'] };
 const NOMI = { titolo: 'Titolo', sotto: 'Sottotitolo', titoletto: 'Titoletto', testo: 'Testo', posizione: 'La nostra', domanda: 'Domanda' };
 const campiDi = (card) => (CAMPI[card?.tipo] || []).filter((k) => card[k]);
-const chiaveCapo = (ed, r, i) => `acapo:${ed.data}:${r.id}:${i}`;
+const chiaveCapo = (ed, r, i) => `acapo:${ed.data}:${ed.numero}:${r.id}:${i}`;
 function apriACapo(rubrica, pista, n, ed) {
   const card = rubrica.card[n], box = $('#campi'); box.textContent = '';
   for (const k of campiDi(card)) {
@@ -443,7 +447,7 @@ async function avvia() {
   }
   try { await ripristinaFoto(ed); } catch { /* senza memoria restano le foto dell'edizione */ }
   for (const r of ed.rubriche) r.card.forEach((k, i) => {
-    try { Object.assign(k, JSON.parse(localStorage.getItem(chiaveCapo(ed, r, i)) || '{}')); } catch { /* niente da ripristinare */ }
+    try { Object.assign(k, JSON.parse(localStorage.getItem(chiaveCapo(ed, r, i)) || (vecchia(ed, r, i) && localStorage.getItem('acapo:' + vecchia(ed, r, i))) || '{}')); } catch { /* niente da ripristinare */ }
   });
   const giallo = (nome, tipo) => ({ id: tipo, nome, colore: '#ffbd59', card: [{ tipo }] });
   const cover = paginaCarosello(giallo('Scorri in su ↑', 'cover'), ed, false);
