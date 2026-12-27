@@ -1,4 +1,4 @@
-// Frigo Giornale: legge l'edizione (JSON) e disegna ogni card 1080x1440.
+// Frigogames: legge l'edizione (JSON) e disegna ogni card 1080x1440.
 // La card che vedi è la stessa immagine che scarichi.
 const W = 1080, H = 1440, M = 80;
 const $ = (s) => document.querySelector(s);
@@ -44,7 +44,7 @@ function disegna(card, rubrica, i, tot, ed) {
   const data = new Date(ed.data + 'T12:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
 
   if (card.tipo === 'cover') {
-    titolo(ctx, 'FRIGO', 280, 210, ink); titolo(ctx, 'GIORNALE', 500, 210, ink);
+    titolo(ctx, 'FRIGO', 280, 210, ink); titolo(ctx, 'GAMES', 500, 210, ink);
     blocco(ctx, data, { y: 660, size: 56, centro: true, colore: ink, grassetto: true });
     blocco(ctx, 'N. ' + ed.numero, { y: 750, size: 48, centro: true, colore: ink });
     ctx.drawImage(frigo, (W - 420) / 2, 860, 420, 420 * frigo.height / frigo.width);

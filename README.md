@@ -1,12 +1,12 @@
-[![Il frigo pieno di console accanto alla scritta Frigo Giornale su fondo giallo](anteprima.png)](https://lucasalici.github.io/frigogames/)
+[![Il frigo pieno di console accanto alla scritta Frigogames su fondo giallo](anteprima.png)](https://lucasalici.github.io/frigogames/)
 
-# Frigo Giornale
+# Frigogames
 
 ### Retrogaming e videogiochi indie, un numero al giorno
 
 Il quotidiano di Frigogames, da sfogliare a caroselli sul telefono: in verticale si cambia rubrica, di lato si legge. È una beta in costruzione, e l'edizione online per ora è di prova.
 
-**[Apri il Frigo Giornale](https://lucasalici.github.io/frigogames/)**
+**[Apri il Frigogames](https://lucasalici.github.io/frigogames/)**
 
 ## Cosa fa
 
