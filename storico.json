@@ -5,7 +5,8 @@
       "stato": "pubblicata",
       "rubriche": [
         "Made in Italy",
-        "Ma che roba era?"
+        "Ma che roba era?",
+        "Un gioco, una storia"
       ],
       "argomenti": [
         "GoldenEye 007, documenti di sviluppo",
@@ -14,13 +15,22 @@
         "Roblox, accordo con il Texas",
         "Uscite 28 dic - 3 gen",
         "Games in Italy e censimento IIDEA",
-        "Virtual Boy"
+        "Virtual Boy",
+        "Gaiapolis in Arcade Archives",
+        "Raccolta Raiden I, II, DX",
+        "Castlevania Rondo of Blood, edizione fisica cancellata",
+        "Chiusure PlayStation gennaio 2027",
+        "File di sviluppo Nintendo PlayStation",
+        "Kingdom Hearts IV nel 2027",
+        "Vimm's Lair, download infetti",
+        "Another World"
       ],
       "attacchi": [
         "luogo/dettaglio",
         "cifra",
         "persona",
-        "dato"
+        "dato",
+        "definizione con scarto"
       ]
     }
   ]
