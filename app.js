@@ -266,7 +266,7 @@ function disegna(card, rubrica, i, tot, ed) {
   }
 
   const parola = (card.tipo === 'piena' || card.tipo === 'flash') && etichettaDi(card, rubrica, i);
-  if (parola) riquadro(ctx, parola, 188);
+  if (parola && !card.senzaEtichetta) riquadro(ctx, parola, 188);
 
   if (i < tot - 1) freccia(ctx, '#ffffff');
   if (tot > 1) { // contatore di percorso
@@ -274,7 +274,7 @@ function disegna(card, rubrica, i, tot, ed) {
     ctx.fillStyle = card.tipo === 'piena' || card.tipo === 'flash' ? '#ffffff' : ink; ctx.fillText(`${i + 1}/${tot}`, W - M, 1368);
   }
   c.setAttribute('role', 'img');
-  c.setAttribute('aria-label', [etichettaDi(card, rubrica, i), card.titolo, card.titoletto, card.numero, senzaPrefisso(card.sotto), card.quando, card.dove, card.prezzo && `Prezzo: ${card.prezzo}`, card.italiano && `Italiano: ${card.italiano}`, senzaPrefisso(card.testo), card.chi, card.posizione, card.domanda, card.voci?.join('. ')].filter(Boolean).join('. ').replaceAll('**', '') || rubrica.nome);
+  c.setAttribute('aria-label', [!card.senzaEtichetta && etichettaDi(card, rubrica, i), card.titolo, card.titoletto, card.numero, senzaPrefisso(card.sotto), card.quando, card.dove, card.prezzo && `Prezzo: ${card.prezzo}`, card.italiano && `Italiano: ${card.italiano}`, senzaPrefisso(card.testo), card.chi, card.posizione, card.domanda, card.voci?.join('. ')].filter(Boolean).join('. ').replaceAll('**', '') || rubrica.nome);
   return c;
 }
 
@@ -298,7 +298,7 @@ function paginaCarosello(rubrica, ed, scaricabile) {
     collega(s, card); });
   const barra = el('div', 'barra'), conta = el('span', 'conta', `1/${rubrica.card.length}`);
   let modo = null;
-  const indice = () => Math.round(pista.scrollLeft / pista.clientWidth);
+  const indice = () => Math.round(pista.scrollLeft / pista.clientWidth) || 0; // prima di essere in pagina la larghezza è 0
   const nome = testata.textContent, data = () => { testata.textContent = nome + quando(rubrica.card[indice()]?.data_fatto || rubrica.data_fatto); };
   testata.textContent = nome + quando(rubrica.card[0]?.data_fatto || rubrica.data_fatto);
   pista.addEventListener('scroll', data, { passive: true });
@@ -363,9 +363,20 @@ function paginaCarosello(rubrica, ed, scaricabile) {
       presto();
     });
     for (const t of ['pointerup', 'pointercancel']) pista.addEventListener(t, () => { da = null; });
-    const aggiorna = () => { const c = rubrica.card[indice()], si = CON_FOTO.includes(c?.tipo); tasto.hidden = !si; sposta.hidden = !(si && c.foto?.img); };
+    // L'etichetta si toglie e si rimette card per card: la scelta resta sul telefono.
+    const bollino = el('button');
+    const aggiorna = () => {
+      const n = indice(), c = rubrica.card[n], si = CON_FOTO.includes(c?.tipo); tasto.hidden = !si; sposta.hidden = !(si && c.foto?.img);
+      bollino.hidden = !((c?.tipo === 'piena' || c?.tipo === 'flash') && etichettaDi(c, rubrica, n));
+      bollino.textContent = c?.senzaEtichetta ? 'Rimetti etichetta' : 'Togli etichetta';
+    };
+    bollino.onclick = () => {
+      const n = indice(), c = rubrica.card[n]; c.senzaEtichetta = !c.senzaEtichetta;
+      try { if (c.senzaEtichetta) localStorage.setItem(chiaveEtichetta(ed, rubrica, n), '1'); else localStorage.removeItem(chiaveEtichetta(ed, rubrica, n)); } catch { /* senza memoria vale fino alla chiusura */ }
+      pista.children[n].firstChild.replaceWith(disegna(c, rubrica, n, rubrica.card.length, ed)); aggiorna();
+    };
     pista.addEventListener('scroll', aggiorna, { passive: true }); aggiorna();
-    barra.append(tasto, scegli, sposta);
+    barra.append(tasto, scegli, sposta, bollino);
     const capo = el('button', '', 'Testi'); capo.ariaLabel = 'Correggi i testi di questa card';
     capo.onclick = () => apriACapo(rubrica, pista, indice(), ed);
     const mostra = (n) => { capo.hidden = !campiDi(rubrica.card[n]).length; };
@@ -399,6 +410,7 @@ async function archivio(modo, fai) {
 // Quelli salvati prima di questa regola (senza numero) appartengono all'edizione 1.
 const chiaveFoto = (ed, r, i) => `${ed.data}:${ed.numero}:${r.id}:${i}`;
 const chiaveVia = (ed, r) => `senza:${ed.data}:${ed.numero}:${r.id}`;
+const chiaveEtichetta = (ed, r, i) => `noetichetta:${ed.data}:${ed.numero}:${r.id}:${i}`;
 const chiavePosto = (ed, r, i) => `posto:${ed.data}:${ed.numero}:${r.id}:${i}`;
 const vecchia = (ed, r, i) => (String(ed.numero) === '1' ? `${ed.data}:${r.id}:${i}` : null);
 // Si salva una copia ridotta: basta per una card 1080x1440 e pesa poco.
@@ -493,6 +505,7 @@ async function correzioni(ed) {
       for (const [k, v] of Object.entries(t)) righe.push(`- ${r.id}, card ${i + 1}, ${k}: ${pieno(v) ? JSON.stringify(v) : '(tolto)'}`);
       if (foto.includes(chiaveFoto(ed, r, i))) righe.push(`- ${r.id}, card ${i + 1}, foto sostituita, credito: ${card.foto?.credito || '(nessuno)'}`);
     }
+    r.card.forEach((c, i) => { if (c.senzaEtichetta) righe.push(`- ${r.id}, card ${i + 1}, etichetta tolta`); });
     if (r.tolta) righe.push(`- ${r.id}, ultima slide tolta`);
     let c = null; try { c = localStorage.getItem(chiaveCaption(ed, r)); } catch { /* nessuna */ }
     if (c !== null) righe.push(`- ${r.id}, caption: ${JSON.stringify(c)}`);
@@ -621,6 +634,7 @@ async function avvia() {
     try { correggi(k, JSON.parse(localStorage.getItem(chiaveCapo(ed, r, i)) || (vecchia(ed, r, i) && localStorage.getItem('acapo:' + vecchia(ed, r, i))) || '{}')); } catch { /* niente da ripristinare */ }
   });
   for (const r of ed.rubriche) {
+    r.card.forEach((k, i) => { try { if (localStorage.getItem(chiaveEtichetta(ed, r, i))) k.senzaEtichetta = true; } catch { /* resta */ } });
     try { if (localStorage.getItem(chiaveVia(ed, r)) && r.card.at(-1)?.tipo === 'chiusa') r.tolta = r.card.pop(); } catch { /* resta */ }
   }
   const giallo = (nome, tipo) => ({ id: tipo, nome, colore: '#ffbd59', card: [{ tipo }] });
