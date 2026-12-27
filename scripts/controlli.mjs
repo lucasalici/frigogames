@@ -42,14 +42,16 @@ if (ed.data >= '2026-12-28') {
 }
 // Notizie recenti (richiesta di Luca): ogni notizia dice quando è successo il fatto.
 if (ed.data >= '2026-12-28') {
-  const controlla = (dove, data) => {
+  // Prima pagina e Frigo News: 3 giorni. Made in Italy: un mese. Retrogaming ("retro": true): nessun limite.
+  const controlla = (dove, data, limite = 3, retro = false) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(data || '')) return errori.push(`${dove}: manca data_fatto (AAAA-MM-GG)`);
     const giorni = Math.round((Date.parse(ed.data) - Date.parse(data)) / 864e5);
-    if (!(giorni >= 0 && giorni <= 3)) errori.push(`${dove}: fatto del ${data}, fuori dal limite di 3 giorni`);
+    if (!(giorni >= 0 && (retro || giorni <= limite))) errori.push(`${dove}: fatto del ${data}, fuori dal limite di ${limite} giorni`);
   };
   for (const r of ed.rubriche) {
-    if (r.id.startsWith('news')) controlla(r.id, r.data_fatto);
-    if (r.id === 'prima' || r.nome === 'Prima pagina') r.card.forEach((c, i) => { if (c.tipo === 'piena') controlla(`${r.id} card ${i + 1}`, c.data_fatto); });
+    if (r.id.startsWith('news')) controlla(r.id, r.data_fatto, 3, r.retro);
+    if (r.nome === 'Made in Italy') controlla(r.id, r.data_fatto, 31);
+    if (r.id === 'prima' || r.nome === 'Prima pagina') r.card.forEach((c, i) => { if (c.tipo === 'piena') controlla(`${r.id} card ${i + 1}`, c.data_fatto, 3, c.retro); });
   }
 }
 console.log(errori.join('\n') || 'Controlli superati');
