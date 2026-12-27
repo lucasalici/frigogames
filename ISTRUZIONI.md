@@ -66,6 +66,18 @@ Nel riepilogo ricorda a Luca che le sue foto restano sul telefono per 60 giorni:
 - Rubriche diverse dalle notizie (modello approfondimento): `apertura`, card `testo` con titoletto di 3-5 parole e al massimo 70 parole, `chiusa`. Il contatore lo mette l’app.
 - `testata`: "FRIGO NEWS" per le notizie, "DAL FRIGO" per le sue sotto-rubriche (verde #5b8a72), altrimenti il nome della rubrica.
 
+## I quattro trigger delle Frigo News (decisione di Luca, 27 dicembre)
+Valgono per la copertina (`titolo` e `sotto`) delle tre Frigo News. La Prima pagina e Dal Frigo seguono le loro regole.
+1. Angolo italiano: c’è di mezzo una persona, un team o un’azienda italiana.
+2. Protesta o movimento della community. Un singolo commento non basta: servono segnali verificati, con dove e quando.
+3. Nome d’autore forte: un director o uno sviluppatore con un seguito.
+4. Numero concreto e grande, solo se sorprende davvero.
+- Ogni Frigo News ne usa uno. Un tema caldo di tecnologia può rinforzarlo, da solo non basta.
+- A parità di peso, preferisci le notizie che hanno un trigger.
+- Niente fotocopie: cambia trigger e tipo di attacco rispetto alle due Frigo News precedenti (vedi `storico.json`).
+- Se una notizia che conta non ne ha nessuno, usa l’attacco migliore e scrivilo nel registro. Non forzarlo e non inventare l’aggancio.
+- Nel registro indica il trigger di ogni Frigo News. In `storico.json` mettilo in `attacchi`, con il nome qui sopra.
+
 ## Modello dei caroselli (benchmark del 27 dicembre)
 Notizia singola, modello flash, 6 slide (da 5 a 7):
 1. `piena`: copertina, `titolo` + `sotto` in 16 parole al massimo, con un numero o un contrasto.
