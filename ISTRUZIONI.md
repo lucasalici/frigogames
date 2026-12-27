@@ -105,5 +105,5 @@ Registra rubriche, fonti e card scartate in `registri/AAAA-MM-GG.md`.
 Nel registro aggiungi due sezioni: “Foto” (per ogni card file, credito con licenza e pagina di origine, presi dal JSON dopo il download) e “Correzioni di Luca” (card corrette o scartate dopo la bozza e perché).
 Aggiungi una riga a `registri/lavoro.csv`: `data`, `esito` (riuscita o fallita), `card_scartate` in verifica. `minuti_luca` e `card_corrette` si compilano solo con quello che dice Luca: se non lo dice, restano vuoti.
 Se la generazione fallisce, scrivi comunque la riga con esito “fallita” sul ramo di bozza.
-In modalità "bozza" l'edizione va su un ramo `bozza-AAAA-MM-GG` e aspetta l'ok di Luca prima di passare su `main`.
+In modalità "bozza" l'edizione va su un ramo `bozza-AAAA-MM-GG` e aspetta l'ok di Luca prima di passare su `main`. Luca la vede nell'app con il tasto “Apri la bozza di oggi” del sommario (indirizzo `?bozza=AAAA-MM-GG`): l'app la legge dal ramo, senza pubblicarla.
 Se la generazione fallisce, lascia online l'edizione precedente. Mai card vuote.

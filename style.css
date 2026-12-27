@@ -22,7 +22,7 @@ dialog header{display:flex;justify-content:space-between;align-items:center}
 #immagini{display:flex;gap:8px;overflow-x:auto;margin:12px 0}
 #immagini figure{margin:0;flex:0 0 45%;text-align:center}
 #immagini img{width:100%;border-radius:8px;display:block;margin-bottom:6px}
-textarea{width:100%;font:16px Poppins,system-ui,sans-serif;border-radius:8px;padding:8px;margin:4px 0 8px}
+textarea,.campo{width:100%;border:1px solid #8a8a8a;font:16px Poppins,system-ui,sans-serif;border-radius:8px;padding:8px;margin:4px 0 8px}
 .nota{margin:8px 0;overflow-wrap:anywhere}
 .attesa{text-align:center;padding-top:40vh}
 
@@ -34,6 +34,8 @@ textarea{width:100%;font:16px Poppins,system-ui,sans-serif;border-radius:8px;pad
 .sommario header{text-align:center;flex:none}
 .sommario h2{font:400 34px Knewave,cursive;margin:0;color:#ffbd59}
 .sommario p{margin:0}
+.sommario header button{margin-top:6px}
+.sommario .bozza{color:#ffbd59;font-weight:700}
 .griglia{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.4fr repeat(3,1fr);gap:8px;width:100%;max-width:520px;margin:0 auto}
 .riquadro{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:4px;min-height:0;overflow:hidden;text-align:left;border-radius:14px;padding:10px;border-bottom:6px solid var(--c);background:linear-gradient(#0000 10%,#000d),var(--f,none) center/cover,#35312b;text-shadow:0 1px 3px #000}
 .riquadro.grande{grid-column:1/-1}

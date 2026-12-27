@@ -50,6 +50,12 @@
   <div id="campi"></div>
   <button id="salva-capo" class="forte">Applica</button>
 </dialog>
+<dialog id="credito" aria-label="Credito della foto">
+  <header><b>Credito della foto</b><button id="chiudi-credito">Senza credito</button></header>
+  <p class="nota">Autore e licenza, come devono apparire sulla card. Esempio: Nintendo, press kit.</p>
+  <input id="testo-credito" class="campo" maxlength="60" aria-label="Credito della foto">
+  <button id="salva-credito" class="forte">Applica</button>
+</dialog>
 <script src="app.js"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>

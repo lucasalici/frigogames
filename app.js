@@ -259,7 +259,7 @@ const vai = (nodo) => nodo.scrollIntoView({ behavior: 'smooth', block: 'nearest'
 let pagine = [];
 
 function paginaCarosello(rubrica, ed, scaricabile) {
-  const p = el('section', 'pagina'); p.append(el('div', 'testata', rubrica.nome));
+  const p = el('section', 'pagina'); p.append(el('div', 'testata', (base ? 'Bozza · ' : '') + rubrica.nome));
   const pista = el('div', 'pista');
   rubrica.card.forEach((card, i) => { const s = el('div', 'slide'); s.append(disegna(card, rubrica, i, rubrica.card.length, ed)); pista.append(s);
     if ((card.tipo === 'fonti' || card.tipo === 'chiusa') && card.fonti.length) {
@@ -293,10 +293,11 @@ function paginaCarosello(rubrica, ed, scaricabile) {
       if (!file || !CON_FOTO.includes(card.tipo)) return;
       const img = new Image(); img.src = URL.createObjectURL(file);
       try { await img.decode(); } catch { return alert('Non riesco ad aprire questa foto. Prova con un JPG o PNG.'); }
-      card.foto = { img };
-      pista.children[n].firstChild.replaceWith(disegna(card, rubrica, n, rubrica.card.length, ed));
       scegli.value = '';
-      try { const copia = await ridotta(img); await archivio('readwrite', (s) => s.put(copia, chiaveFoto(ed, rubrica, n))); }
+      const credito = await chiediCredito();
+      card.foto = { img, credito };
+      pista.children[n].firstChild.replaceWith(disegna(card, rubrica, n, rubrica.card.length, ed));
+      try { const blob = await ridotta(img); await archivio('readwrite', (s) => s.put({ blob, credito }, chiaveFoto(ed, rubrica, n))); }
       catch { alert('La foto è nella card ma non sono riuscito a salvarla: scarica prima di chiudere.'); }
     };
     const aggiorna = () => { tasto.hidden = !CON_FOTO.includes(rubrica.card[indice()]?.tipo); };
@@ -331,11 +332,21 @@ async function ripristinaFoto(ed) {
   for (const k of chiavi) if (!k.startsWith(ed.data + ':')) await archivio('readwrite', (s) => s.delete(k));
   for (const r of ed.rubriche) for (const [i, card] of r.card.entries()) {
     if (!chiavi.includes(chiaveFoto(ed, r, i)) || !CON_FOTO.includes(card.tipo)) continue;
-    const blob = await archivio('readonly', (s) => s.get(chiaveFoto(ed, r, i))), img = new Image();
-    img.src = URL.createObjectURL(blob);
-    try { await img.decode(); card.foto = { img }; } catch { /* resta la foto dell'edizione */ }
+    const v = await archivio('readonly', (s) => s.get(chiaveFoto(ed, r, i))), img = new Image();
+    img.src = URL.createObjectURL(v instanceof Blob ? v : v.blob);
+    try { await img.decode(); card.foto = { img, credito: v.credito || '' }; } catch { /* resta la foto dell'edizione */ }
   }
 }
+
+// Chi ha fatto la foto: si scrive quando la si carica e finisce sulla card.
+const chiediCredito = () => new Promise((ok) => {
+  const d = $('#credito'), t = $('#testo-credito'); t.value = '';
+  const fine = (v) => { d.close(); ok(v); };
+  $('#salva-credito').onclick = () => fine(t.value.trim());
+  $('#chiudi-credito').onclick = () => fine('');
+  d.oncancel = () => ok('');
+  d.showModal();
+});
 
 // ---- A capo a mano: Luca spezza le righe dei titoli dal telefono ----
 const CAMPI = { piena: ['titolo', 'sotto'], apertura: ['titolo', 'sotto'], scheda: ['titolo'], flash: ['titoletto', 'testo'], chiusa: ['posizione', 'domanda'] };
@@ -388,18 +399,42 @@ $('#copia').onclick = () => {
   navigator.clipboard.writeText($('#caption').value).then(() => dici('Caption copiata.')).catch(() => { $('#caption').select(); dici('Copia a mano il testo selezionato.'); });
 };
 addEventListener('keydown', (e) => {
-  if ($('#foglio').open || $('#acapo').open) return;
+  if ($('#foglio').open || $('#acapo').open || $('#credito').open) return;
   const g = $('#giornale'), n = Math.round(g.scrollTop / g.clientHeight);
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') pagine[n].sfoglia?.(e.key === 'ArrowRight' ? 1 : -1);
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const p = pagine[n + (e.key === 'ArrowDown' ? 1 : -1)]; if (p) vai(p); }
 });
 
+// ---- Anteprima della bozza: l'app la legge dal ramo bozza-AAAA-MM-GG senza pubblicarla ----
+const REPO = 'https://raw.githubusercontent.com/lucasalici/frigogames/';
+const oggi = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
+let base = '', avviso = '';
+async function leggiEdizione() {
+  const g = new URLSearchParams(location.search).get('bozza');
+  if (g && /^\d{4}-\d{2}-\d{2}$/.test(g)) {
+    try {
+      const r = await fetch(`${REPO}bozza-${g}/edizioni/${g}.json`, { cache: 'no-cache' });
+      if (r.ok) { const ed = await r.json(); base = `${REPO}bozza-${g}/`; return ed; }
+    } catch { /* si ripiega sull'edizione online */ }
+    avviso = 'Bozza non trovata: questa è l’edizione online.';
+  }
+  return (await fetch('edizioni/ultima.json', { cache: 'no-cache' })).json();
+}
+async function cercaBozza(pubblicata, dove) {
+  try {
+    const g = oggi(), r = await fetch(`${REPO}bozza-${g}/edizioni/${g}.json`, { cache: 'no-cache' });
+    if (!r.ok || JSON.stringify(await r.json()) === pubblicata) return;
+    const b = el('button', 'forte', 'Apri la bozza di oggi'); b.onclick = () => { location.search = '?bozza=' + g; }; dove.append(b);
+  } catch { /* senza rete o senza bozza non si mostra nulla */ }
+}
+
 async function avvia() {
-  const ed = await (await fetch('edizioni/ultima.json', { cache: 'no-cache' })).json();
+  const ed = await leggiEdizione(), pubblicata = JSON.stringify(ed);
   await Promise.all([document.fonts.load('80px Knewave'), document.fonts.load('400 40px Poppins'), document.fonts.load('700 40px Poppins')]);
   frigo = new Image(); frigo.src = 'img/frigo.png'; await frigo.decode();
   await Promise.all(ed.rubriche.flatMap((r) => r.card).filter((k) => k.foto?.file).map(async (k) => {
-    const img = new Image(); img.src = k.foto.file;
+    const img = new Image(); if (base) img.crossOrigin = 'anonymous'; // serve per poter scaricare la card
+    img.src = k.foto.url = base + k.foto.file;
     try { await img.decode(); k.foto.img = img; } catch { /* senza foto resta la card di solo testo */ }
   }));
   for (const r of ed.rubriche) {
@@ -415,11 +450,16 @@ async function avvia() {
   const sommario = el('section', 'pagina sommario');
   const testa = el('header'); testa.append(el('h2', '', 'Frigogames'), el('p', '', `${new Date(ed.data + 'T12:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })} · N. ${ed.numero}`));
   const griglia = el('div', 'griglia'); sommario.append(testa, griglia);
+  if (base) {
+    const b = el('button', 'forte', 'Torna all’edizione online'); b.onclick = () => { location.search = ''; };
+    testa.append(el('p', 'bozza', 'Bozza, non pubblicata'), b);
+  } else if (avviso) testa.append(el('p', 'bozza', avviso));
+  else cercaBozza(pubblicata, testa);
   const rubriche = ed.rubriche.map((r) => paginaCarosello(r, ed, true));
   ed.rubriche.forEach((r, i) => {
     const prima = r.card[0], b = el('button', i ? 'riquadro' : 'riquadro grande');
     b.style.setProperty('--c', r.colore);
-    const anteprima = prima.foto?.file || prima.foto?.img?.src;
+    const anteprima = prima.foto?.url || prima.foto?.img?.src;
     if (anteprima) b.style.setProperty('--f', `url("${anteprima}")`);
     b.style.setProperty('--t', scuroSu(r.colore) ? '#111' : '#fff');
     b.append(el('small', '', testataDi(r)), el('span', '', prima.titolo || r.nome));
