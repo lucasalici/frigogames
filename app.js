@@ -54,16 +54,20 @@ const GIALLO = '#ffbd59', VERDE = '#5b8a72', ROSSO = '#ea6358';
 const CON_FOTO = ['piena', 'flash', 'scheda', 'apertura', 'testo', 'lista', 'fonti'];
 const testataDi = (r) => r.testata || (r.id.startsWith('news') ? 'FRIGO NEWS' : r.nome.toUpperCase());
 
-// Foto ritagliata per riempire il riquadro, con il credito in basso.
+// Mette la foto nel riquadro. fx e fy (da 0 a 1) dicono quale parte resta in vista, zoom la ingrandisce:
+// li sceglie Luca con il tasto "Sposta". "intera": foto di prodotto, per intero su fondo bianco.
+function metti(ctx, f, x, y, w, h) {
+  const base = f.intera ? Math.min((w - 60) / f.img.width, (h - 60) / f.img.height) : Math.max(w / f.img.width, h / f.img.height);
+  const k = base * (f.zoom || 1), a = f.img.width * k, b = f.img.height * k;
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  if (f.intera) { ctx.fillStyle = '#fff'; ctx.fillRect(x, y, w, h); }
+  ctx.drawImage(f.img, x + (w - a) * (f.fx ?? 0.5), y + (h - b) * (f.fy ?? 0.5), a, b);
+  ctx.restore();
+  f.geo = { w, h, a, b }; // serve a "Sposta" per sapere quanto margine c'è
+}
+// Foto nel riquadro, con il credito in basso.
 function foto(ctx, f, x, y, w, h) {
-  if (f.intera) {
-    // Foto di prodotto: per intero su fondo bianco.
-    const k = Math.min((w - 60) / f.img.width, (h - 60) / f.img.height), a = f.img.width * k, b = f.img.height * k;
-    ctx.fillStyle = '#fff'; ctx.fillRect(x, y, w, h); ctx.drawImage(f.img, x + (w - a) / 2, y + (h - b) / 2, a, b);
-  } else {
-    const k = Math.max(w / f.img.width, h / f.img.height), sw = w / k, sh = h / k;
-    ctx.drawImage(f.img, (f.img.width - sw) / 2, (f.img.height - sh) / 2, sw, sh, x, y, w, h);
-  }
+  metti(ctx, f, x, y, w, h);
   if (!f.credito) return;
   ctx.font = '400 22px Poppins'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
   const tw = Math.min(ctx.measureText(f.credito).width, w - 24);
@@ -87,11 +91,8 @@ const attacco = (t) => t.includes('**') ? t : t.replace(/^(.+?[.?])(\s|$)/, '**$
 
 // Sfondo a tutta slide. "intera": le foto di prodotto restano per intero su fondo bianco.
 function sfondo(ctx, f) {
-  if (f?.intera) {
-    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
-    const k = Math.min((W - 60) / f.img.width, 680 / f.img.height), w = f.img.width * k, h = f.img.height * k;
-    ctx.drawImage(f.img, (W - w) / 2, 180 + (680 - h) / 2, w, h);
-  } else if (f) foto(ctx, { img: f.img }, 0, 0, W, H);
+  if (f?.intera) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); metti(ctx, f, 0, 150, W, 740); }
+  else if (f) metti(ctx, f, 0, 0, W, H);
 }
 function sfuma(ctx, y0, y1, a0, a1) {
   const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, `rgba(0,0,0,${a0})`); g.addColorStop(1, `rgba(0,0,0,${a1})`); ctx.fillStyle = g; ctx.fillRect(0, y0, W, y1 - y0);
@@ -255,6 +256,14 @@ function disegna(card, rubrica, i, tot, ed) {
   return c;
 }
 
+// I link delle fonti sotto la card: si rifanno quando Luca corregge le fonti.
+function collega(slide, card) {
+  slide.querySelector('nav')?.remove(); slide.classList.remove('con-link');
+  if (!(card.tipo === 'fonti' || card.tipo === 'chiusa') || !card.fonti?.length) return;
+  const nav = el('nav', 'link');
+  for (const f of card.fonti) { if (!f.url) continue; const a = el('a', '', f.nome); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; nav.append(a); }
+  slide.classList.add('con-link'); slide.append(nav);
+}
 const vai = (nodo) => nodo.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
 let pagine = [];
 
@@ -262,12 +271,9 @@ function paginaCarosello(rubrica, ed, scaricabile) {
   const p = el('section', 'pagina'); p.append(el('div', 'testata', (base ? 'Bozza · ' : '') + rubrica.nome));
   const pista = el('div', 'pista');
   rubrica.card.forEach((card, i) => { const s = el('div', 'slide'); s.append(disegna(card, rubrica, i, rubrica.card.length, ed)); pista.append(s);
-    if ((card.tipo === 'fonti' || card.tipo === 'chiusa') && card.fonti.length) {
-      const nav = el('nav', 'link');
-      for (const f of card.fonti) { const a = el('a', '', f.nome); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; nav.append(a); }
-      s.classList.add('con-link'); s.append(nav);
-    } });
+    collega(s, card); });
   const barra = el('div', 'barra'), conta = el('span', 'conta', `1/${rubrica.card.length}`);
+  let modo = null;
   const indice = () => Math.round(pista.scrollLeft / pista.clientWidth);
   // Con tocchi veloci si parte dalla card di destinazione, non da dove è arrivata l'animazione.
   let meta = null;
@@ -296,22 +302,52 @@ function paginaCarosello(rubrica, ed, scaricabile) {
       scegli.value = '';
       const credito = await chiediCredito();
       card.foto = { img, credito };
+      try { localStorage.removeItem(chiavePosto(ed, rubrica, n)); } catch { /* niente da togliere */ }
       pista.children[n].firstChild.replaceWith(disegna(card, rubrica, n, rubrica.card.length, ed));
+      aggiorna();
       try { const blob = await ridotta(img); await archivio('readwrite', (s) => s.put({ blob, credito }, chiaveFoto(ed, rubrica, n))); }
       catch { alert('La foto è nella card ma non sono riuscito a salvarla: scarica prima di chiudere.'); }
     };
-    const aggiorna = () => { tasto.hidden = !CON_FOTO.includes(rubrica.card[indice()]?.tipo); };
-    pista.addEventListener('scroll', aggiorna, { passive: true });
-    barra.append(tasto, scegli);
-    const capo = el('button', '', 'A capo');
+    // "Sposta": si trascina la foto dentro la card per scegliere cosa resta in vista; − e + per lo zoom.
+    const sposta = el('button', '', 'Sposta'); sposta.ariaLabel = 'Sposta la foto dentro la card';
+    const meno = el('button', '', '−'), piu = el('button', '', '+'), centra = el('button', '', 'Centra'), fatto = el('button', 'forte', 'Fatto');
+    meno.ariaLabel = 'Rimpicciolisci la foto'; piu.ariaLabel = 'Ingrandisci la foto';
+    modo = el('div', 'barra'); modo.hidden = true; modo.append(el('span', '', 'Trascina la foto'), meno, piu, centra, fatto);
+    const limita = (v, a, b) => Math.max(a, Math.min(b, v));
+    let attiva = null, da = null, inAttesa = false;
+    const ridisegna = () => pista.children[attiva].firstChild.replaceWith(disegna(rubrica.card[attiva], rubrica, attiva, rubrica.card.length, ed));
+    const presto = () => { if (inAttesa) return; inAttesa = true; requestAnimationFrame(() => { inAttesa = false; if (attiva !== null) ridisegna(); }); };
+    sposta.onclick = () => { attiva = indice(); barra.hidden = true; modo.hidden = false; pista.style.overflowX = 'hidden'; pista.style.touchAction = 'none'; pista.style.cursor = 'grab'; };
+    fatto.onclick = () => {
+      const f = rubrica.card[attiva].foto;
+      try { localStorage.setItem(chiavePosto(ed, rubrica, attiva), JSON.stringify({ fx: f.fx ?? 0.5, fy: f.fy ?? 0.5, zoom: f.zoom || 1 })); } catch { /* senza memoria vale fino alla chiusura */ }
+      attiva = null; da = null; barra.hidden = false; modo.hidden = true; pista.style.overflowX = ''; pista.style.touchAction = ''; pista.style.cursor = '';
+    };
+    const zoom = (d) => { const f = rubrica.card[attiva].foto; f.zoom = limita((f.zoom || 1) * d, 1, 4); ridisegna(); };
+    meno.onclick = () => zoom(1 / 1.15); piu.onclick = () => zoom(1.15);
+    centra.onclick = () => { Object.assign(rubrica.card[attiva].foto, { fx: 0.5, fy: 0.5, zoom: 1 }); ridisegna(); };
+    pista.addEventListener('pointerdown', (e) => { if (attiva === null || !pista.children[attiva].contains(e.target)) return; da = { x: e.clientX, y: e.clientY }; pista.setPointerCapture(e.pointerId); e.preventDefault(); });
+    pista.addEventListener('pointermove', (e) => {
+      if (attiva === null || !da) return;
+      const f = rubrica.card[attiva].foto, g = f.geo, s = W / pista.children[attiva].firstChild.getBoundingClientRect().width;
+      const dx = (e.clientX - da.x) * s, dy = (e.clientY - da.y) * s; da = { x: e.clientX, y: e.clientY };
+      if (Math.abs(g.w - g.a) > 1) f.fx = limita((f.fx ?? 0.5) + dx / (g.w - g.a), 0, 1);
+      if (Math.abs(g.h - g.b) > 1) f.fy = limita((f.fy ?? 0.5) + dy / (g.h - g.b), 0, 1);
+      presto();
+    });
+    for (const t of ['pointerup', 'pointercancel']) pista.addEventListener(t, () => { da = null; });
+    const aggiorna = () => { const c = rubrica.card[indice()], si = CON_FOTO.includes(c?.tipo); tasto.hidden = !si; sposta.hidden = !(si && c.foto?.img); };
+    pista.addEventListener('scroll', aggiorna, { passive: true }); aggiorna();
+    barra.append(tasto, scegli, sposta);
+    const capo = el('button', '', 'Testi'); capo.ariaLabel = 'Correggi i testi di questa card';
     capo.onclick = () => apriACapo(rubrica, pista, indice(), ed);
     const mostra = (n) => { capo.hidden = !campiDi(rubrica.card[n]).length; };
     pista.addEventListener('scroll', () => mostra(indice()), { passive: true }); mostra(0);
     barra.append(capo);
   }
   const som = el('button', '', 'Sommario'); som.onclick = () => vai(pagine[1]); barra.append(som);
-  if (scaricabile) { const s = el('button', 'forte', 'Scarica'); s.onclick = () => apriFoglio(rubrica, pista); barra.append(s); }
-  p.append(pista, barra); return p;
+  if (scaricabile) { const s = el('button', 'forte', 'Scarica'); s.onclick = () => apriFoglio(rubrica, pista, ed); barra.append(s); }
+  p.append(pista, barra); if (modo) p.append(modo); p.barra = barra; return p;
 }
 
 // ---- Le foto messe da Luca restano sul telefono (IndexedDB) fino all'edizione successiva ----
@@ -322,6 +358,7 @@ async function archivio(modo, fai) {
 // Foto e "a capo" valgono solo per l'edizione su cui sono stati messi: la chiave ha data e numero.
 // Quelli salvati prima di questa regola (senza numero) appartengono all'edizione 1.
 const chiaveFoto = (ed, r, i) => `${ed.data}:${ed.numero}:${r.id}:${i}`;
+const chiavePosto = (ed, r, i) => `posto:${ed.data}:${ed.numero}:${r.id}:${i}`;
 const vecchia = (ed, r, i) => (String(ed.numero) === '1' ? `${ed.data}:${r.id}:${i}` : null);
 // Si salva una copia ridotta: basta per una card 1080x1440 e pesa poco.
 function ridotta(img) {
@@ -352,24 +389,71 @@ const chiediCredito = () => new Promise((ok) => {
   d.showModal();
 });
 
-// ---- A capo a mano: Luca spezza le righe dei titoli dal telefono ----
-const CAMPI = { piena: ['titolo', 'sotto'], apertura: ['titolo', 'sotto'], scheda: ['titolo'], flash: ['titoletto', 'testo'], chiusa: ['posizione', 'domanda'] };
-const NOMI = { titolo: 'Titolo', sotto: 'Sottotitolo', titoletto: 'Titoletto', testo: 'Testo', posizione: 'La nostra', domanda: 'Domanda' };
-const campiDi = (card) => (CAMPI[card?.tipo] || []).filter((k) => card[k]);
+// ---- Testi: Luca corregge dal telefono ogni testo della card, a capo compresi ----
+const CAMPI = { piena: ['titolo', 'sotto'], apertura: ['titolo', 'sotto'], scheda: ['titolo', 'quando', 'dove', 'prezzo', 'italiano', 'testo'],
+  flash: ['titoletto', 'numero', 'testo', 'chi'], chiusa: ['posizione', 'domanda', 'fonti'], testo: ['titolo', 'numero', 'etichetta', 'testo', 'fatti'],
+  lista: ['titolo', 'voci'], domanda: ['testo'], fonti: ['fonti'] };
+// Campi che possono mancare: si aggiungono scrivendoli e si tolgono svuotandoli.
+const FACOLTATIVI = { flash: ['numero', 'chi'] };
+const NOMI = { titolo: 'Titolo', sotto: 'Sottotitolo', titoletto: 'Titoletto', testo: 'Testo', posizione: 'La nostra', domanda: 'Domanda',
+  quando: 'Quando', dove: 'Dove', prezzo: 'Prezzo', italiano: 'Italiano', numero: 'Numero grande', chi: 'Chi lo dice', etichetta: 'Etichetta',
+  fatti: 'Fatti (uno per riga)', voci: 'Voci (nome | quando, una per riga)', fonti: 'Fonti (nome | indirizzo, una per riga)' };
+const pieno = (v) => (Array.isArray(v) ? v.length > 0 : v != null && v !== '');
+const campiDi = (card) => (CAMPI[card?.tipo] || []).filter((k) => pieno(card[k]) || FACOLTATIVI[card.tipo]?.includes(k));
+const inRighe = (k, v) => (k === 'fatti' ? v.join('\n') : k === 'voci' ? v.map((p) => p.join(' | ')).join('\n') : k === 'fonti' ? v.map((f) => `${f.nome} | ${f.url}`).join('\n') : v || '');
+function daRighe(k, t, prima) {
+  const r = t.split('\n').map((x) => x.trim()).filter(Boolean), pezzi = (x) => x.split('|').map((y) => y.trim());
+  if (k === 'fatti') return r;
+  if (k === 'voci') return r.map((x) => { const [a, b = ''] = pezzi(x); return [a, b]; });
+  if (k === 'fonti') return r.map((x, n) => { const [nome, url] = pezzi(x); return { nome, url: url || prima?.find((f) => f.nome === nome)?.url || prima?.[n]?.url || '' }; });
+  return t.trim();
+}
 const chiaveCapo = (ed, r, i) => `acapo:${ed.data}:${ed.numero}:${r.id}:${i}`;
+// Applica alla card le correzioni salvate; un campo facoltativo svuotato sparisce.
+function correggi(card, nuovi) {
+  for (const [k, v] of Object.entries(nuovi)) { if (pieno(v)) card[k] = v; else if (FACOLTATIVI[card.tipo]?.includes(k)) delete card[k]; }
+}
 function apriACapo(rubrica, pista, n, ed) {
   const card = rubrica.card[n], box = $('#campi'); box.textContent = '';
   for (const k of campiDi(card)) {
-    const l = el('label', '', NOMI[k]), t = el('textarea'); t.rows = 3; t.value = card[k]; t.dataset.campo = k; l.append(t); box.append(l);
+    const l = el('label', '', NOMI[k]), t = el('textarea'); t.value = inRighe(k, card[k]); t.dataset.campo = k;
+    t.rows = Math.min(6, Math.max(2, Math.ceil(t.value.length / 30), t.value.split('\n').length)); l.append(t); box.append(l);
   }
+  const ridisegna = () => { pista.children[n].firstChild.replaceWith(disegna(card, rubrica, n, rubrica.card.length, ed)); collega(pista.children[n], card); $('#acapo').close(); };
   $('#salva-capo').onclick = () => {
-    const nuovi = {};
-    for (const t of box.querySelectorAll('textarea')) if (t.value.trim()) card[t.dataset.campo] = nuovi[t.dataset.campo] = t.value.trim();
+    let nuovi = {};
+    try { nuovi = JSON.parse(localStorage.getItem(chiaveCapo(ed, rubrica, n)) || '{}'); } catch { /* si riparte da zero */ }
+    for (const t of box.querySelectorAll('textarea')) {
+      const k = t.dataset.campo, v = daRighe(k, t.value, card[k]);
+      if (JSON.stringify(v) === JSON.stringify(card[k] ?? '')) continue; // non toccato
+      if (pieno(v) || FACOLTATIVI[card.tipo]?.includes(k)) nuovi[k] = v; // un campo obbligatorio svuotato resta com'era
+    }
+    correggi(card, nuovi);
     try { localStorage.setItem(chiaveCapo(ed, rubrica, n), JSON.stringify(nuovi)); } catch { /* senza memoria vale fino alla chiusura */ }
-    pista.children[n].firstChild.replaceWith(disegna(card, rubrica, n, rubrica.card.length, ed));
-    $('#acapo').close();
+    ridisegna();
+  };
+  $('#ripristina-capo').onclick = () => {
+    for (const k of CAMPI[card.tipo] || []) { if (card.originale[k] === undefined) delete card[k]; else card[k] = structuredClone(card.originale[k]); }
+    try { localStorage.removeItem(chiaveCapo(ed, rubrica, n)); } catch { /* niente da togliere */ }
+    ridisegna();
   };
   $('#acapo').showModal();
+}
+// Elenco delle correzioni fatte sul telefono, da incollare a Claude per il registro e per il file dell'edizione.
+async function correzioni(ed) {
+  const righe = [`Correzioni di Luca, Frigogames n. ${ed.numero} del ${ed.data}`];
+  let foto = [];
+  try { foto = await archivio('readonly', (s) => s.getAllKeys()); } catch { /* senza archivio si elencano solo i testi */ }
+  for (const r of ed.rubriche) {
+    for (const [i, card] of r.card.entries()) {
+      let t = {}; try { t = JSON.parse(localStorage.getItem(chiaveCapo(ed, r, i)) || '{}'); } catch { /* nessuna */ }
+      for (const [k, v] of Object.entries(t)) righe.push(`- ${r.id}, card ${i + 1}, ${k}: ${pieno(v) ? JSON.stringify(v) : '(tolto)'}`);
+      if (foto.includes(chiaveFoto(ed, r, i))) righe.push(`- ${r.id}, card ${i + 1}, foto sostituita, credito: ${card.foto?.credito || '(nessuno)'}`);
+    }
+    let c = null; try { c = localStorage.getItem(chiaveCaption(ed, r)); } catch { /* nessuna */ }
+    if (c !== null) righe.push(`- ${r.id}, caption: ${JSON.stringify(c)}`);
+  }
+  return righe.length > 1 ? righe.join('\n') : '';
 }
 $('#chiudi-capo').onclick = () => $('#acapo').close();
 
@@ -380,7 +464,8 @@ const dici = (t) => { $('#stato').textContent = t; };
 async function salva(file) {
   const a = el('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click();
 }
-async function apriFoglio(rubrica, pista) {
+const chiaveCaption = (ed, r) => `caption:${ed.data}:${ed.numero}:${r.id}`;
+async function apriFoglio(rubrica, pista, ed) {
   const box = $('#immagini'); box.textContent = ''; dici('');
   const file = await Promise.all([...pista.querySelectorAll('canvas')].map((c, i) =>
     new Promise((ok) => c.toBlob((b) => ok(new File([b], `frigo-${rubrica.id}-${i + 1}.png`, { type: 'image/png' })), 'image/png'))));
@@ -393,7 +478,10 @@ async function apriFoglio(rubrica, pista) {
   const share = $('#condividi');
   share.hidden = !navigator.canShare?.({ files: file });
   share.onclick = () => navigator.share({ files: file }).catch((e) => { if (e.name !== 'AbortError') dici('Qui la condivisione non è disponibile: usa i tasti Salva.'); });
-  $('#caption').value = `${rubrica.caption}\n\n${rubrica.hashtag.slice(0, 3).map((h) => '#' + h.replace(/^#+/, '')).join(' ')}`;
+  // La caption corretta da Luca resta salvata sul telefono.
+  let salvata = null; try { salvata = localStorage.getItem(chiaveCaption(ed, rubrica)); } catch { /* si usa quella dell'edizione */ }
+  $('#caption').value = salvata ?? `${rubrica.caption}\n\n${rubrica.hashtag.slice(0, 3).map((h) => '#' + h.replace(/^#+/, '')).join(' ')}`;
+  $('#caption').oninput = () => { try { localStorage.setItem(chiaveCaption(ed, rubrica), $('#caption').value); } catch { /* vale fino alla chiusura */ } };
   $('#foglio').showModal();
 }
 $('#chiudi').onclick = () => $('#foglio').close();
@@ -443,11 +531,14 @@ async function avvia() {
   }));
   for (const r of ed.rubriche) {
     let ultima = r.card.find((k) => k.foto?.img)?.foto;
-    for (const k of r.card) { if (k.foto?.img) ultima = k.foto; else if (ultima && CON_FOTO.includes(k.tipo)) k.foto = ultima; }
+    // Ogni card ha la sua copia, così spostare la foto in una non la sposta nelle altre.
+    for (const k of r.card) { if (k.foto?.img) ultima = k.foto; else if (ultima && CON_FOTO.includes(k.tipo)) k.foto = { ...ultima }; }
   }
   try { await ripristinaFoto(ed); } catch { /* senza memoria restano le foto dell'edizione */ }
   for (const r of ed.rubriche) r.card.forEach((k, i) => {
-    try { Object.assign(k, JSON.parse(localStorage.getItem(chiaveCapo(ed, r, i)) || (vecchia(ed, r, i) && localStorage.getItem('acapo:' + vecchia(ed, r, i))) || '{}')); } catch { /* niente da ripristinare */ }
+    if (k.foto) try { Object.assign(k.foto, JSON.parse(localStorage.getItem(chiavePosto(ed, r, i)) || '{}')); } catch { /* resta centrata */ }
+    k.originale = structuredClone(Object.fromEntries((CAMPI[k.tipo] || []).map((c) => [c, k[c]])));
+    try { correggi(k, JSON.parse(localStorage.getItem(chiaveCapo(ed, r, i)) || (vecchia(ed, r, i) && localStorage.getItem('acapo:' + vecchia(ed, r, i))) || '{}')); } catch { /* niente da ripristinare */ }
   });
   const giallo = (nome, tipo) => ({ id: tipo, nome, colore: '#ffbd59', card: [{ tipo }] });
   const cover = paginaCarosello(giallo('Scorri in su ↑', 'cover'), ed, false);
@@ -469,7 +560,15 @@ async function avvia() {
     b.append(el('small', '', testataDi(r)), el('span', '', prima.titolo || r.nome));
     b.onclick = () => vai(rubriche[i]); griglia.append(b);
   });
-  pagine = [cover, sommario, ...rubriche, paginaCarosello(giallo('Fine', 'chiusura'), ed, false)];
+  const fine = paginaCarosello(giallo('Fine', 'chiusura'), ed, false), copia = el('button', '', 'Copia correzioni');
+  copia.onclick = async () => {
+    const t = await correzioni(ed);
+    const detto = (x) => { copia.textContent = x; setTimeout(() => { copia.textContent = 'Copia correzioni'; }, 2500); };
+    if (!t) return detto('Nessuna correzione');
+    navigator.clipboard.writeText(t).then(() => detto('Copiate')).catch(() => detto('Copia non riuscita'));
+  };
+  fine.barra.append(copia);
+  pagine = [cover, sommario, ...rubriche, fine];
   $('#giornale').replaceChildren(...pagine);
 }
 avvia().catch((e) => { console.error(e); $('#giornale').textContent = 'Non riesco ad aprire l\'edizione. Ricarica la pagina.'; });

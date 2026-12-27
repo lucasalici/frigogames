@@ -2,6 +2,7 @@
 @font-face{font-family:Poppins;src:url(fonts/Poppins-Regular.ttf)}
 @font-face{font-family:Poppins;font-weight:700;src:url(fonts/Poppins-Bold.ttf)}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;height:100%;background:#1c1a17;color:#fff;font:16px/1.4 Poppins,system-ui,sans-serif}
 #giornale{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
 .pagina{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;padding:8px 0;min-width:0}
@@ -24,6 +25,8 @@ dialog header{display:flex;justify-content:space-between;align-items:center}
 #immagini img{width:100%;border-radius:8px;display:block;margin-bottom:6px}
 textarea,.campo{width:100%;border:1px solid #8a8a8a;font:16px Poppins,system-ui,sans-serif;border-radius:8px;padding:8px;margin:4px 0 8px}
 .nota{margin:8px 0;overflow-wrap:anywhere}
+#campi label{display:block;font-weight:700;font-size:14px}
+#campi textarea{font-weight:400}
 .attesa{text-align:center;padding-top:40vh}
 
 .conta{min-width:3ch;text-align:center}
