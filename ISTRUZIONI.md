@@ -2,9 +2,13 @@
 
 Leggi `config.json`, `storico.json` e l'ultima edizione in `edizioni/`.
 
+## Prodotto (decisione di Luca, 27 dicembre)
+- Il prodotto principale sono i caroselli Instagram su @frigogames. L’app è redazione e anteprima.
+- Su Instagram escono 1 o 2 caroselli al giorno e li sceglie Luca. Nel registro indica i 2 che proponi e perché, in una riga ciascuno.
+- Fino al 3 gennaio 2027 le regole non cambiano: si correggono solo gli errori.
+
 ## Rubriche
-- Fisse: Prima pagina (4 notizie molto fotografiche, una card `piena` ciascuna, poi le fonti), Frigo News (3 notizie, ognuna un carosello di 5-7 slide: vedi “Modello dei caroselli”), Box uscite (giochi della settimana con data e piattaforme).
-- A rotazione: 2 o 3 al giorno. Nessuna ricompare prima di 4 giorni, mai la stessa combinazione di due giorni fa.
+- Quali rubriche e in che ordine: vedi “Struttura di ogni edizione”.
 - Una volta a settimana proponi una rubrica nuova con un numero di prova. Entra solo con il sì di Luca.
 
 ## Scelta e verifica
@@ -98,5 +102,8 @@ Salva in `edizioni/AAAA-MM-GG.json` e copia lo stesso contenuto in `edizioni/ult
 Tipi di card: `piena` (titolo, sotto, foto), `scheda` (titolo, quando, dove, prezzo, italiano, testo, foto), `flash` (titoletto, numero o chi facoltativi, testo, foto), `chiusa` (posizione, domanda, fonti), `apertura` (titolo, sotto, foto), `testo` (titolo facoltativo, testo, oppure numero/etichetta/testo, oppure titolo/fatti, foto), `lista` (titolo, voci), `domanda` (testo), `fonti` (fonti[] con nome e url). `**così**` è grassetto.
 Aggiorna `storico.json` (rubriche, argomenti e tipi di attacco degli ultimi 14 giorni).
 Registra rubriche, fonti e card scartate in `registri/AAAA-MM-GG.md`.
+Nel registro aggiungi due sezioni: “Foto” (per ogni card file, credito con licenza e pagina di origine, presi dal JSON dopo il download) e “Correzioni di Luca” (card corrette o scartate dopo la bozza e perché).
+Aggiungi una riga a `registri/lavoro.csv`: `data`, `esito` (riuscita o fallita), `card_scartate` in verifica. `minuti_luca` e `card_corrette` si compilano solo con quello che dice Luca: se non lo dice, restano vuoti.
+Se la generazione fallisce, scrivi comunque la riga con esito “fallita” sul ramo di bozza.
 In modalità "bozza" l'edizione va su un ramo `bozza-AAAA-MM-GG` e aspetta l'ok di Luca prima di passare su `main`.
 Se la generazione fallisce, lascia online l'edizione precedente. Mai card vuote.
