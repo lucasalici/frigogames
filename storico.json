@@ -1,1 +1,27 @@
-{"giorni": []}
+{
+  "giorni": [
+    {
+      "data": "2026-12-27",
+      "stato": "bozza",
+      "rubriche": [
+        "Lettera dal Giappone",
+        "Made in Italy"
+      ],
+      "argomenti": [
+        "GoldenEye 007, documenti di sviluppo",
+        "Monster Hunter Rise via da Netflix",
+        "Nintendo sale al 70% di PUX",
+        "Roblox, accordo con il Texas",
+        "Uscite 28 dic - 3 gen",
+        "Autori giapponesi sul 2027 (Famitsu)",
+        "Games in Italy e censimento IIDEA"
+      ],
+      "attacchi": [
+        "luogo/dettaglio",
+        "cifra",
+        "persona",
+        "dato"
+      ]
+    }
+  ]
+}

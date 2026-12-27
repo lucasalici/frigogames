@@ -71,7 +71,7 @@ function disegna(card, rubrica, i, tot, ed) {
     ctx.drawImage(frigo, (W - 520) / 2, 690, 520, 520 * frigo.height / frigo.width);
   } else if (card.tipo === 'fonti') {
     titolo(ctx, 'FONTI', 190, 120, ink);
-    const elenco = card.fonti.length ? card.fonti.map((f) => f.nome).join(', ') : 'Edizione di prova: qui compariranno le testate usate, con i link nell\'app.';
+    const elenco = card.fonti.length ? card.fonti.map((f) => f.nome).join(', ') : 'Fonti non disponibili.';
     blocco(ctx, elenco, { y: 420, size: 56, altezza: 800, colore: ink });
   }
   ctx.fillStyle = ink; ctx.textBaseline = 'alphabetic'; ctx.font = '700 44px Poppins';
@@ -79,7 +79,7 @@ function disegna(card, rubrica, i, tot, ed) {
     ctx.textAlign = 'left'; ctx.fillText(`${i + 1}/${tot}`, M, H - 60);
     if (i < tot - 1) { ctx.textAlign = 'right'; ctx.fillText('→', W - M, H - 60); }
   }
-  ctx.textAlign = 'center'; ctx.font = '400 34px Poppins'; ctx.fillText('@frigogames · prova', W / 2, H - 60);
+  ctx.textAlign = 'center'; ctx.font = '400 34px Poppins'; ctx.fillText('@frigogames', W / 2, H - 60);
   c.setAttribute('role', 'img');
   c.setAttribute('aria-label', [card.titolo, card.testo, card.voci?.join('. ')].filter(Boolean).join('. ').replaceAll('**', '') || rubrica.nome);
   return c;
@@ -91,7 +91,12 @@ let pagine = [];
 function paginaCarosello(rubrica, ed, scaricabile) {
   const p = el('section', 'pagina'); p.append(el('div', 'testata', rubrica.nome));
   const pista = el('div', 'pista');
-  rubrica.card.forEach((card, i) => { const s = el('div', 'slide'); s.append(disegna(card, rubrica, i, rubrica.card.length, ed)); pista.append(s); });
+  rubrica.card.forEach((card, i) => { const s = el('div', 'slide'); s.append(disegna(card, rubrica, i, rubrica.card.length, ed)); pista.append(s);
+    if (card.tipo === 'fonti' && card.fonti.length) {
+      const nav = el('nav', 'link');
+      for (const f of card.fonti) { const a = el('a', '', f.nome); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; nav.append(a); }
+      s.classList.add('con-link'); s.append(nav);
+    } });
   const barra = el('div', 'barra');
   const indice = () => Math.round(pista.scrollLeft / pista.clientWidth);
   p.sfoglia = (d) => pista.scrollTo({ left: (indice() + d) * pista.clientWidth, behavior: 'smooth' });

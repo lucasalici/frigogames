@@ -1,6 +1,6 @@
 {
   "data": "2026-12-27",
-  "numero": "1 (prova)",
+  "numero": "1",
   "rubriche": [
     {
       "id": "prima",
@@ -8,29 +8,40 @@
       "colore": "#ea6358",
       "card": [
         {
-          "tipo": "foto",
-          "segnaposto": "Foto della notizia principale",
-          "testo": "**Titolo di prova.** Qui va la notizia principale del giorno, verificata su due fonti."
+          "tipo": "testo",
+          "titolo": "GoldenEye",
+          "testo": "**Confermato.** Dal Regno Unito è arrivato un pacco alla Video Game History Foundation. Dentro c'erano 73 pagine di appunti, fax e mappe sulla nascita di GoldenEye 007, il gioco di Rare per Nintendo 64. Le più vecchie risalgono al 1995."
         },
         {
           "tipo": "testo",
           "titolo": "Il fatto",
-          "testo": "Testo di prova: qui va il racconto della notizia principale, con date e nomi controllati sulle fonti."
+          "testo": "A spedirle, in forma anonima, un ex dipendente di Rare che le aveva portate a casa durante una pulizia in ufficio. Martin Hollis, il regista del gioco, ha riconosciuto la grafia del level designer Duncan Botwood. David Doak ha confermato. Botwood dice di non ricordarsele."
         },
         {
           "tipo": "testo",
           "titolo": "Perché conta",
-          "testo": "Testo di prova: il contesto per chi ha giocato i capitoli precedenti."
+          "testo": "Il modello era Virtua Cop, lo sparatutto da sala di Sega, tanto che in Rare temevano grane legali. Senza un pad del Nintendo 64, per provare usavano un controller del Saturn e un joystick. E Jack Wade resta fuori: l'attore Joe Don Baker non aveva ceduto la sua immagine."
         },
         {
           "tipo": "fonti",
-          "fonti": []
+          "fonti": [
+            {
+              "nome": "Video Game History Foundation",
+              "url": "https://gamehistory.org/goldeneye-007/"
+            },
+            {
+              "nome": "Kotaku",
+              "url": "https://kotaku.com/newly-uncovered-design-documents-reveal-that-goldeneye-007s-original-pitch-was-a-virtua-cop-knock-off-2001013703"
+            }
+          ]
         }
       ],
-      "caption": "Caption di prova per la prima pagina.",
+      "caption": "73 pagine spedite in anonimo raccontano i primi mesi di GoldenEye 007. In mezzo ci sono Virtua Cop e un pad del Saturn.",
       "hashtag": [
-        "frigogames",
-        "videogiochi"
+        "goldeneye007",
+        "nintendo64",
+        "retrogaming",
+        "frigogames"
       ]
     },
     {
@@ -39,32 +50,44 @@
       "colore": "#ffbd59",
       "card": [
         {
-          "tipo": "foto",
-          "segnaposto": "Foto da press kit, con credito",
-          "testo": "**Notizia di esempio 1.** Qui va il gancio della notizia, in due o tre righe."
+          "tipo": "testo",
+          "titolo": "Cinque settimane",
+          "testo": "**Confermato.** Monster Hunter Rise è arrivato su Netflix il 24 novembre. La pagina del gioco indica già l'ultimo giorno utile, martedì 29 dicembre."
         },
         {
           "tipo": "testo",
           "titolo": "Il fatto",
-          "testo": "Chi ha annunciato cosa, quando e per quali piattaforme. Nell'edizione vera questa card arriva da almeno due fonti."
+          "testo": "La versione per iOS e Android inclusa nell'abbonamento sta per essere tolta. In alcuni fusi orari la data indicata è il 30. Il gioco resta disponibile su Switch, PC, PlayStation e Xbox."
         },
         {
           "tipo": "testo",
           "titolo": "Perché conta",
-          "testo": "Che cosa cambia per chi gioca. Una o due frasi concrete."
+          "testo": "Chi lo stava giocando sul telefono ha due giorni. Un gioco compreso in un abbonamento resta finché lo decide il catalogo, anche quando è appena arrivato."
         },
         {
           "tipo": "fonti",
-          "fonti": []
+          "fonti": [
+            {
+              "nome": "RPG Site",
+              "url": "https://www.rpgsite.net/news/21999-monster-hunter-rise-netflix-delisting-date-mobile-iphone-android"
+            },
+            {
+              "nome": "Siliconera",
+              "url": "https://www.siliconera.com/monster-hunter-rise-mobile-leaving-netflix-games/"
+            },
+            {
+              "nome": "What's on Netflix",
+              "url": "https://www.whats-on-netflix.com/news/netflix-games/monster-hunter-rise-leaving-netflix-games-after-just-five-weeks-with-wwe-2k25-also-on-the-way-out/"
+            }
+          ]
         }
       ],
-      "caption": "Notizia di esempio 1 per provare la caption del Frigogames.",
+      "caption": "Monster Hunter Rise lascia Netflix il 29 dicembre, cinque settimane dopo l'arrivo.",
       "hashtag": [
-        "frigogames",
-        "videogiochi",
-        "indiegame",
-        "retrogaming",
-        "frigonews"
+        "monsterhunter",
+        "netflixgames",
+        "mobilegaming",
+        "frigogames"
       ]
     },
     {
@@ -73,32 +96,44 @@
       "colore": "#ffbd59",
       "card": [
         {
-          "tipo": "foto",
-          "segnaposto": "Foto da press kit, con credito",
-          "testo": "**Notizia di esempio 2.** Qui va il gancio della notizia, in due o tre righe."
+          "tipo": "testo",
+          "titolo": "Nintendo compra",
+          "testo": "**Confermato.** La vigilia di Natale Nintendo ha annunciato che salirà al 70% di PUX, società di Osaka specializzata nel riconoscimento delle immagini."
         },
         {
           "tipo": "testo",
           "titolo": "Il fatto",
-          "testo": "Chi ha annunciato cosa, quando e per quali piattaforme. Nell'edizione vera questa card arriva da almeno due fonti."
+          "testo": "Nintendo aveva già il 49,22%. Comprerà le quote di Morpho per 210 milioni di yen, con chiusura prevista il 1° aprile 2027. Il restante 30% rimane a Panasonic."
         },
         {
           "tipo": "testo",
           "titolo": "Perché conta",
-          "testo": "Che cosa cambia per chi gioca. Una o due frasi concrete."
+          "testo": "PUX lavora da anni con Nintendo sui sistemi di sviluppo e sui test del software. Da controllata diventa un pezzo di casa. Per ora l'azienda non la collega a giochi o console precise."
         },
         {
           "tipo": "fonti",
-          "fonti": []
+          "fonti": [
+            {
+              "nome": "Nintendo",
+              "url": "https://www.nintendo.co.jp/corporate/release/en/2026/261224.html"
+            },
+            {
+              "nome": "Gematsu",
+              "url": "https://www.gematsu.com/2026/12/nintendo-acquires-pux-corporation"
+            },
+            {
+              "nome": "The Escapist",
+              "url": "https://www.escapistmagazine.com/nintendo-buys-morphos-pux-stake-taking-70-of-the-firm-that-builds-its-dev-systems/"
+            }
+          ]
         }
       ],
-      "caption": "Notizia di esempio 2 per provare la caption del Frigogames.",
+      "caption": "Nintendo sale al 70% di PUX, studio di Osaka che la aiuta a sviluppare e testare.",
       "hashtag": [
-        "frigogames",
+        "nintendo",
+        "industria",
         "videogiochi",
-        "indiegame",
-        "retrogaming",
-        "frigonews"
+        "frigogames"
       ]
     },
     {
@@ -107,32 +142,44 @@
       "colore": "#ffbd59",
       "card": [
         {
-          "tipo": "foto",
-          "segnaposto": "Foto da press kit, con credito",
-          "testo": "**Notizia di esempio 3.** Qui va il gancio della notizia, in due o tre righe."
+          "tipo": "testo",
+          "titolo": "75 milioni",
+          "testo": "**Confermato.** Roblox pagherà 75 milioni di dollari al Texas per chiudere una causa sulla sicurezza dei minori."
         },
         {
           "tipo": "testo",
           "titolo": "Il fatto",
-          "testo": "Chi ha annunciato cosa, quando e per quali piattaforme. Nell'edizione vera questa card arriva da almeno due fonti."
+          "testo": "L'annuncio è del 23 dicembre. L'accordo prevede controlli sull'età più severi e limiti ai contatti tra adulti e bambini. Il pagamento è diviso in cinque rate. Roblox respinge le accuse e non ammette responsabilità."
         },
         {
           "tipo": "testo",
           "titolo": "Perché conta",
-          "testo": "Che cosa cambia per chi gioca. Una o due frasi concrete."
+          "testo": "Su Roblox giocano moltissimi bambini. Secondo il Texas l'azienda aveva descritto la piattaforma come più sicura di quanto fosse. Le nuove regole nascono da quell'accusa."
         },
         {
           "tipo": "fonti",
-          "fonti": []
+          "fonti": [
+            {
+              "nome": "Procura generale del Texas",
+              "url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-paxton-secures-75-million-settlement-roblox-protect-children-online-exploitation"
+            },
+            {
+              "nome": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit/"
+            },
+            {
+              "nome": "Inven Global",
+              "url": "https://www.invenglobal.com/articles/30427/roblox-to-pay-texas-75-million-to-settle-child-safety-lawsuit"
+            }
+          ]
         }
       ],
-      "caption": "Notizia di esempio 3 per provare la caption del Frigogames.",
+      "caption": "Roblox e Texas, accordo da 75 milioni di dollari sulla sicurezza dei minori.",
       "hashtag": [
-        "frigogames",
+        "roblox",
+        "sicurezzaonline",
         "videogiochi",
-        "indiegame",
-        "retrogaming",
-        "frigonews"
+        "frigogames"
       ]
     },
     {
@@ -145,63 +192,148 @@
           "titolo": "Questa settimana",
           "voci": [
             [
-              "Gioco di esempio A",
-              "lun 28 · PC, Switch"
+              "Borrowed Glow",
+              "lun 28 · PC, Mac, Linux"
             ],
             [
-              "Gioco di esempio B",
-              "mar 29 · PS5"
+              "Overbooked",
+              "mar 29 · PC"
+            ]
+          ]
+        },
+        {
+          "tipo": "lista",
+          "titolo": "Fine anno",
+          "voci": [
+            [
+              "Epic Car Factory 2",
+              "gio 31 · PC, accesso anticipato"
             ],
             [
-              "Gioco di esempio C",
-              "gio 31 · PC"
+              "Touhou Niku Danmaku",
+              "gio 31 (Giappone) · PC"
             ]
           ]
         },
         {
           "tipo": "fonti",
-          "fonti": []
+          "fonti": [
+            {
+              "nome": "Steam: Borrowed Glow",
+              "url": "https://store.steampowered.com/app/5783710/Borrowed_Glow"
+            },
+            {
+              "nome": "Steam: Overbooked",
+              "url": "https://store.steampowered.com/app/4482970"
+            },
+            {
+              "nome": "Steam: Epic Car Factory 2",
+              "url": "https://store.steampowered.com/app/4503200/Epic_Car_Factory_2/"
+            },
+            {
+              "nome": "AREA-ZERO",
+              "url": "https://area-zero.net/product/ndm/en.html"
+            }
+          ]
         }
       ],
-      "caption": "Le uscite della settimana (elenco di prova).",
+      "caption": "Settimana corta di uscite. Un mistero in un palazzo cinese degli anni Novanta, un panda rosso alla reception, fabbriche d'auto e botte tra personaggi di Touhou.",
       "hashtag": [
-        "frigogames",
+        "indiegame",
         "uscite",
-        "videogiochi",
-        "indiegame"
+        "pcgaming",
+        "frigogames"
       ]
     },
     {
-      "id": "dalfrigo",
-      "nome": "Dal Frigo",
+      "id": "giappone",
+      "nome": "Lettera dal Giappone",
+      "colore": "#ea6358",
+      "card": [
+        {
+          "tipo": "testo",
+          "titolo": "Caro 2027",
+          "testo": "**Confermato.** Come ogni fine anno, la rivista Famitsu ha chiesto agli autori giapponesi che cosa si aspettano dai prossimi mesi. Hanno risposto in 182."
+        },
+        {
+          "tipo": "testo",
+          "titolo": "Chi promette",
+          "testo": "Tai Yasue di Square Enix dice che il 2027 sarà l'anno in cui finiranno lo sviluppo di Kingdom Hearts IV. Katsura Hashino di Atlus lavora a un nuovo GdR, ancora lontano. Takuma Endou di ACQUIRE ha una parola sola, rinascita, e pensa ai vecchi titoli dello studio."
+        },
+        {
+          "tipo": "testo",
+          "titolo": "Gli anniversari",
+          "testo": "Il 2027 porta i 40 anni di Final Fantasy. La serie Atelier ne compie 30, come il team Omega Force. Preparate lo spazio sugli scaffali (e un po' di pazienza)."
+        },
+        {
+          "tipo": "fonti",
+          "fonti": [
+            {
+              "nome": "Gematsu",
+              "url": "https://www.gematsu.com/2026/12/japanese-game-creators-discuss-2027-ambitions"
+            },
+            {
+              "nome": "Gaming Route",
+              "url": "https://gamingroute.com/gaming-news-today-december-26-2026/"
+            }
+          ]
+        }
+      ],
+      "caption": "182 autori giapponesi raccontano il loro 2027 a Famitsu.",
+      "hashtag": [
+        "famitsu",
+        "jrpg",
+        "kingdomhearts",
+        "frigogames"
+      ]
+    },
+    {
+      "id": "italy",
+      "nome": "Made in Italy",
       "colore": "#5b8a72",
       "card": [
         {
-          "tipo": "foto",
-          "segnaposto": "Screenshot di Out Run",
-          "testo": "**Out Run.** Ferrari, palme e una strada che si biforca."
+          "tipo": "testo",
+          "titolo": "Un catalogo",
+          "testo": "**Confermato.** C'è un posto dove cercare i videogiochi fatti in Italia. Si chiama Games in Italy, lo cura l'associazione di categoria IIDEA ed è diventato un database di studi e titoli."
         },
         {
           "tipo": "testo",
-          "titolo": "La storia",
-          "testo": "**1986. Ferrari, palme e nessun avversario da battere.** In Out Run la gara è contro il tempo. Scegli la strada, cambi musica e provi ad arrivare al mare."
+          "titolo": "I numeri",
+          "testo": "A fine novembre la promozione Steam di Games in Italy raccoglieva oltre 900 giochi e contenuti aggiuntivi italiani. Secondo il censimento IIDEA del 2025, il 42% del fatturato degli studi arriva dall'Europa, il 37% dal Nord America e il 12% dall'Italia."
         },
         {
           "tipo": "testo",
-          "titolo": "Perché riaccenderlo",
-          "testo": "Una partita dura pochi minuti e la scelta dei bivi cambia il paesaggio."
+          "titolo": "Da dove partire",
+          "testo": "Tra i nomi grandi c'è Ubisoft Milan, che ha lavorato con Montpellier a Rayman Legends Retold. Poi ci sono gli studi piccoli, quelli che in quel catalogo si trovano scorrendo con calma."
         },
         {
-          "tipo": "domanda",
-          "testo": "Passing breeze, splash wave o magical sound shower?"
+          "tipo": "fonti",
+          "fonti": [
+            {
+              "nome": "IIDEA",
+              "url": "https://iideassociation.com/videogiochi-iidea-porta-il-made-in-italy-a-milan-games-weekcartoomics-2026/"
+            },
+            {
+              "nome": "Vgmag",
+              "url": "https://www.vgmag.it/455606/milan-games-week-2026-iidea-celebra-il-made-in-italy-oltre-900-giochi-su-steam-sconti-e-tante-novita-in-anteprima/"
+            },
+            {
+              "nome": "Multiplayer.it",
+              "url": "https://multiplayer.it/articoli/i-migliori-indie-italiani-alla-milan-games-week.html"
+            },
+            {
+              "nome": "Games in Italy",
+              "url": "https://www.gamesinitaly.it"
+            }
+          ]
         }
       ],
-      "caption": "Dal frigo oggi esce Out Run.",
+      "caption": "Dove cercare i videogiochi italiani, con qualche numero sugli studi.",
       "hashtag": [
-        "outrun",
-        "sega",
-        "retrogaming",
-        "arcade",
+        "gamesinitaly",
+        "madeinitaly",
+        "indiegame",
         "frigogames"
       ]
     }
