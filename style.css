@@ -30,3 +30,5 @@ textarea{width:100%;font:16px Poppins,system-ui,sans-serif;border-radius:8px;pad
 .attesa{text-align:center;padding-top:40vh}
 
 .conta{min-width:3ch;text-align:center}
+.barra{flex-wrap:wrap;gap:6px;padding:8px 4px}
+.barra button{padding:8px 11px}
