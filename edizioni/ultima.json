@@ -1,6 +1,6 @@
 {
- "data": "2026-12-27",
- "numero": "1",
+ "data": "2026-12-28",
+ "numero": "2",
  "rubriche": [
   {
    "id": "approfondimento",
@@ -8,45 +8,53 @@
    "testata": "FRIGO NEWS",
    "colore": "#ffbd59",
    "tipo_notizia": "confermato",
-   "data_fatto": "2026-12-25",
+   "data_fatto": "2026-12-21",
    "retro": true,
+   "punti": [
+    "fatto",
+    "voce",
+    "antefatto",
+    "numero",
+    "dubbio"
+   ],
    "card": [
     {
      "tipo": "piena",
-     "titolo": "GoldenEye doveva essere un altro gioco",
-     "sotto": "Lo raccontano 73 pagine salvate dal cestino",
+     "titolo": "Nintendo PlayStation, spuntano i file",
+     "sotto": "Erano in un vecchio disco fisso",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "testo",
-     "titolo": "Uno scaffale da svuotare",
-     "testo": "**Negli uffici di Rare qualcuno stava per buttare quelle pagine.** Un ex dipendente, rimasto anonimo, le ha portate via. Ora sono in California, alla Video Game History Foundation: appunti a mano, fax e mappe. I più vecchi sono del 1995, due anni prima del gioco.",
+     "titolo": "Dentro quel disco",
+     "testo": "**Ci sarebbe il kit per sviluppare sulla console mai uscita.** Dentro anche il BIOS, cioè il programma di avvio, una demo per gli sviluppatori e il codice sorgente di Night Trap e Sewer Shark. Il disco era della casa dei due giochi, Digital Pictures.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "testo",
-     "titolo": "Sui binari, come Virtua Cop",
-     "testo": "**All’inizio Bond non camminava da solo.** GoldenEye era uno sparatutto su binari, vicino alle sale giochi. Il modello era Virtua Cop di Sega, tanto che nel gruppo si temeva una causa.",
+     "titolo": "Chi l’ha trovato",
+     "testo": "**Il ritrovamento è di Tyler Hogle**, che sta rimasterizzando il catalogo di Digital Pictures. L’ha annunciato Josh Fairhurst, ex capo di Limited Run Games. Secondo lui farà avanzare l’emulazione “di diversi ordini di grandezza”.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "testo",
-     "titolo": "Il controller che non c’era",
-     "testo": "**Mancava ancora il controller del Nintendo 64.** Il gruppo se n’è costruito uno con un gamepad del Saturn e un joystick economico. Tra le idee c’era la levetta usata per i pugni di Bond.",
+     "titolo": "La rottura del 1991",
+     "testo": "**Sony presenta la console, il giorno dopo Nintendo annuncia Philips.** Succede al CES di giugno 1991. Alla base c’era il disaccordo su chi avrebbe guadagnato dai giochi su CD.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "testo",
-     "titolo": "Una pagella per 007",
-     "testo": "**Chi giocava male avrebbe visto un Bond goffo** nella famosa scena della canna di pistola. Si era pensato anche a un corso di recupero dopo un obiettivo fallito. Il designer Duncan Botwood lo trovava umiliante.",
+     "numero": "2",
+     "etichetta": "gli esemplari noti della console",
+     "testo": "Ne erano stati prodotti tra 200 e 300 prototipi. Uno dei sopravvissuti è andato all’asta nel 2020.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
@@ -54,452 +62,232 @@
     {
      "tipo": "testo",
      "titolo": "Cosa non si sa",
-     "testo": "**Il nome di chi ha salvato le carte.** La fondazione le considera autentiche. Botwood ha riconosciuto la sua grafia, ma quei fogli non li ricordava. Resta il dubbio se le idee fossero di tutti o soltanto sue.",
+     "testo": "**Gli esperti devono ancora verificare i file.** Finora non è stato pubblicato niente e non c’è una data. Fairhurst dice di essere in contatto con un’organizzazione che può conservarli, senza fare il nome.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "chiusa",
-     "posizione": "Per me la storia dei videogiochi sta anche negli scaffali da svuotare. Conviene guardare prima di buttare.",
-     "domanda": "Di quale gioco vorresti leggere gli appunti?",
+     "posizione": "Per me questi file devono finire in un archivio aperto agli studiosi, non in una collezione privata.",
+     "domanda": "Quale console mai uscita avresti voluto provare?",
      "fonti": [
       {
-       "nome": "Video Game History Foundation",
-       "url": "https://gamehistory.org/goldeneye-007/"
+       "nome": "Time Extension",
+       "url": "https://www.timeextension.com/news/2026/12/a-cache-of-historically-significant-nintendo-playstation-files-has-been-discovered"
       },
       {
-       "nome": "Kotaku",
-       "url": "https://kotaku.com/newly-uncovered-design-documents-reveal-that-goldeneye-007s-original-pitch-was-a-virtua-cop-knock-off-2001013703"
+       "nome": "Quest-Knight",
+       "url": "https://quest-knight.de/2026/12/26/nintendo-playstation-verschollene-entwicklungsdaten/"
+      },
+      {
+       "nome": "Super NES CD-ROM (Wikipedia)",
+       "url": "https://en.wikipedia.org/wiki/Super_NES_CD-ROM"
       }
      ]
     }
    ],
-   "caption": "GoldenEye 007 è nato come uno sparatutto su binari.\n\nLo raccontano 73 pagine di appunti, fax e mappe di Rare. Qualcuno stava per buttarle durante una pulizia degli uffici, un ex dipendente le ha portate via. Ora le conserva la Video Game History Foundation.\n\nTra le carte c’è anche chi non poteva comparire nel gioco: Sean Connery, Roger Moore e Joe Don Baker, il Jack Wade del film.\n\nFonti: Video Game History Foundation, Kotaku.\n\nManda questa #frigonews a chi sceglieva sempre Oddjob.",
+   "caption": "La Nintendo PlayStation è esistita davvero, per pochissimo.\n\nNintendo e Sony la stavano costruendo insieme: un Super Nintendo con il lettore di CD. Poi l’accordo saltò e Sony fece la sua console, uscita in Giappone nel 1994.\n\nOra da un vecchio disco fisso di Digital Pictures sarebbero riemersi il kit di sviluppo, il BIOS e il codice di due giochi. Gli esperti devono ancora controllare.\n\nFonti: Time Extension, Quest-Knight, Wikipedia.\n\nManda questa #frigonews a chi conserva ancora le console in cantina.",
    "hashtag": [
-    "goldeneye007",
-    "nintendo64",
-    "retrogaming"
+    "nintendoplaystation",
+    "retrogaming",
+    "playstation"
    ],
-   "consigliato": "Materiale raro su un gioco che conoscono tutti"
-  },
-  {
-   "id": "news3",
-   "nome": "Frigo News",
-   "colore": "#ffbd59",
-   "card": [
-    {
-     "tipo": "piena",
-     "titolo": "Roblox, in Europa regole più dure",
-     "sotto": "Entro fine dicembre deve adeguarsi",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "flash",
-     "titoletto": "Cosa chiede l’Europa",
-     "testo": "Utenti al mese nell’UE: è la soglia che Roblox supera. Ora deve valutare e ridurre i rischi, anche per i **minori**.",
-     "numero": "45 milioni",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "flash",
-     "titoletto": "La frase dal Texas",
-     "testo": "“Chi guadagna dai bambini che usano le sue piattaforme ha il dovere di **proteggerli**”",
-     "chi": "Ken Paxton, procuratore generale del Texas (dal comunicato, tradotto)",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "flash",
-     "titoletto": "Il conto in Texas",
-     "testo": "Di euro circa: 75 milioni di dollari. Roblox **non ammette responsabilità**.",
-     "numero": "70 milioni",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "flash",
-     "titoletto": "Per chi gioca in Italia",
-     "testo": "Valgono le regole europee del DSA. L’Autorità olandese ACM indaga sui rischi per i minori **da gennaio 2026**.",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "chiusa",
-     "posizione": "Per me le protezioni per i minori devono esserci dal primo giorno, senza aspettare una causa.",
-     "domanda": "A casa tua chi controlla le impostazioni di Roblox?",
-     "fonti": [
-      {
-       "nome": "Commissione europea",
-       "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_1772/IP_26_1772_EN.pdf"
-      },
-      {
-       "nome": "ACM",
-       "url": "https://www.acm.nl/en/publications/acm-launches-investigation-roblox-connection-risks-minors-are-facing"
-      },
-      {
-       "nome": "Procura generale del Texas",
-       "url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-paxton-secures-75-million-settlement-roblox-protect-children-online-exploitation"
-      },
-      {
-       "nome": "TechCrunch",
-       "url": "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit/"
-      },
-      {
-       "nome": "BCE (cambi del 24 dicembre)",
-       "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
-      }
-     ]
-    }
-   ],
-   "caption": "Roblox in Europa gioca con regole nuove.\n\nDal 31 agosto è tra le grandi piattaforme del Digital Services Act e ha tempo fino a fine dicembre per adeguarsi.\n\nIntanto in Texas chiude una causa sui minori con 75 milioni di dollari, circa 70 milioni di euro, senza ammettere responsabilità. Tra le misure: limiti di tempo predefiniti sotto i 13 anni e più controlli per i genitori.\n\nFonti: Commissione europea, Procura generale del Texas.\n\nManda questa #frigonews a chi diceva “ultimo obby e spengo”.",
-   "hashtag": [
-    "roblox",
-    "sicurezzaonline",
-    "videogiochi"
-   ],
-   "testata": "FRIGO NEWS",
-   "tipo_notizia": "confermato"
+   "consigliato": "Retro raro, con due nomi che conoscono tutti"
   },
   {
    "id": "news1",
    "nome": "Frigo News",
+   "testata": "FRIGO NEWS",
    "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2026-12-22",
+   "retro": true,
+   "punti": [
+    "fatto",
+    "voce",
+    "qui"
+   ],
    "card": [
     {
      "tipo": "piena",
-     "titolo": "Monster Hunter Rise lascia Netflix",
-     "sotto": "Dopo appena cinque settimane",
+     "titolo": "Alundra su Steam, ma chi l’ha autorizzato?",
+     "sotto": "Lo studio originale dice di non saperne nulla",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "flash",
-     "titoletto": "L’ultimo giorno",
-     "testo": "In alcuni fusi orari si gioca fino al 30. Era arrivato il **24 novembre**.",
-     "numero": "29 dicembre",
+     "titoletto": "La pagina misteriosa",
+     "testo": "Per il gioco di ruolo del 1997 è apparsa una pagina Steam **senza annunci di Sony**, l’editore di allora. A molti la grafica sembra rifatta con l’IA.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "flash",
-     "titoletto": "Cosa se ne va",
-     "testo": "Sparisce la versione **iOS e Android** inclusa in Netflix. Per continuare su console o PC bisogna **comprare il gioco**.",
+     "titoletto": "Parla Matrix",
+     "testo": "“La nostra società **non è stata coinvolta** in alcun modo nel suo sviluppo o nelle vendite”",
+     "chi": "Matrix, lo studio di Alundra (comunicato tradotto)",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Uscita rinviata",
+     "testo": "Doveva arrivare il **30 dicembre**. Kaeru Interactive, che gestisce la pagina, si ferma finché Sony non risponde.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "chiusa",
-     "posizione": "Un gioco in abbonamento resta in prestito. Cinque settimane sono poche per finire le cacce.",
-     "domanda": "Quale gioco hai perso perché è sparito da un abbonamento?",
+     "posizione": "Per me un classico torna bene quando è chiaro chi lo pubblica e con quale permesso.",
+     "domanda": "Quale gioco PS1 vorresti rivedere su PC?",
      "fonti": [
       {
-       "nome": "RPG Site",
-       "url": "https://www.rpgsite.net/news/21999-monster-hunter-rise-netflix-delisting-date-mobile-iphone-android"
+       "nome": "Time Extension",
+       "url": "https://www.timeextension.com/news/2026/12/i-am-absolutely-willing-to-work-with-sony-alundra-slop-remaster-developer-delays-the-game-indefinitely"
       },
       {
-       "nome": "Siliconera",
-       "url": "https://www.siliconera.com/monster-hunter-rise-mobile-leaving-netflix-games/"
-      },
-      {
-       "nome": "What’s on Netflix",
-       "url": "https://www.whats-on-netflix.com/news/netflix-games/monster-hunter-rise-leaving-netflix-games-after-just-five-weeks-with-wwe-2k25-also-on-the-way-out/"
+       "nome": "Automaton West",
+       "url": "https://automaton-media.com/en/news/original-alundra-devs-threaten-to-take-action-over-illegitimate-pc-port-store-page-publishers-say-they-will-cancel-the-release-if-sony-requests-it/"
       },
       {
        "nome": "Inven Global",
-       "url": "https://www.invenglobal.com/articles/26910/monster-hunter-rise-passes-20-millions-units-sold"
+       "url": "https://www.invenglobal.com/articles/30423/until-sony-responds-how-the-mystery-alundra-steam-release-ended-up-on-hold"
+      },
+      {
+       "nome": "Alundra (Wikipedia)",
+       "url": "https://en.wikipedia.org/wiki/Alundra"
       }
      ]
     }
    ],
-   "caption": "Monster Hunter Rise lascia Netflix dopo cinque settimane.\n\nLa versione mobile inclusa nell’abbonamento era arrivata il 24 novembre. Si gioca fino al 29 dicembre.\n\nSu console e PC resta in vendita: Capcom in ottobre ha annunciato 20 milioni di copie.\n\nFonti: RPG Site, Siliconera, What’s on Netflix.\n\nManda questa #frigonews a chi si è affezionato al suo Palamute più che al cacciatore.",
+   "caption": "Un classico PlayStation è apparso su Steam e il suo studio non ne sapeva niente.\n\nMatrix, che ha sviluppato Alundra, ha segnalato la cosa a Sony. Kaeru Interactive dice che cancellerà tutto se Sony glielo chiede. Al 23 dicembre Sony non aveva commentato.\n\nIn Europa il gioco arrivò nel 1998 con Psygnosis.\n\nFonti: Time Extension, Automaton West, Inven Global, Wikipedia.\n\nManda questa #frigonews a chi ha ancora la memory card di Alundra.",
    "hashtag": [
-    "monsterhunter",
-    "netflixgames",
-    "mobilegaming"
+    "alundra",
+    "ps1",
+    "retrogaming"
    ],
-   "testata": "FRIGO NEWS",
-   "tipo_notizia": "confermato",
-   "consigliato": "Il gioco sparisce il 29 dicembre"
+   "consigliato": "Uscita del 30 dicembre fermata, caso curioso"
   },
   {
    "id": "news2",
    "nome": "Frigo News",
+   "testata": "FRIGO NEWS",
    "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2026-12-26",
+   "punti": [
+    "numero",
+    "qui"
+   ],
    "card": [
     {
      "tipo": "piena",
-     "titolo": "Nintendo sale al 70% di PUX",
-     "sotto": "Si porta in casa chi testa il software",
+     "titolo": "Pulire la Luna con uno spazzolino",
+     "sotto": "L’idea di due amici vende tantissimo",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "flash",
-     "titoletto": "La quota",
-     "testo": "È la quota di Nintendo in PUX, prima al 49,22%. Per la parte di Morpho paga circa **1,2 milioni di euro**. PUX fa anche strumenti di sviluppo e test.",
-     "numero": "70%",
+     "titoletto": "Il conto",
+     "testo": "Le copie di Moon Sweepers vendute in **circa due mesi**. Si gioca da soli o online fino a 16.",
+     "numero": "2 milioni",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Per chi gioca qui",
+     "testo": "È su Steam **in italiano**, per PC e Mac. In sconto a 7,19 € fino al 4 gennaio, poi torna a 8,99 €.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "chiusa",
-     "posizione": "È la notizia meno rumorosa della settimana. Per me dice dove Nintendo vuole mettere le mani: sugli strumenti.",
-     "domanda": "Cosa vorresti che funzionasse meglio nei giochi Nintendo?",
+     "posizione": "Per me un’idea scema spiegata in una frase vale più di un trailer di cinque minuti.",
+     "domanda": "Chi porteresti a pulire la Luna?",
      "fonti": [
       {
-       "nome": "Nintendo",
-       "url": "https://www.nintendo.co.jp/corporate/release/en/2026/261224.html"
+       "nome": "Steam: annuncio di DragDrop Games",
+       "url": "https://store.steampowered.com/news/app/5335510/view/448834719639931698"
       },
       {
-       "nome": "Gematsu",
-       "url": "https://www.gematsu.com/2026/12/nintendo-acquires-pux-corporation"
+       "nome": "Game*Spark",
+       "url": "https://en.gamespark.jp/article/2026/12/28/3787.html"
       },
       {
-       "nome": "The Escapist",
-       "url": "https://www.escapistmagazine.com/nintendo-buys-morphos-pux-stake-taking-70-of-the-firm-that-builds-its-dev-systems/"
-      },
-      {
-       "nome": "BCE (cambi del 24 dicembre)",
-       "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
+       "nome": "iGameMag",
+       "url": "https://igamemag.com/moon-sweepers-2-million-copies-sold/"
       }
      ]
     }
    ],
-   "caption": "Nintendo compra un altro pezzo della sua officina.\n\nSale al 70% di PUX, società di Osaka che lavora su immagini, strumenti di sviluppo e test. Ci era entrata nel 2013 con il 27%.\n\nPer le quote di Morpho paga 210 milioni di yen, circa 1,2 milioni di euro.\n\nFonti: Nintendo, Gematsu.\n\nManda questa #frigonews a chi soffia ancora nelle cartucce.",
+   "caption": "Una Luna intera da pulire e uno spazzolino per cominciare.\n\nMoon Sweepers è uscito il 23 ottobre e ha superato i 2 milioni di copie. Si raccoglie polvere lunare, la si vende e si comprano attrezzi migliori.\n\nFonti: DragDrop Games su Steam, Game*Spark, iGameMag.\n\nManda questa #frigonews a chi in co-op lascia sempre il lavoro agli altri.",
    "hashtag": [
-    "nintendo",
-    "industria",
-    "videogiochi"
-   ],
-   "testata": "FRIGO NEWS",
-   "tipo_notizia": "confermato"
-  },
-  {
-   "id": "roba",
-   "nome": "Ma che roba era?",
-   "testata": "DAL FRIGO",
-   "colore": "#5b8a72",
-   "hashtag": [
-    "maccherobaera",
-    "virtualboy",
-    "retrogaming"
-   ],
-   "caption": "Virtual Boy, che fine ha fatto.\n\nNintendo lo ferma nel giro di un anno, con circa 770.000 pezzi venduti. Nel 2026 torna come accessorio per Switch, a 79,99 euro (l’insuccesso si ricompra).\n\nCi infileresti la faccia?",
-   "card": [
-    {
-     "tipo": "apertura",
-     "titolo": "Virtual Boy",
-     "sotto": "\nMa che roba era?",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "testo",
-     "titolo": "Cos’era",
-     "testo": "**Una console da tavolo col visore rosso.** Nintendo la mette in vendita in Giappone nel luglio 1995 e ad agosto negli Stati Uniti, a 179,95 dollari. A guidare il progetto c’è Gunpei Yokoi, quello del Game Boy.",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "testo",
-     "titolo": "Il problema",
-     "testo": "**Lo schermo era tutto rosso.** Si guardava con la faccia dentro il visore, appoggiati a un tavolo. In Europa non è mai arrivato (fortuna o sfortuna, decidete voi).",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "chiusa",
-     "domanda": "Tu ci infileresti la faccia?",
-     "fonti": [
-      {
-       "nome": "Virtual Boy (Wikipedia)",
-       "url": "https://en.wikipedia.org/wiki/Virtual_Boy"
-      },
-      {
-       "nome": "Super Mario Wiki",
-       "url": "https://www.mariowiki.com/Virtual_Boy"
-      },
-      {
-       "nome": "Multiplayer.it",
-       "url": "https://multiplayer.it/notizie/il-virtual-boy-per-nintendo-switch-e-switch-2-ha-un-prezzo-ufficiale-non-super-economico-ma-poteva-andare-peggio.html"
-      }
-     ]
-    }
+    "moonsweepers",
+    "indiegame",
+    "coop"
    ]
   },
   {
-   "id": "uscite",
-   "nome": "Box uscite",
-   "colore": "#4a76a8",
-   "card": [
-    {
-     "tipo": "apertura",
-     "titolo": "Le uscite della settimana",
-     "sotto": "Quattro giochi dal 28 al 31 dicembre 2026",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "scheda",
-     "titolo": "Borrowed Glow",
-     "quando": "28 dicembre 2026",
-     "dove": "PC, Mac, Linux",
-     "testo": "Mistero in un palazzo cinese che sta per essere demolito. La lanterna di tuo padre riporta una notte di vent’anni prima.",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "scheda",
-     "titolo": "Overbooked",
-     "quando": "29 dicembre 2026",
-     "dove": "PC Windows",
-     "italiano": "sì",
-     "testo": "Costruisci stanze per ospiti animali con un mazzo di carte, mentre le prenotazioni superano i posti.",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "scheda",
-     "titolo": "Epic Car Factory 2",
-     "quando": "31 dicembre 2026",
-     "dove": "PC Windows, accesso anticipato",
-     "testo": "Fondi una casa automobilistica in pixel art, la guidi per 80 anni di gioco e ti allarghi in Europa.",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "scheda",
-     "titolo": "Touhou Niku Danmaku",
-     "quando": "31 dicembre 2026, ora giapponese",
-     "dove": "PC Windows",
-     "testo": "Picchiaduro amatoriale su Touhou, fatto da una persona sola. La versione gratis ha due personaggi e il primo episodio.",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "fonti",
-     "fonti": [
-      {
-       "nome": "Steam: Borrowed Glow",
-       "url": "https://store.steampowered.com/app/5783710/Borrowed_Glow"
-      },
-      {
-       "nome": "Steam: Overbooked",
-       "url": "https://store.steampowered.com/app/4482970"
-      },
-      {
-       "nome": "Steam: Epic Car Factory 2",
-       "url": "https://store.steampowered.com/app/4503200/Epic_Car_Factory_2/"
-      },
-      {
-       "nome": "AREA-ZERO",
-       "url": "https://area-zero.net/product/ndm/en.html"
-      }
-     ]
-    }
+   "id": "news3",
+   "nome": "Frigo News",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2026-12-25",
+   "punti": [
+    "voce"
    ],
-   "caption": "",
-   "hashtag": [],
-   "testata": "BOX USCITE",
-   "interna": true
-  },
-  {
-   "id": "italy",
-   "nome": "Fatti in Italia",
-   "colore": "#8a5d8f",
    "card": [
     {
-     "tipo": "apertura",
-     "titolo": "I giochi italiani ci sono",
-     "sotto": "Bisogna sapere dove cercarli",
+     "tipo": "piena",
+     "titolo": "Kingdom Hearts IV, appuntamento al 2027",
+     "sotto": "Lo dice il co-director Tai Yasue",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
-     "tipo": "testo",
-     "titolo": "Un indirizzo da salvare",
-     "testo": "**Si chiama Games in Italy.** Lo cura l’associazione di categoria IIDEA.\n\nRaccoglie studi e titoli in un database che si può sfogliare.",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "testo",
-     "titolo": "Oltre 900 su Steam",
-     "testo": "A fine novembre la promozione Steam di Games in Italy metteva insieme oltre 900 prodotti italiani.\n\nDentro ci sono giochi e contenuti aggiuntivi.",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "testo",
-     "titolo": "Da dove arrivano i ricavi",
-     "testo": "Secondo il censimento IIDEA del 2025, il 42% del fatturato degli studi arriva dall’Europa.\n\nIl Nord America vale il 37%, l’Italia il 12%.",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "testo",
-     "titolo": "Un nome per cominciare",
-     "testo": "Ubisoft Milan ha lavorato con Montpellier a Rayman Legends Retold.\n\nPoi ci sono gli studi piccoli, da scoprire nel catalogo con calma.",
+     "tipo": "flash",
+     "titoletto": "La promessa",
+     "testo": "“Il 2027 sarà l’anno in cui finalmente **completeremo lo sviluppo** di Kingdom Hearts IV e pubblicheremo il gioco”",
+     "chi": "Tai Yasue, co-director, a Famitsu (tradotto)",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "chiusa",
-     "posizione": "Per me i giochi italiani vanno cercati per nome, uno alla volta.",
-     "domanda": "Qual è l’ultimo gioco italiano che hai finito?",
+     "posizione": "Per me è una buona notizia, ma segno la data solo quando Square Enix ne scrive una.",
+     "domanda": "Da quale Kingdom Hearts hai cominciato?",
      "fonti": [
       {
-       "nome": "IIDEA",
-       "url": "https://iideassociation.com/videogiochi-iidea-porta-il-made-in-italy-a-milan-games-weekcartoomics-2026/"
+       "nome": "Gematsu",
+       "url": "https://www.gematsu.com/2026/12/japanese-game-creators-discuss-2027-ambitions"
       },
       {
-       "nome": "Vgmag",
-       "url": "https://www.vgmag.it/455606/milan-games-week-2026-iidea-celebra-il-made-in-italy-oltre-900-giochi-su-steam-sconti-e-tante-novita-in-anteprima/"
-      },
-      {
-       "nome": "Multiplayer.it",
-       "url": "https://multiplayer.it/articoli/i-migliori-indie-italiani-alla-milan-games-week.html"
-      },
-      {
-       "nome": "Games in Italy",
-       "url": "https://www.gamesinitaly.it"
+       "nome": "The Escapist",
+       "url": "https://www.escapistmagazine.com/kingdom-hearts-iv-will-go-gold-master-in-2027-co-director-tai-yasue-says/"
       }
      ]
     }
    ],
-   "caption": "Dove cercare i videogiochi italiani, con qualche numero sugli studi.\n\nFonti: IIDEA, Vgmag, Multiplayer.it.\n\nManda questa #frigonews a chi conosce un solo gioco italiano.",
+   "caption": "Kingdom Hearts IV ha un anno: il 2027.\n\nÈ la risposta di Tai Yasue al tradizionale giro di auguri di Famitsu, dove gli sviluppatori raccontano i piani per l’anno nuovo. Il giorno di uscita non c’è ancora.\n\nFonti: Gematsu, The Escapist.\n\nManda questa #frigonews a chi aspetta Sora dai tempi di Kingdom Hearts III.",
    "hashtag": [
-    "gamesinitaly",
-    "madeinitaly",
-    "indiegame"
-   ],
-   "testata": "FATTI IN ITALIA"
+    "kingdomhearts",
+    "squareenix",
+    "videogiochi"
+   ]
   }
  ]
 }

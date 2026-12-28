@@ -1,5 +1,58 @@
 [
  {
+  "file": "2026-12-28",
+  "data": "2026-12-28",
+  "numero": "2",
+  "rubriche": [
+   {
+    "id": "approfondimento",
+    "nome": "Approfondimento",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Nintendo PlayStation, spuntano i file",
+     "Dentro quel disco",
+     "Chi l’ha trovato",
+     "La rottura del 1991",
+     "Cosa non si sa"
+    ]
+   },
+   {
+    "id": "news1",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Alundra su Steam, ma chi l’ha autorizzato?",
+     "La pagina misteriosa",
+     "Parla Matrix",
+     "Uscita rinviata"
+    ]
+   },
+   {
+    "id": "news2",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Pulire la Luna con uno spazzolino",
+     "Il conto",
+     "Per chi gioca qui"
+    ]
+   },
+   {
+    "id": "news3",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Kingdom Hearts IV, appuntamento al 2027",
+     "La promessa"
+    ]
+   }
+  ]
+ },
+ {
   "file": "2026-12-27",
   "data": "2026-12-27",
   "numero": "1",

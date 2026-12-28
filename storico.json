@@ -22,6 +22,25 @@
         "persona",
         "dato"
       ]
+    },
+    {
+      "data": "2026-12-28",
+      "stato": "bozza",
+      "rubriche": [
+        "Approfondimento",
+        "Frigo News"
+      ],
+      "argomenti": [
+        "Nintendo PlayStation, file di sviluppo",
+        "Alundra su Steam senza ok dello studio",
+        "Moon Sweepers, 2 milioni di copie",
+        "Kingdom Hearts IV nel 2027 (Famitsu)"
+      ],
+      "attacchi": [
+        "nessun trigger: dettaglio fisico (news1)",
+        "Numero concreto e grande (news2)",
+        "Nome d’autore forte (news3)"
+      ]
     }
   ]
 }

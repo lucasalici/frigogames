@@ -1,0 +1,293 @@
+{
+ "data": "2026-12-28",
+ "numero": "2",
+ "rubriche": [
+  {
+   "id": "approfondimento",
+   "nome": "Approfondimento",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2026-12-21",
+   "retro": true,
+   "punti": [
+    "fatto",
+    "voce",
+    "antefatto",
+    "numero",
+    "dubbio"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "Nintendo PlayStation, spuntano i file",
+     "sotto": "Erano in un vecchio disco fisso",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Dentro quel disco",
+     "testo": "**Ci sarebbe il kit per sviluppare sulla console mai uscita.** Dentro anche il BIOS, cioè il programma di avvio, una demo per gli sviluppatori e il codice sorgente di Night Trap e Sewer Shark. Il disco era della casa dei due giochi, Digital Pictures.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Chi l’ha trovato",
+     "testo": "**Il ritrovamento è di Tyler Hogle**, che sta rimasterizzando il catalogo di Digital Pictures. L’ha annunciato Josh Fairhurst, ex capo di Limited Run Games. Secondo lui farà avanzare l’emulazione “di diversi ordini di grandezza”.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "La rottura del 1991",
+     "testo": "**Sony presenta la console, il giorno dopo Nintendo annuncia Philips.** Succede al CES di giugno 1991. Alla base c’era il disaccordo su chi avrebbe guadagnato dai giochi su CD.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "2",
+     "etichetta": "gli esemplari noti della console",
+     "testo": "Ne erano stati prodotti tra 200 e 300 prototipi. Uno dei sopravvissuti è andato all’asta nel 2020.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Cosa non si sa",
+     "testo": "**Gli esperti devono ancora verificare i file.** Finora non è stato pubblicato niente e non c’è una data. Fairhurst dice di essere in contatto con un’organizzazione che può conservarli, senza fare il nome.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Per me questi file devono finire in un archivio aperto agli studiosi, non in una collezione privata.",
+     "domanda": "Quale console mai uscita avresti voluto provare?",
+     "fonti": [
+      {
+       "nome": "Time Extension",
+       "url": "https://www.timeextension.com/news/2026/12/a-cache-of-historically-significant-nintendo-playstation-files-has-been-discovered"
+      },
+      {
+       "nome": "Quest-Knight",
+       "url": "https://quest-knight.de/2026/12/26/nintendo-playstation-verschollene-entwicklungsdaten/"
+      },
+      {
+       "nome": "Super NES CD-ROM (Wikipedia)",
+       "url": "https://en.wikipedia.org/wiki/Super_NES_CD-ROM"
+      }
+     ]
+    }
+   ],
+   "caption": "La Nintendo PlayStation è esistita davvero, per pochissimo.\n\nNintendo e Sony la stavano costruendo insieme: un Super Nintendo con il lettore di CD. Poi l’accordo saltò e Sony fece la sua console, uscita in Giappone nel 1994.\n\nOra da un vecchio disco fisso di Digital Pictures sarebbero riemersi il kit di sviluppo, il BIOS e il codice di due giochi. Gli esperti devono ancora controllare.\n\nFonti: Time Extension, Quest-Knight, Wikipedia.\n\nManda questa #frigonews a chi conserva ancora le console in cantina.",
+   "hashtag": [
+    "nintendoplaystation",
+    "retrogaming",
+    "playstation"
+   ],
+   "consigliato": "Retro raro, con due nomi che conoscono tutti"
+  },
+  {
+   "id": "news1",
+   "nome": "Frigo News",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2026-12-22",
+   "retro": true,
+   "punti": [
+    "fatto",
+    "voce",
+    "qui"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "Alundra su Steam, ma chi l’ha autorizzato?",
+     "sotto": "Lo studio originale dice di non saperne nulla",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "La pagina misteriosa",
+     "testo": "Per il gioco di ruolo del 1997 è apparsa una pagina Steam **senza annunci di Sony**, l’editore di allora. A molti la grafica sembra rifatta con l’IA.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Parla Matrix",
+     "testo": "“La nostra società **non è stata coinvolta** in alcun modo nel suo sviluppo o nelle vendite”",
+     "chi": "Matrix, lo studio di Alundra (comunicato tradotto)",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Uscita rinviata",
+     "testo": "Doveva arrivare il **30 dicembre**. Kaeru Interactive, che gestisce la pagina, si ferma finché Sony non risponde.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Per me un classico torna bene quando è chiaro chi lo pubblica e con quale permesso.",
+     "domanda": "Quale gioco PS1 vorresti rivedere su PC?",
+     "fonti": [
+      {
+       "nome": "Time Extension",
+       "url": "https://www.timeextension.com/news/2026/12/i-am-absolutely-willing-to-work-with-sony-alundra-slop-remaster-developer-delays-the-game-indefinitely"
+      },
+      {
+       "nome": "Automaton West",
+       "url": "https://automaton-media.com/en/news/original-alundra-devs-threaten-to-take-action-over-illegitimate-pc-port-store-page-publishers-say-they-will-cancel-the-release-if-sony-requests-it/"
+      },
+      {
+       "nome": "Inven Global",
+       "url": "https://www.invenglobal.com/articles/30423/until-sony-responds-how-the-mystery-alundra-steam-release-ended-up-on-hold"
+      },
+      {
+       "nome": "Alundra (Wikipedia)",
+       "url": "https://en.wikipedia.org/wiki/Alundra"
+      }
+     ]
+    }
+   ],
+   "caption": "Un classico PlayStation è apparso su Steam e il suo studio non ne sapeva niente.\n\nMatrix, che ha sviluppato Alundra, ha segnalato la cosa a Sony. Kaeru Interactive dice che cancellerà tutto se Sony glielo chiede. Al 23 dicembre Sony non aveva commentato.\n\nIn Europa il gioco arrivò nel 1998 con Psygnosis.\n\nFonti: Time Extension, Automaton West, Inven Global, Wikipedia.\n\nManda questa #frigonews a chi ha ancora la memory card di Alundra.",
+   "hashtag": [
+    "alundra",
+    "ps1",
+    "retrogaming"
+   ],
+   "consigliato": "Uscita del 30 dicembre fermata, caso curioso"
+  },
+  {
+   "id": "news2",
+   "nome": "Frigo News",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2026-12-26",
+   "punti": [
+    "numero",
+    "qui"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "Pulire la Luna con uno spazzolino",
+     "sotto": "L’idea di due amici vende tantissimo",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Il conto",
+     "testo": "Le copie di Moon Sweepers vendute in **circa due mesi**. Si gioca da soli o online fino a 16.",
+     "numero": "2 milioni",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Per chi gioca qui",
+     "testo": "È su Steam **in italiano**, per PC e Mac. In sconto a 7,19 € fino al 4 gennaio, poi torna a 8,99 €.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Per me un’idea scema spiegata in una frase vale più di un trailer di cinque minuti.",
+     "domanda": "Chi porteresti a pulire la Luna?",
+     "fonti": [
+      {
+       "nome": "Steam: annuncio di DragDrop Games",
+       "url": "https://store.steampowered.com/news/app/5335510/view/448834719639931698"
+      },
+      {
+       "nome": "Game*Spark",
+       "url": "https://en.gamespark.jp/article/2026/12/28/3787.html"
+      },
+      {
+       "nome": "iGameMag",
+       "url": "https://igamemag.com/moon-sweepers-2-million-copies-sold/"
+      }
+     ]
+    }
+   ],
+   "caption": "Una Luna intera da pulire e uno spazzolino per cominciare.\n\nMoon Sweepers è uscito il 23 ottobre e ha superato i 2 milioni di copie. Si raccoglie polvere lunare, la si vende e si comprano attrezzi migliori.\n\nFonti: DragDrop Games su Steam, Game*Spark, iGameMag.\n\nManda questa #frigonews a chi in co-op lascia sempre il lavoro agli altri.",
+   "hashtag": [
+    "moonsweepers",
+    "indiegame",
+    "coop"
+   ]
+  },
+  {
+   "id": "news3",
+   "nome": "Frigo News",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2026-12-25",
+   "punti": [
+    "voce"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "Kingdom Hearts IV, appuntamento al 2027",
+     "sotto": "Lo dice il co-director Tai Yasue",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "La promessa",
+     "testo": "“Il 2027 sarà l’anno in cui finalmente **completeremo lo sviluppo** di Kingdom Hearts IV e pubblicheremo il gioco”",
+     "chi": "Tai Yasue, co-director, a Famitsu (tradotto)",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Per me è una buona notizia, ma segno la data solo quando Square Enix ne scrive una.",
+     "domanda": "Da quale Kingdom Hearts hai cominciato?",
+     "fonti": [
+      {
+       "nome": "Gematsu",
+       "url": "https://www.gematsu.com/2026/12/japanese-game-creators-discuss-2027-ambitions"
+      },
+      {
+       "nome": "The Escapist",
+       "url": "https://www.escapistmagazine.com/kingdom-hearts-iv-will-go-gold-master-in-2027-co-director-tai-yasue-says/"
+      }
+     ]
+    }
+   ],
+   "caption": "Kingdom Hearts IV ha un anno: il 2027.\n\nÈ la risposta di Tai Yasue al tradizionale giro di auguri di Famitsu, dove gli sviluppatori raccontano i piani per l’anno nuovo. Il giorno di uscita non c’è ancora.\n\nFonti: Gematsu, The Escapist.\n\nManda questa #frigonews a chi aspetta Sora dai tempi di Kingdom Hearts III.",
+   "hashtag": [
+    "kingdomhearts",
+    "squareenix",
+    "videogiochi"
+   ]
+  }
+ ]
+}
