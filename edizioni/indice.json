@@ -1,5 +1,69 @@
 [
  {
+  "file": "2026-12-29",
+  "data": "2026-12-29",
+  "numero": "3",
+  "rubriche": [
+   {
+    "id": "approfondimento",
+    "nome": "Approfondimento",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Sonic, ecco il codice originale",
+     "Il regalo di Natale",
+     "La band di Sonic",
+     "Parla Yuji Naka",
+     "Cosa manca ancora"
+    ]
+   },
+   {
+    "id": "news1",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Gang of Dragon era a buon punto",
+     "Volevo finirlo",
+     "I soldi finiti",
+     "E il gioco?"
+    ]
+   },
+   {
+    "id": "news2",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "StarRupture supera il milione",
+     "Il traguardo",
+     "La partenza"
+    ]
+   },
+   {
+    "id": "news3",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Elin, chi l’ha creato teme l’IA",
+     "Il post di noa"
+    ]
+   },
+   {
+    "id": "storia",
+    "nome": "Un gioco, una storia",
+    "colore": "#5b8a72",
+    "testata": "DAL FRIGO",
+    "titoli": [
+     "Katamari Damacy",
+     "La storia",
+     "La cosa geniale"
+    ]
+   }
+  ]
+ },
+ {
   "file": "2026-12-28",
   "data": "2026-12-28",
   "numero": "2",

@@ -41,6 +41,28 @@
         "Numero concreto e grande (news2)",
         "Nome d’autore forte (news3)"
       ]
+    },
+    {
+      "data": "2026-12-29",
+      "stato": "bozza",
+      "rubriche": [
+        "Approfondimento",
+        "Frigo News",
+        "Un gioco, una storia"
+      ],
+      "argomenti": [
+        "Sonic, codice sorgente di Sonic 1 e 2",
+        "Gang of Dragon, Nagoshi parla",
+        "StarRupture, 1 milione di copie",
+        "Elin e l’IA",
+        "Katamari Damacy"
+      ],
+      "attacchi": [
+        "Nome d’autore forte (news1)",
+        "Numero concreto e grande (news2)",
+        "nessun trigger: contrasto tra mestiere e IA (news3)",
+        "dettaglio di un’assenza in Europa (Dal Frigo)"
+      ]
     }
   ]
 }
