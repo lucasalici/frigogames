@@ -1,10 +1,101 @@
 {
- "data": "2026-12-29",
- "numero": "3",
+ "data": "2026-12-30",
+ "numero": "4",
  "rubriche": [
   {
    "id": "approfondimento",
    "nome": "Approfondimento",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2026-12-29",
+   "consigliato": "Il tema della settimana, visto dai giochi piccoli",
+   "punti": [
+    "fatto",
+    "numero",
+    "antefatto",
+    "dubbio"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "Steam 2026, i piccoli tra i grandi",
+     "sotto": "Meccha Chameleon sta con Resident Evil e Forza",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Chi è in cima",
+     "testo": "**Il 29 dicembre sono uscite le classifiche di Valve sul 2026.** Tra le nuove uscite che hanno incassato di più ci sono Slay the Spire 2 e Meccha Chameleon, nella stessa fascia di Call of Duty. La fascia si chiama Platino e raccoglie i primi 12.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "20 milioni",
+     "etichetta": "di copie vendute, ad agosto",
+     "testo": "Meccha Chameleon è un nascondino online uscito il 10 giugno. Chi si nasconde si dipinge per confondersi con lo sfondo.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Sul portatile",
+     "testo": "**La classifica di Steam Deck conta i giocatori unici dell’anno.** In Platino ci sono Megabonk, Balatro, Stardew Valley, Hades e The Binding of Isaac accanto a Cyberpunk 2077.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Cosa non si sa",
+     "testo": "**Valve non pubblica incassi né copie.** Dentro ogni fascia l’ordine è casuale, quindi non c’è un primo posto. I dati si fermano al 15 dicembre e l’aggiornamento finale è previsto il 15 gennaio.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Per me la riga più bella è quella del Deck: in mano reggono bene anche i giochi piccoli.",
+     "domanda": "A quale gioco piccolo hai dato più ore nel 2026?",
+     "fonti": [
+      {
+       "nome": "FullCleared",
+       "url": "https://fullcleared.com/news/steam-reveals-its-best-of-2026-games/"
+      },
+      {
+       "nome": "3DMGAME",
+       "url": "https://en.3dmgame.com/news/14942"
+      },
+      {
+       "nome": "PlayDay.One",
+       "url": "https://playday.one/2026/12/29/counter-strike-2-warframe-forza-horizon-lined-steams-top-sellers-of-2026/"
+      },
+      {
+       "nome": "Multiplayer.it",
+       "url": "https://multiplayer.it/notizie/meccha-chameleon-arriva-20-milioni-di-unita-vendute.html"
+      },
+      {
+       "nome": "Wikipedia: Meccha Chameleon",
+       "url": "https://en.wikipedia.org/wiki/Meccha_Chameleon"
+      }
+     ]
+    }
+   ],
+   "caption": "Un nascondino indie nella stessa fascia di Call of Duty.\n\nLa classifica delle nuove uscite misura gli incassi del 2026. Tra i giochi che incassano di più, a prescindere dall’anno di uscita, ci sono ancora Counter-Strike 2, Dota 2 e PUBG. Meccha Chameleon è anche tra i più giocati dell’anno insieme a Peak, R.E.P.O. e Stardew Valley.\n\nFonti: FullCleared, 3DMGAME, PlayDay.One, Multiplayer.it, Wikipedia.\n\nManda questa #frigonews a chi ti ha costretto a fare il camaleonte fino alle due di notte.",
+   "hashtag": [
+    "steam",
+    "mecchachameleon",
+    "indiegame"
+   ]
+  },
+  {
+   "id": "news1",
+   "nome": "Frigo News",
    "testata": "FRIGO NEWS",
    "colore": "#ffbd59",
    "tipo_notizia": "confermato",
@@ -13,169 +104,68 @@
    "punti": [
     "fatto",
     "numero",
-    "antefatto",
-    "voce",
-    "dubbio"
+    "voce"
    ],
    "card": [
     {
      "tipo": "piena",
-     "titolo": "Sonic, ecco il codice originale",
-     "sotto": "Dentro c’è anche la band mai vista",
+     "titolo": "Xanadu II, quindici anni dopo",
+     "sotto": "Il gioco di Falcom del 1995 si legge in inglese",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
-     "tipo": "testo",
-     "titolo": "Il regalo di Natale",
-     "testo": "**Il 25 dicembre è uscito il codice sorgente di Sonic 1 e 2,** cioè le istruzioni scritte dai programmatori per il Mega Drive. L’hanno diffuso Hidden Palace e DevStash, due gruppi che conservano vecchi giochi, grazie a un donatore anonimo.",
+     "tipo": "flash",
+     "titoletto": "Il regalo",
+     "testo": "**Il 25 dicembre** è uscita la traduzione amatoriale di The Legend of Xanadu II per PC Engine CD. Comprende testi, menu e dialoghi.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
-     "tipo": "testo",
-     "numero": "5.000",
-     "etichetta": "e più, i file originali",
-     "testo": "Ci sono livelli tagliati, funzioni mai usate e una versione per una gara di punteggio. C’è anche materiale di Dr. Robotnik’s Mean Bean Machine.",
+     "tipo": "flash",
+     "titoletto": "La lunga strada",
+     "testo": "Di lavoro. **Samuel Innes** ha cominciato a tradurre nel 2011. Il primo tentativo si è arenato; nel 2015 il progetto è ripartito.",
+     "numero": "15 anni",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
-     "tipo": "testo",
-     "titolo": "La band di Sonic",
-     "testo": "**Nel menu dei suoni Sonic doveva avere un gruppo.** Sono riemersi i disegni dei musicisti Max, Vector, Sharps e Mach. Per colori e animazioni i ricercatori hanno dovuto ricostruire.",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "testo",
-     "titolo": "Parla Yuji Naka",
-     "testo": "**Il co-creatore di Sonic ha commentato: “È davvero imbarazzante”.** La band non fece in tempo a entrare nel gioco. Nello spazio rimasto libero finì il coro che grida “Sega” all’avvio.",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "testo",
-     "titolo": "Cosa manca ancora",
-     "testo": "**La demo mostrata al Tokyo Toy Show del 1990 resta introvabile.** Dai file sono riemersi pezzi dello scenario, come colline, palme e un grande cartello Sega.",
+     "tipo": "flash",
+     "titoletto": "La squadra",
+     "testo": "**John Brandwood** ha curato la programmazione e pubblicato la versione 1.0. Il gruppo dichiara di non aver usato l’IA per testi e codice.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "chiusa",
-     "posizione": "Per me il bello di questi file sono gli scarti: fanno vedere il gioco mentre lo stavano costruendo.",
-     "domanda": "Quale livello tagliato vorresti giocare?",
+     "posizione": "Per me chi passa anni a tradurre un gioco rimasto in Giappone fa un lavoro di memoria.",
+     "domanda": "Quale gioco mai tradotto vorresti capire?",
      "fonti": [
       {
-       "nome": "Sonic City",
-       "url": "https://sonic-city.net/2026/12/28/sonic-1-sonic-2-mean-bean-machine-source-code-hidden-palace/"
+       "nome": "Time Extension",
+       "url": "https://www.timeextension.com/news/2026/12/pc-engine-cd-rpg-the-legend-of-xanadu-ii-receives-english-fan-translation-years-in-the-making"
       },
       {
-       "nome": "SavePoint",
-       "url": "https://savepointmag.com/2026/12/27/sonic-1-2-original-source-code-hidden-palace-cut-zones/"
+       "nome": "CDRomance",
+       "url": "https://cdromance.com/news/falcom-s-the-legend-of-xanadu-ii-gets-a-full-english-fan-translation-on-pc-engine-cd"
       },
       {
-       "nome": "Power Up Gaming",
-       "url": "https://powerupgaming.co.uk/2026/12/26/sonic-source-code-tokyo-toy-show-lost-levels/"
-      },
-      {
-       "nome": "EAA FPS News",
-       "url": "https://fpsjp.net/archives/608917"
+       "nome": "Noisy Pixel",
+       "url": "https://noisypixel.net/the-legend-of-xanadu-ii-english-fan-translation-no-ai/"
       }
      ]
     }
    ],
-   "caption": "Sotto l’albero di Natale è finito il codice di Sonic.\n\nTra i file c’è una lista di 17 zone, pensata quando Sonic 2 doveva avere i viaggi nel tempo. C’è pure un tanuki robot usato per le prove a due giocatori prima che arrivasse Tails (sì, un cane procione di ferro).\n\nNon è una pubblicazione ufficiale di Sega: il materiale viene da un donatore anonimo.\n\nFonti: Sonic City, SavePoint, Power Up Gaming, EAA FPS News.\n\nManda questa #frigonews a chi da piccolo teneva il secondo pad e faceva Tails.",
+   "caption": "Un gioco di ruolo del 1995 rimasto in Giappone adesso parla inglese.\n\nL’italiano non c’è. La patch non contiene il gioco: serve una copia della propria edizione giapponese. Funziona su console originale, emulatori e MiSTer. Il primo Legend of Xanadu aveva ricevuto la sua traduzione a ottobre.\n\nFonti: Time Extension, CDRomance, Noisy Pixel.\n\nManda questa #frigonews a chi ha giocato interi RPG in giapponese andando a tentativi.",
    "hashtag": [
-    "sonic",
-    "megadrive",
+    "xanadu",
+    "pcengine",
     "retrogaming"
-   ],
-   "consigliato": "Retro per tutti: il codice di Sonic e la band mai vista"
-  },
-  {
-   "id": "news1",
-   "nome": "Frigo News",
-   "testata": "FRIGO NEWS",
-   "colore": "#ffbd59",
-   "tipo_notizia": "confermato",
-   "data_fatto": "2026-12-27",
-   "punti": [
-    "voce",
-    "antefatto",
-    "dubbio"
-   ],
-   "card": [
-    {
-     "tipo": "piena",
-     "titolo": "Gang of Dragon era a buon punto",
-     "sotto": "Parla il creatore di Yakuza, senza più studio",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "flash",
-     "titoletto": "Volevo finirlo",
-     "testo": "“Era arrivato più o meno alla **versione alpha** e avrei voluto portarlo fino in fondo”",
-     "chi": "Toshihiro Nagoshi, in diretta con Famitsu il 27 dicembre (tradotto)",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "flash",
-     "titoletto": "I soldi finiti",
-     "testo": "A marzo è emerso che **NetEase,** il finanziatore, avrebbe chiuso i rubinetti a maggio. Il 31 ottobre lo studio si è sciolto.",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "flash",
-     "titoletto": "E il gioco?",
-     "testo": "Nagoshi **non ha detto che fine farà.** Lavora quasi da freelance e avverte che per un nuovo annuncio potrebbe servire tempo.",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "chiusa",
-     "posizione": "Per me un gioco arrivato all’alpha meriterebbe almeno di essere mostrato, se chi ha i diritti lo permette.",
-     "domanda": "Quale gioco cancellato ti è rimasto in testa?",
-     "fonti": [
-      {
-       "nome": "Famitsu",
-       "url": "https://www.famitsu.com/article/202612/98738"
-      },
-      {
-       "nome": "Automaton West",
-       "url": "https://automaton-media.com/en/news/nagoshi-studio-had-gang-of-dragon-alpha-version-ready-right-before-its-closure-toshihiro-nagoshi-reveals-i-wanted-to-see-it-through-to-the-end/"
-      },
-      {
-       "nome": "Gematsu",
-       "url": "https://www.gematsu.com/2026/03/netease-games-to-stop-funding-nagoshi-studio-in-may"
-      },
-      {
-       "nome": "VGC",
-       "url": "https://www.videogameschronicle.com/news/nagoshi-studio-officially-closes-after-netease-cuts-funding/"
-      }
-     ]
-    }
-   ],
-   "caption": "Il creatore di Yakuza è tornato davanti a una telecamera.\n\nGang of Dragon, annunciato a dicembre 2025, era il primo gioco di Nagoshi Studio. L’alpha è una versione giocabile ma ancora incompleta. Il pubblico ne ha visto soltanto un trailer.\n\nFonti: Famitsu, Automaton West, Gematsu, VGC.\n\nManda questa #frigonews a chi ha passato più ore nei karaoke di Kamurocho che nella storia.",
-   "hashtag": [
-    "gangofdragon",
-    "yakuza",
-    "videogiochi"
-   ],
-   "consigliato": "Il creatore di Yakuza racconta il gioco mai uscito"
+   ]
   },
   {
    "id": "news2",
@@ -183,62 +173,63 @@
    "testata": "FRIGO NEWS",
    "colore": "#ffbd59",
    "tipo_notizia": "confermato",
-   "data_fatto": "2026-12-28",
+   "data_fatto": "2026-12-27",
+   "consigliato": "Cartuccia vera o download: riguarda chi compra qui",
    "punti": [
-    "numero",
-    "antefatto"
+    "voce",
+    "dubbio"
    ],
    "card": [
     {
      "tipo": "piena",
-     "titolo": "StarRupture supera il milione",
-     "sotto": "Festeggia lo studio polacco di Green Hell",
+     "titolo": "Key Card, PM Studios dice no",
+     "sotto": "Su Switch 2 mette i giochi interi nella cartuccia",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "flash",
-     "titoletto": "Il traguardo",
-     "testo": "Copie vendute **su Steam.** Il conto è di Creepy Jar, in un comunicato del 28 dicembre alla Borsa di Varsavia.",
-     "numero": "1 milione",
+     "titoletto": "La scelta",
+     "testo": "“Non abbiamo mai preso in considerazione la **Game-Key Card**”",
+     "chi": "Michael Yum, capo e cofondatore di PM Studios, a Nintendo Everything (tradotto)",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "flash",
-     "titoletto": "La partenza",
-     "testo": "È in **accesso anticipato,** cioè ancora in lavorazione, dal 6 gennaio. Circa metà delle copie è arrivata nei primi 11 giorni.",
+     "titoletto": "Attenzione alla confezione",
+     "testo": "Yum avverte che **in alcune regioni** certe edizioni curate da altri potranno usare le Key Card.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "chiusa",
-     "posizione": "Per me il milione pesa, ma il voto vero arriverà con la versione completa.",
-     "domanda": "Compri mai i giochi in accesso anticipato?",
+     "posizione": "Per me chi compra una scatola in negozio dovrebbe trovarci dentro il gioco.",
+     "domanda": "Compri una Key Card o passi oltre?",
      "fonti": [
       {
-       "nome": "Investing.com Polska",
-       "url": "https://pl.investing.com/news/global-filings/pilne-creepy-jar-sa-starrupture-przekroczyla-1-milion-sprzedanych-egzemplarzy-generujac-ponad-167-mln-usd-przychodow-brutto-93CH-1697544"
+       "nome": "Nintendo Everything",
+       "url": "https://nintendoeverything.com/this-nintendo-switch-2-third-party-publisher-is-convincing-companies-to-avoid-game-key-cards/"
       },
       {
-       "nome": "StupidDope",
-       "url": "https://stupiddope.com/2026/12/starrupture-passes-1-million-copies-sold-on-steam-and-version-1-0-slips-to-late-2027/"
+       "nome": "Multiplayer.it",
+       "url": "https://multiplayer.it/notizie/pm-studios-afferma-di-aver-convinto-molti-partner-a-evitare-le-schede-con-chiave-di-gioco-di-switch-2.html"
       },
       {
-       "nome": "Console PC Gaming",
-       "url": "https://consolepcgaming.com/starrupture-one-million-copies-early-access-steam/"
+       "nome": "Nintendo Wire",
+       "url": "https://nintendowire.com/news/2026/12/28/switch-2-game-publisher-pm-studios-reportedly-convincing-partners-to-avoid-game-key-card-releases/"
       }
      ]
     }
    ],
-   "caption": "Da Varsavia arriva un numero tondo.\n\nStarRupture è il gioco di Creepy Jar, lo studio di Green Hell. Il dato delle vendite è una stima preliminare della società. Secondo StupidDope la versione 1.0 è attesa nella seconda metà del 2027.\n\nFonti: Investing.com Polska, StupidDope, Console PC Gaming.\n\nManda questa #frigonews a chi compra in accesso anticipato e poi aspetta la 1.0 per giocare.",
+   "caption": "Un editore dice di aver fatto cambiare idea ad alcuni partner.\n\nLa Game-Key Card è una scheda che si inserisce nella console ma non contiene il gioco, che va scaricato. PM Studios pubblica tra gli altri Avatar Legends e porta nei negozi Dispatch. Yum racconta che alcuni partner la volevano per guadagnare di più o vendere meglio.\n\nFonti: Nintendo Everything, Multiplayer.it, Nintendo Wire.\n\nManda questa #frigonews a chi controlla il retro della scatola prima di pagare.",
    "hashtag": [
-    "starrupture",
-    "steam",
-    "indiegame"
+    "switch2",
+    "gamekeycard",
+    "nintendo"
    ]
   },
   {
@@ -247,100 +238,48 @@
    "testata": "FRIGO NEWS",
    "colore": "#ffbd59",
    "tipo_notizia": "confermato",
-   "data_fatto": "2026-12-27",
+   "data_fatto": "2026-12-29",
    "punti": [
-    "voce"
+    "qui"
    ],
    "card": [
     {
      "tipo": "piena",
-     "titolo": "Elin, chi l’ha creato teme l’IA",
-     "sotto": "Dopo vent’anni di lavoro arrivano i dubbi",
+     "titolo": "Dark Heresy slitta a febbraio",
+     "sotto": "Il nuovo gioco di ruolo di Owlcat aspetta un mese",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "flash",
-     "titoletto": "Il post di noa",
-     "testo": "“Ne ho risentito parecchio”, scrive noa il 27 dicembre. E aggiunge che la barriera fatta di **tempo ed esperienza** in un anno è quasi sparita.",
+     "titoletto": "La nuova data",
+     "testo": "Esce il **25 febbraio 2027** su PC, PS5 e Xbox Series X e S, invece del 28 gennaio. La beta chiude l’11 febbraio.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "chiusa",
-     "posizione": "Per me vent’anni di mestiere si vedono nelle scelte, anche quando uno strumento accorcia il lavoro.",
-     "domanda": "Ti cambia sapere che un gioco usa l’IA?",
+     "posizione": "Per me quattro settimane in più si aspettano volentieri, se il gioco arriva più solido.",
+     "domanda": "Preferisci un rinvio o una patch al lancio?",
      "fonti": [
       {
-       "nome": "Automaton West",
-       "url": "https://automaton-media.com/en/news/elona-and-elin-solo-developer-voices-worries-over-rapid-ai-advancements-impacting-experienced-indie-creators/"
+       "nome": "Multiplayer.it",
+       "url": "https://multiplayer.it/notizie/warhammer-40000-dark-heresy-e-stato-rinviato-nuova-data-di-uscita.html"
       },
       {
-       "nome": "Game*Spark",
-       "url": "https://www.gamespark.jp/article/2026/12/28/176592.html"
+       "nome": "RPG Site",
+       "url": "https://www.rpgsite.net/news/22010-warhammer-40k-dark-heresy-release-date-delayed-ps5-xbox-series-pc-steam-gog-switch-2"
       }
      ]
     }
    ],
-   "caption": "Dopo vent’anni di giochi fatti da solo, quanto vale ancora l’esperienza?\n\nnoa ha creato Elona e il suo seguito Elin, in accesso anticipato su Steam da novembre 2024: secondo Automaton West ha superato le 350.000 copie. Nel post cita due modelli recenti, GPT-6.3 Astra e Opus 5.6. La passione per Elin, scrive, è quella di prima.\n\nFonti: Automaton West, Game*Spark.\n\nManda questa #frigonews a chi ha passato anni a salire di livello, nei giochi e fuori.",
+   "caption": "Chi aveva segnato il 28 gennaio può spostare il promemoria.\n\nWarhammer 40,000: Dark Heresy è il prossimo gioco di ruolo di Owlcat, lo studio di Rogue Trader. La versione per Switch 2 arriverà più avanti, senza una data.\n\nFonti: Multiplayer.it, RPG Site.\n\nManda questa #frigonews a chi a Warhammer passa più tempo a creare il personaggio che a giocare.",
    "hashtag": [
-    "elin",
-    "indiegame",
-    "ia"
-   ]
-  },
-  {
-   "id": "storia",
-   "nome": "Un gioco, una storia",
-   "testata": "DAL FRIGO",
-   "colore": "#5b8a72",
-   "card": [
-    {
-     "tipo": "apertura",
-     "titolo": "Katamari Damacy",
-     "sotto": "Rotola di tutto, ma in Europa non arrivò",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "testo",
-     "titolo": "La storia",
-     "testo": "**Keita Takahashi aveva studiato scultura e in Namco lavorava come artista.** Tra gli spunti c’era il tamakorogashi, la palla gigante spinta nelle feste sportive scolastiche. Il prototipo richiese circa sei mesi, con oggetti creati da studenti.",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "testo",
-     "titolo": "La cosa geniale",
-     "testo": "**Bastano le due levette del pad.** Niente potenziamenti: rotoli, raccogli quello che trovi e la palla cresce da un metro fino a oltre 500.",
-     "foto": {
-      "file": "img/segnaposto.jpg"
-     }
-    },
-    {
-     "tipo": "chiusa",
-     "domanda": "Che cosa attaccheresti per primo alla palla?",
-     "fonti": [
-      {
-       "nome": "Katamari Damacy (Wikipedia)",
-       "url": "https://en.wikipedia.org/wiki/Katamari_Damacy"
-      },
-      {
-       "nome": "Game Developer: postmortem di Takahashi",
-       "url": "https://gamedeveloper.com/design/postmortem-the-singular-design-of-namco-s-katamari-damacy-2004-"
-      }
-     ]
-    }
-   ],
-   "caption": "Uscì in Giappone a marzo 2004 e in Nord America a settembre, su PlayStation 2. L’Europa rimase fuori (pare fosse considerato troppo strambo per il mercato europeo).\n\nPer comprarlo qui c’è voluto il remaster Katamari Damacy Reroll, uscito in tutto il mondo il 7 dicembre 2018 su PC e Switch.\n\nFonti: Wikipedia, Game Developer.",
-   "hashtag": [
-    "katamaridamacy",
-    "ps2",
-    "retrogaming"
+    "darkheresy",
+    "warhammer40k",
+    "owlcat"
    ]
   }
  ]

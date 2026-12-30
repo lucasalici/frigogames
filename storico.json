@@ -63,6 +63,25 @@
         "nessun trigger: contrasto tra mestiere e IA (news3)",
         "dettaglio di un’assenza in Europa (Dal Frigo)"
       ]
+    },
+    {
+      "data": "2026-12-30",
+      "stato": "bozza",
+      "rubriche": [
+        "Approfondimento",
+        "Frigo News"
+      ],
+      "argomenti": [
+        "Steam, classifiche Best of 2026",
+        "The Legend of Xanadu II tradotto",
+        "PM Studios e le Game-Key Card",
+        "Warhammer 40,000: Dark Heresy rinviato"
+      ],
+      "attacchi": [
+        "Numero concreto e grande (news1)",
+        "nessun trigger: una scelta controcorrente (news2)",
+        "nessun trigger: la data che si sposta (news3)"
+      ]
     }
   ]
 }

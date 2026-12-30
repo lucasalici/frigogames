@@ -1,0 +1,286 @@
+{
+ "data": "2026-12-30",
+ "numero": "4",
+ "rubriche": [
+  {
+   "id": "approfondimento",
+   "nome": "Approfondimento",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2026-12-29",
+   "consigliato": "Il tema della settimana, visto dai giochi piccoli",
+   "punti": [
+    "fatto",
+    "numero",
+    "antefatto",
+    "dubbio"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "Steam 2026, i piccoli tra i grandi",
+     "sotto": "Meccha Chameleon sta con Resident Evil e Forza",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Chi è in cima",
+     "testo": "**Il 29 dicembre sono uscite le classifiche di Valve sul 2026.** Tra le nuove uscite che hanno incassato di più ci sono Slay the Spire 2 e Meccha Chameleon, nella stessa fascia di Call of Duty. La fascia si chiama Platino e raccoglie i primi 12.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "20 milioni",
+     "etichetta": "di copie vendute, ad agosto",
+     "testo": "Meccha Chameleon è un nascondino online uscito il 10 giugno. Chi si nasconde si dipinge per confondersi con lo sfondo.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Sul portatile",
+     "testo": "**La classifica di Steam Deck conta i giocatori unici dell’anno.** In Platino ci sono Megabonk, Balatro, Stardew Valley, Hades e The Binding of Isaac accanto a Cyberpunk 2077.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Cosa non si sa",
+     "testo": "**Valve non pubblica incassi né copie.** Dentro ogni fascia l’ordine è casuale, quindi non c’è un primo posto. I dati si fermano al 15 dicembre e l’aggiornamento finale è previsto il 15 gennaio.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Per me la riga più bella è quella del Deck: in mano reggono bene anche i giochi piccoli.",
+     "domanda": "A quale gioco piccolo hai dato più ore nel 2026?",
+     "fonti": [
+      {
+       "nome": "FullCleared",
+       "url": "https://fullcleared.com/news/steam-reveals-its-best-of-2026-games/"
+      },
+      {
+       "nome": "3DMGAME",
+       "url": "https://en.3dmgame.com/news/14942"
+      },
+      {
+       "nome": "PlayDay.One",
+       "url": "https://playday.one/2026/12/29/counter-strike-2-warframe-forza-horizon-lined-steams-top-sellers-of-2026/"
+      },
+      {
+       "nome": "Multiplayer.it",
+       "url": "https://multiplayer.it/notizie/meccha-chameleon-arriva-20-milioni-di-unita-vendute.html"
+      },
+      {
+       "nome": "Wikipedia: Meccha Chameleon",
+       "url": "https://en.wikipedia.org/wiki/Meccha_Chameleon"
+      }
+     ]
+    }
+   ],
+   "caption": "Un nascondino indie nella stessa fascia di Call of Duty.\n\nLa classifica delle nuove uscite misura gli incassi del 2026. Tra i giochi che incassano di più, a prescindere dall’anno di uscita, ci sono ancora Counter-Strike 2, Dota 2 e PUBG. Meccha Chameleon è anche tra i più giocati dell’anno insieme a Peak, R.E.P.O. e Stardew Valley.\n\nFonti: FullCleared, 3DMGAME, PlayDay.One, Multiplayer.it, Wikipedia.\n\nManda questa #frigonews a chi ti ha costretto a fare il camaleonte fino alle due di notte.",
+   "hashtag": [
+    "steam",
+    "mecchachameleon",
+    "indiegame"
+   ]
+  },
+  {
+   "id": "news1",
+   "nome": "Frigo News",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2026-12-25",
+   "retro": true,
+   "punti": [
+    "fatto",
+    "numero",
+    "voce"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "Xanadu II, quindici anni dopo",
+     "sotto": "Il gioco di Falcom del 1995 si legge in inglese",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Il regalo",
+     "testo": "**Il 25 dicembre** è uscita la traduzione amatoriale di The Legend of Xanadu II per PC Engine CD. Comprende testi, menu e dialoghi.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "La lunga strada",
+     "testo": "Di lavoro. **Samuel Innes** ha cominciato a tradurre nel 2011. Il primo tentativo si è arenato; nel 2015 il progetto è ripartito.",
+     "numero": "15 anni",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "La squadra",
+     "testo": "**John Brandwood** ha curato la programmazione e pubblicato la versione 1.0. Il gruppo dichiara di non aver usato l’IA per testi e codice.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Per me chi passa anni a tradurre un gioco rimasto in Giappone fa un lavoro di memoria.",
+     "domanda": "Quale gioco mai tradotto vorresti capire?",
+     "fonti": [
+      {
+       "nome": "Time Extension",
+       "url": "https://www.timeextension.com/news/2026/12/pc-engine-cd-rpg-the-legend-of-xanadu-ii-receives-english-fan-translation-years-in-the-making"
+      },
+      {
+       "nome": "CDRomance",
+       "url": "https://cdromance.com/news/falcom-s-the-legend-of-xanadu-ii-gets-a-full-english-fan-translation-on-pc-engine-cd"
+      },
+      {
+       "nome": "Noisy Pixel",
+       "url": "https://noisypixel.net/the-legend-of-xanadu-ii-english-fan-translation-no-ai/"
+      }
+     ]
+    }
+   ],
+   "caption": "Un gioco di ruolo del 1995 rimasto in Giappone adesso parla inglese.\n\nL’italiano non c’è. La patch non contiene il gioco: serve una copia della propria edizione giapponese. Funziona su console originale, emulatori e MiSTer. Il primo Legend of Xanadu aveva ricevuto la sua traduzione a ottobre.\n\nFonti: Time Extension, CDRomance, Noisy Pixel.\n\nManda questa #frigonews a chi ha giocato interi RPG in giapponese andando a tentativi.",
+   "hashtag": [
+    "xanadu",
+    "pcengine",
+    "retrogaming"
+   ]
+  },
+  {
+   "id": "news2",
+   "nome": "Frigo News",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2026-12-27",
+   "consigliato": "Cartuccia vera o download: riguarda chi compra qui",
+   "punti": [
+    "voce",
+    "dubbio"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "Key Card, PM Studios dice no",
+     "sotto": "Su Switch 2 mette i giochi interi nella cartuccia",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "La scelta",
+     "testo": "“Non abbiamo mai preso in considerazione la **Game-Key Card**”",
+     "chi": "Michael Yum, capo e cofondatore di PM Studios, a Nintendo Everything (tradotto)",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Attenzione alla confezione",
+     "testo": "Yum avverte che **in alcune regioni** certe edizioni curate da altri potranno usare le Key Card.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Per me chi compra una scatola in negozio dovrebbe trovarci dentro il gioco.",
+     "domanda": "Compri una Key Card o passi oltre?",
+     "fonti": [
+      {
+       "nome": "Nintendo Everything",
+       "url": "https://nintendoeverything.com/this-nintendo-switch-2-third-party-publisher-is-convincing-companies-to-avoid-game-key-cards/"
+      },
+      {
+       "nome": "Multiplayer.it",
+       "url": "https://multiplayer.it/notizie/pm-studios-afferma-di-aver-convinto-molti-partner-a-evitare-le-schede-con-chiave-di-gioco-di-switch-2.html"
+      },
+      {
+       "nome": "Nintendo Wire",
+       "url": "https://nintendowire.com/news/2026/12/28/switch-2-game-publisher-pm-studios-reportedly-convincing-partners-to-avoid-game-key-card-releases/"
+      }
+     ]
+    }
+   ],
+   "caption": "Un editore dice di aver fatto cambiare idea ad alcuni partner.\n\nLa Game-Key Card è una scheda che si inserisce nella console ma non contiene il gioco, che va scaricato. PM Studios pubblica tra gli altri Avatar Legends e porta nei negozi Dispatch. Yum racconta che alcuni partner la volevano per guadagnare di più o vendere meglio.\n\nFonti: Nintendo Everything, Multiplayer.it, Nintendo Wire.\n\nManda questa #frigonews a chi controlla il retro della scatola prima di pagare.",
+   "hashtag": [
+    "switch2",
+    "gamekeycard",
+    "nintendo"
+   ]
+  },
+  {
+   "id": "news3",
+   "nome": "Frigo News",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2026-12-29",
+   "punti": [
+    "qui"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "Dark Heresy slitta a febbraio",
+     "sotto": "Il nuovo gioco di ruolo di Owlcat aspetta un mese",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "La nuova data",
+     "testo": "Esce il **25 febbraio 2027** su PC, PS5 e Xbox Series X e S, invece del 28 gennaio. La beta chiude l’11 febbraio.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Per me quattro settimane in più si aspettano volentieri, se il gioco arriva più solido.",
+     "domanda": "Preferisci un rinvio o una patch al lancio?",
+     "fonti": [
+      {
+       "nome": "Multiplayer.it",
+       "url": "https://multiplayer.it/notizie/warhammer-40000-dark-heresy-e-stato-rinviato-nuova-data-di-uscita.html"
+      },
+      {
+       "nome": "RPG Site",
+       "url": "https://www.rpgsite.net/news/22010-warhammer-40k-dark-heresy-release-date-delayed-ps5-xbox-series-pc-steam-gog-switch-2"
+      }
+     ]
+    }
+   ],
+   "caption": "Chi aveva segnato il 28 gennaio può spostare il promemoria.\n\nWarhammer 40,000: Dark Heresy è il prossimo gioco di ruolo di Owlcat, lo studio di Rogue Trader. La versione per Switch 2 arriverà più avanti, senza una data.\n\nFonti: Multiplayer.it, RPG Site.\n\nManda questa #frigonews a chi a Warhammer passa più tempo a creare il personaggio che a giocare.",
+   "hashtag": [
+    "darkheresy",
+    "warhammer40k",
+    "owlcat"
+   ]
+  }
+ ]
+}

@@ -1,5 +1,57 @@
 [
  {
+  "file": "2026-12-30",
+  "data": "2026-12-30",
+  "numero": "4",
+  "rubriche": [
+   {
+    "id": "approfondimento",
+    "nome": "Approfondimento",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Steam 2026, i piccoli tra i grandi",
+     "Chi è in cima",
+     "Sul portatile",
+     "Cosa non si sa"
+    ]
+   },
+   {
+    "id": "news1",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Xanadu II, quindici anni dopo",
+     "Il regalo",
+     "La lunga strada",
+     "La squadra"
+    ]
+   },
+   {
+    "id": "news2",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Key Card, PM Studios dice no",
+     "La scelta",
+     "Attenzione alla confezione"
+    ]
+   },
+   {
+    "id": "news3",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Dark Heresy slitta a febbraio",
+     "La nuova data"
+    ]
+   }
+  ]
+ },
+ {
   "file": "2026-12-29",
   "data": "2026-12-29",
   "numero": "3",
