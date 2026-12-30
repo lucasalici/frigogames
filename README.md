@@ -8,6 +8,8 @@ Il quotidiano di Frigogames, da sfogliare a caroselli sul telefono: in verticale
 
 **[Apri il Frigogames](https://lucasalici.github.io/frigogames/)**
 
+Versione 0.90
+
 ## Cosa fa
 
 - L'app si apre sul sommario: ogni riquadro dice a che punto è il carosello.
