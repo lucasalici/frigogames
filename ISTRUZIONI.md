@@ -30,6 +30,14 @@ Vale su ogni regola di rotazione precedente. Il giorno è quello di Roma e sta a
 - Martedì e giovedì: anche Dal Frigo.
 - Venerdì: anche Box uscite con i giochi della settimana successiva (da lunedì a domenica) e Fatti in Italia come riepilogo degli ultimi 7 giorni, con fatti di un mese al massimo. Per queste due rubriche non vale il limite delle 24 ore: ogni voce porta la sua data. Se in settimana non c’è materiale italiano verificato, Fatti in Italia salta e lo scrivi nel registro.
 
+## Che cosa merita spazio (richiesta di Luca, 30 dicembre)
+- Prima i temi con una visione lunga: dove sta andando l’industria, chi lavora ai giochi, conservazione e retrogaming, prezzi e possesso, regole, fenomeni della community, la storia che sta dietro una notizia.
+- La notizia del giorno è lo spunto. Il racconto deve dire da dove viene la cosa, perché conta e che cosa può cambiare, solo con fatti verificati.
+- La semplice notizia su un singolo gioco (rinvio, data, trailer, patch, sconto, classifica di vendita) entra solo se non c’è niente di meglio. Vale per l’Approfondimento e per le Frigo News. Se entra, scrivi nel registro perché.
+- Cerca il tema prima di riempire le Frigo News. Nel registro indica per l’Approfondimento la domanda a cui risponde.
+- Deve essere piacevole da leggere: un filo da una slide all’altra, persone ed esempi concreti, niente elenco di dati.
+- Il limite sulle date resta quello: lo spunto ha al massimo 3 giorni, l’antefatto può andare indietro quanto serve.
+
 ## Punto di vista italiano ed europeo (richiesta di Luca)
 - Si sceglie in base a quanto conta per chi gioca in Italia: esce qui, costa qui, è in italiano, c'è di mezzo uno studio italiano o europeo, o una regola europea (DSA, PEGI, tutela dei consumatori). Una notizia solo americana o giapponese entra se cambia qualcosa anche qui, o se è troppo grossa per saltarla.
 - Per ogni notizia cerca l'aggancio italiano o europeo e verificalo. Se non c'è, non inventarlo.
@@ -61,7 +69,7 @@ Nel riepilogo ricorda a Luca che le sue foto restano sul telefono per 60 giorni:
 
 ## Impaginazione (come i caroselli Instagram pubblicati)
 - I titoli hanno spaziatura tra le lettere -40 (richiesta di Luca): lo fa l'app, non serve nulla nel JSON.
-- Approfondimento (decisione di Luca, 27 dicembre: sostituisce la Prima pagina): una sola notizia, il carosello più lungo dell'edizione, 7 slide al massimo (minimo 5). `id`: `approfondimento`, `nome`: `Approfondimento`, `testata`: sempre `FRIGO NEWS`, `tipo_notizia` e `data_fatto` nella rubrica. Copertina `piena`, poi card `testo` con `titolo` di 3-5 parole e `testo` di 280 caratteri al massimo, ognuna con un fatto nuovo, poi `chiusa`. Una slide dice che cosa non si sa ancora. Si sceglie la notizia con più materiale controllato: se i fatti non bastano per 5 slide, se ne sceglie un'altra. Non può essere la stessa di una Frigo News del giorno.
+- Approfondimento (decisione di Luca, 27 dicembre: sostituisce la Prima pagina): una sola notizia, il carosello più lungo dell'edizione, 7 slide al massimo (minimo 5). `id`: `approfondimento`, `nome`: `Approfondimento`, `testata`: sempre `FRIGO NEWS`, `tipo_notizia` e `data_fatto` nella rubrica. Copertina `piena`, poi card `testo` con `titolo` di 3-5 parole e `testo` di 280 caratteri al massimo, ognuna con un fatto nuovo, poi `chiusa`. Una slide dice che cosa non si sa ancora. Si sceglie il tema con la visione più lunga (vedi “Che cosa merita spazio”) e materiale controllato: se i fatti non bastano per 5 slide, se ne sceglie un altro. Non può essere la stessa di una Frigo News del giorno.
 - Card con un numero: `testo` con `numero` (la cifra grande), `etichetta` (cosa conta) e `testo`. Card di fatti: `testo` con `titolo` e `fatti` (3 righe brevi). Solo numeri e fatti controllati sulle fonti.
 - La slide `chiusa` è facoltativa. È quella con opinione, domanda e fonti: Luca può toglierla dall’app con “Slide”, poi “Togli la slide opinione”. Scrivila sempre, per ultima.
 - Ogni carosello da pubblicare chiude con la slide `chiusa`: `posizione` (l'opinione di Luca in una o due frasi, in prima persona singolare: “Per me…”, “Penso che…”. Il titolo “La mia opinione” lo mette l'app), `domanda` (precisa), `fonti`. In tutto al massimo 30 parole. La posizione è una proposta di Claude: va online con l’edizione e Luca può correggerla o togliere la slide prima di pubblicare su Instagram.
@@ -93,7 +101,7 @@ Prima di scrivere, conta un punto per ogni sì:
 Un punto non vale se il fatto non è verificato, se sta in 30 parole insieme a un altro o se togliendolo si capisce tutto lo stesso.
 - Slide = punti + 2 (copertina e `chiusa`), senza contare “segui”. 0 punti: non è un carosello, si scarta. 1 punto: 3 slide. 2: 4 slide. 3: 5 slide. 4 o 5: 6 o 7 slide, candidata ad Approfondimento.
 - I massimi restano 7, 5, 4 e 3. Se una notizia ha più punti dello spazio, sale di posto oppure il punto più debole va in caption. Non si aggiungono slide per arrivare al massimo.
-- L'Approfondimento è la notizia con più punti. Le Frigo News vanno dalla più ricca alla più breve; a parità di punti decide il peso.
+- L'Approfondimento segue “Che cosa merita spazio”: i punti decidono quante slide ha, non da soli quale tema sia. Le Frigo News vanno dalla più ricca alla più breve; a parità di punti decide il peso.
 - Scrivi i punti che hanno una slide nel campo `punti` della rubrica, per esempio `"punti": ["fatto", "qui"]`. Nel registro metti una riga per notizia: punti trovati, slide e che cosa è finito in caption.
 
 Notizia singola, modello flash:
