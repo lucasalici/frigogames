@@ -1,7 +1,7 @@
 {
   "orario": "06:20",
   "fuso": "Europe/Rome",
-  "modalita": "bozza",
+  "modalita": "automatica",
   "rubriche_fisse": [
     "Approfondimento",
     "Frigo News"
