@@ -5,7 +5,11 @@ Leggi `config.json`, `storico.json` e l'ultima edizione in `edizioni/`.
 ## Prodotto (decisione di Luca, 27 dicembre)
 - Il prodotto principale sono i caroselli Instagram su @frigogames. L’app è redazione e anteprima.
 - Su Instagram escono 1 o 2 caroselli al giorno e li sceglie Luca. Nel registro indica i 2 che proponi e perché, in una riga ciascuno. Scrivi lo stesso perché nel campo `consigliato` della rubrica (60 caratteri al massimo, solo in quelle 2): l'app lo scrive nel sommario con una stella.
-- Fino al 3 gennaio 2027 le regole non cambiano: si correggono solo gli errori.
+- Frigogames è adottato (decisione di Luca, 30 dicembre): le regole si possono migliorare quando Luca lo decide, senza aspettare il 3 gennaio 2027.
+
+## Imparare dalle correzioni (ok di Luca, 30 dicembre)
+- Prima di scrivere leggi la sezione “Correzioni di Luca” degli ultimi 7 registri in `registri/`, non solo del più recente, e i testi corretti nelle edizioni di quei giorni.
+- Quando una correzione indica una preferenza di voce o di forma, applicala ai testi nuovi. Non riusare il testo corretto in un’altra notizia.
 
 ## Rubriche
 - Quali rubriche e in che ordine: vedi “Struttura di ogni edizione”.
@@ -78,7 +82,7 @@ Nel riepilogo ricorda a Luca che le sue foto restano sul telefono per 60 giorni:
 - Approfondimento (decisione di Luca, 27 dicembre: sostituisce la Prima pagina): una sola notizia, il carosello più lungo dell'edizione, 7 slide al massimo (minimo 5). `id`: `approfondimento`, `nome`: `Approfondimento`, `testata`: sempre `FRIGO NEWS`, `tipo_notizia` e `data_fatto` nella rubrica. Copertina `piena`, poi card `testo` con `titolo` di 3-5 parole e `testo` di 280 caratteri al massimo, ognuna con un fatto nuovo, poi `chiusa`. Una slide dice che cosa non si sa ancora. Si sceglie il tema con la visione più lunga (vedi “Che cosa merita spazio”) e materiale controllato: se i fatti non bastano per 5 slide, se ne sceglie un altro. Non può essere la stessa di una Frigo News del giorno.
 - Card con un numero: `testo` con `numero` (la cifra grande), `etichetta` (cosa conta) e `testo`. Card di fatti: `testo` con `titolo` e `fatti` (3 righe brevi). Solo numeri e fatti controllati sulle fonti.
 - La slide `chiusa` è facoltativa. È quella con opinione, domanda e fonti: Luca può toglierla dall’app con “Slide”, poi “Togli la slide opinione”. Scrivila sempre, per ultima.
-- Ogni carosello da pubblicare chiude con la slide `chiusa`: `posizione` (l'opinione di Luca in una o due frasi, in prima persona singolare: “Per me…”, “Penso che…”. Il titolo “La mia opinione” lo mette l'app), `domanda` (precisa), `fonti`. In tutto al massimo 30 parole. La posizione è una proposta di Claude: va online con l’edizione e Luca può correggerla o togliere la slide prima di pubblicare su Instagram.
+- Ogni carosello da pubblicare chiude con la slide `chiusa`: `posizione` (l'opinione di Luca in una o due frasi, in prima persona singolare. Non aprire sempre con “Per me” (ok di Luca, 30 dicembre): il titolo dice già che è la sua, quindi si può affermare direttamente. Il titolo “La mia opinione” lo mette l'app), `domanda` (precisa), `fonti`. In tutto al massimo 30 parole. La posizione è una proposta di Claude: va online con l’edizione e Luca può correggerla o togliere la slide prima di pubblicare su Instagram.
 - Rubriche diverse dalle notizie (modello approfondimento): `apertura`, card `testo` con titoletto di 3-5 parole e al massimo 70 parole e 350 caratteri (oltre, la foto si riduce a una striscia), `chiusa`. Il contatore lo mette l’app.
 - `testata`: "FRIGO NEWS" per le notizie, "DAL FRIGO" per le sue sotto-rubriche (verde #5b8a72), altrimenti il nome della rubrica.
 
