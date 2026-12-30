@@ -36,7 +36,13 @@ Vale su ogni regola di rotazione precedente. Il giorno è quello di Roma e sta a
 - La semplice notizia su un singolo gioco (rinvio, data, trailer, patch, sconto, classifica di vendita) entra solo se non c’è niente di meglio. Vale per l’Approfondimento e per le Frigo News. Se entra, scrivi nel registro perché.
 - Cerca il tema prima di riempire le Frigo News. Nel registro indica per l’Approfondimento la domanda a cui risponde.
 - Deve essere piacevole da leggere: un filo da una slide all’altra, persone ed esempi concreti, niente elenco di dati.
-- Il limite sulle date resta quello: lo spunto ha al massimo 3 giorni, l’antefatto può andare indietro quanto serve.
+- Per le notizie il limite sulle date resta quello: lo spunto ha al massimo 3 giorni, l’antefatto può andare indietro quanto serve.
+
+## Riserva di temi (idee di Luca, 30 dicembre)
+- `TEMI.md` raccoglie temi senza scadenza. Si usano quando le notizie hanno poco da raccontare: per l’Approfondimento se nessuna notizia regge una visione lunga con 5 slide, per una Frigo News se al suo posto resterebbe solo una notizia semplice.
+- Un tema ha `"tema": true` nella rubrica e non ha `data_fatto`. Valgono le stesse regole delle notizie: punti, slide, due fonti, verifica e testatina FRIGO NEWS. Il nome della serie apre il titolo di copertina. I quattro trigger non sono richiesti.
+- La premessa del titolo va verificata: se le fonti non la confermano, si cambia titolo o tema.
+- Non ripetere un tema: segnalo in `storico.json`. Alterna le serie, con “Made in Italy” più di rado.
 
 ## Punto di vista italiano ed europeo (richiesta di Luca)
 - Si sceglie in base a quanto conta per chi gioca in Italia: esce qui, costa qui, è in italiano, c'è di mezzo uno studio italiano o europeo, o una regola europea (DSA, PEGI, tutela dei consumatori). Una notizia solo americana o giapponese entra se cambia qualcosa anche qui, o se è troppo grossa per saltarla.

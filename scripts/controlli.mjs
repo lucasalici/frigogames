@@ -83,6 +83,7 @@ if (ed.data >= '2026-12-28') {
 // Notizie recenti (richiesta di Luca): ogni notizia dice quando è successo il fatto.
 if (ed.data >= '2026-12-28') {
   if (!ed.rubriche.some((r) => r.id === 'approfondimento')) errori.push('manca Approfondimento: esce ogni giorno');
+  // Un tema della riserva ("tema": true, TEMI.md) non ha scadenza.
   // Approfondimento e Frigo News: 3 giorni. Fatti in Italia: un mese. Retrogaming ("retro": true): nessun limite.
   const controlla = (dove, data, limite = 3, retro = false) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(data || '')) return errori.push(`${dove}: manca data_fatto (AAAA-MM-GG)`);
@@ -90,7 +91,7 @@ if (ed.data >= '2026-12-28') {
     if (!(giorni >= 0 && (retro || giorni <= limite))) errori.push(`${dove}: fatto del ${data}, fuori dal limite di ${limite} giorni`);
   };
   for (const r of ed.rubriche) {
-    if (r.id.startsWith('news') || r.id === 'approfondimento') controlla(r.id, r.data_fatto, 3, r.retro);
+    if ((r.id.startsWith('news') || r.id === 'approfondimento') && r.tema !== true) controlla(r.id, r.data_fatto, 3, r.retro);
     if (r.nome === 'Fatti in Italia') controlla(r.id, r.data_fatto, 31);
   }
 }
