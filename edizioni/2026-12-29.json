@@ -38,7 +38,7 @@
      "tipo": "testo",
      "numero": "5.000",
      "etichetta": "e più, i file originali",
-     "testo": "Ci sono livelli tagliati, funzioni mai usate e una versione per una gara di punteggio. C’è anche materiale di Dr. Robotnik’s Mean Bean Machine.",
+     "testo": "Ci sono livelli tagliati, funzioni mai usate e una versione per una sfida a punti. C’è anche materiale di \nDr. Robotnik’s Mean Bean Machine.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
@@ -69,8 +69,8 @@
     },
     {
      "tipo": "chiusa",
-     "posizione": "Per me il bello di questi file sono gli scarti: fanno vedere il gioco mentre lo stavano costruendo.",
-     "domanda": "Quale livello tagliato vorresti giocare?",
+     "posizione": "Il bello di questi file sono gli scarti: fanno vedere il gioco mentre lo costruivano. Ma ogni scelta ha un costo",
+     "domanda": "Quale livello cancellato vorresti giocare?",
      "fonti": [
       {
        "nome": "Sonic City",
@@ -300,7 +300,7 @@
     {
      "tipo": "apertura",
      "titolo": "Katamari Damacy",
-     "sotto": "Rotola di tutto, ma in Europa non arrivò",
+     "sotto": "Rotola di tutto, ma in Europa non arrivò subito",
      "foto": {
       "file": "img/segnaposto.jpg"
      }

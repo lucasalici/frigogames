@@ -189,14 +189,14 @@
     {
      "tipo": "piena",
      "titolo": "Pulire la Luna con uno spazzolino",
-     "sotto": "L’idea di due amici vende tantissimo",
+     "sotto": "L’idea di due amici sta vendendo tantissimo",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "flash",
-     "titoletto": "Il conto",
+     "titoletto": "Il numero",
      "testo": "Le copie di Moon Sweepers vendute in **circa due mesi**. Si gioca da soli o online fino a 16.",
      "numero": "2 milioni",
      "foto": {
@@ -205,7 +205,7 @@
     },
     {
      "tipo": "flash",
-     "titoletto": "Per chi gioca qui",
+     "titoletto": "Per chi vuole provarlo",
      "testo": "È su Steam **in italiano**, per PC e Mac. In sconto a 7,19 € fino al 4 gennaio, poi torna a 8,99 €.",
      "foto": {
       "file": "img/segnaposto.jpg"
@@ -213,7 +213,7 @@
     },
     {
      "tipo": "chiusa",
-     "posizione": "Per me un’idea scema spiegata in una frase vale più di un trailer di cinque minuti.",
+     "posizione": "Un’idea scema spiegata in una frase vale più di un trailer di cinque minuti",
      "domanda": "Chi porteresti a pulire la Luna?",
      "fonti": [
       {
