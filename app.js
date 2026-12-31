@@ -249,7 +249,7 @@ function disegna(card, rubrica, i, tot, ed) {
     const sotto = senzaPrefisso(card.sotto);
     const t = misura(ctx, card.titolo, 86, 330, true, true), s = misura(ctx, sotto, CORPO, 280, false);
     const y = 1300 - s.h - t.h - 24;
-    angolo(ctx, y - 34, y + t.h - 12, GIALLO);
+    angolo(ctx, y - 52, y + t.h - 30, GIALLO);
     blocco(ctx, card.titolo, { y, size: t.size, altezza: t.h + 1, grassetto: true, stretto: true, colore: '#fff' });
     blocco(ctx, sotto, { y: y + t.h + 24, size: s.size, altezza: s.h + 1, colore: '#fff' });
     credito(ctx, f);
