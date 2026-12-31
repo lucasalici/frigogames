@@ -249,7 +249,7 @@ function disegna(card, rubrica, i, tot, ed) {
     const sotto = senzaPrefisso(card.sotto);
     const t = misura(ctx, card.titolo, 86, 330, true, true), s = misura(ctx, sotto, CORPO, 280, false);
     const y = 1300 - s.h - t.h - 24;
-    angolo(ctx, y - 34, y + t.h - 12, '#ffffff');
+    angolo(ctx, y - 34, y + t.h - 12, GIALLO);
     blocco(ctx, card.titolo, { y, size: t.size, altezza: t.h + 1, grassetto: true, stretto: true, colore: '#fff' });
     blocco(ctx, sotto, { y: y + t.h + 24, size: s.size, altezza: s.h + 1, colore: '#fff' });
     credito(ctx, f);
@@ -281,7 +281,7 @@ function disegna(card, rubrica, i, tot, ed) {
       if (!card.senzaTitolo) y = blocco(ctx, 'Che ne penso?', { y, size: 56, grassetto: true, stretto: true, colore: chiaro ? '#b3362b' : GIALLO }) + 20;
       y = blocco(ctx, card.posizione, { y, size: 70, altezza: 430, grassetto: true, stretto: true, colore: ink }) + 50;
       fine = blocco(ctx, card.domanda, { y: y + 60, size: 62, altezza: 320, colore: ink });
-      angolo(ctx, y + 12, fine - 16, '#ffffff');
+      angolo(ctx, y + 12, fine - 16, ink); // nero sul giallo, bianco sugli altri colori
     } else {
       // Slide frigo di "Dal Frigo": solo la domanda.
       const m = misura(ctx, card.domanda, 104, 620, true, true);
@@ -318,7 +318,7 @@ function disegna(card, rubrica, i, tot, ed) {
     fascia(ctx, rubrica);
     const testo = `**${card.titolo}**\n${(card.sotto || '').trim()}`.trim();
     // L'angolo abbraccia solo il titolo, non il sottotitolo.
-    const cornice = (y, size) => angolo(ctx, y - 30, y + misura(ctx, `**${card.titolo}**`, size, 999, false, true).h - 14, '#ffffff');
+    const cornice = (y, size) => { if (testataDi(rubrica) !== 'DAL FRIGO') angolo(ctx, y - 30, y + misura(ctx, `**${card.titolo}**`, size, 999, false, true).h - 14, chiaro ? ink : GIALLO); };
     if (f) { foto(ctx, f, 0, 165, W, 720); cornice(935, misura(ctx, testo, 74, 360, false, true).size); blocco(ctx, testo, { y: 935, size: 74, altezza: 360, stretto: true, colore: ink }); }
     else {
       const m = misura(ctx, testo, 92, 640, false, true);
