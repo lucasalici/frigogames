@@ -270,8 +270,10 @@ function disegna(card, rubrica, i, tot, ed) {
     if (!soloCopertina) fascia(ctx, rubrica);
     let fine = 960;
     if (card.posizione) {
-      let y = blocco(ctx, 'La mia opinione', { y: soloCopertina ? 110 : 220, size: 56, grassetto: true, stretto: true, colore: chiaro ? '#b3362b' : GIALLO });
-      y = blocco(ctx, card.posizione, { y: y + 20, size: 70, altezza: 430, grassetto: true, stretto: true, colore: ink }) + 50;
+      // Il titoletto si può togliere (Luca, 31 dicembre): l'opinione sale al suo posto.
+      let y = soloCopertina ? 110 : 220;
+      if (!card.senzaTitolo) y = blocco(ctx, 'Che ne penso?', { y, size: 56, grassetto: true, stretto: true, colore: chiaro ? '#b3362b' : GIALLO }) + 20;
+      y = blocco(ctx, card.posizione, { y, size: 70, altezza: 430, grassetto: true, stretto: true, colore: ink }) + 50;
       ctx.fillStyle = ink; ctx.fillRect(M, y, 120, 12);
       fine = blocco(ctx, card.domanda, { y: y + 60, size: 62, altezza: 320, colore: ink });
     } else {
@@ -624,6 +626,10 @@ const qc = rubrica.card.findIndex((x) => x.tipo === 'chiusa'), quale = (rubrica.
         if (rubrica.tolta) { rubrica.card.splice(primaDiSegui(rubrica), 0, rubrica.tolta); delete rubrica.tolta; } else [rubrica.tolta] = rubrica.card.splice(qc, 1);
         ricorda(chiaveVia(ed, rubrica), rubrica.tolta ? '1' : null); p.rifai();
       }, rubrica.tolta ? 'Con la domanda e le fonti' : 'C’è anche la domanda. Le fonti restano nella caption']);
+      // Anche la frase "Che ne penso?" si toglie e si rimette.
+      if (!rubrica.tolta && rubrica.card[qc]?.posizione) { const k = rubrica.card[qc]; voci.push([`${k.senzaTitolo ? 'Rimetti' : 'Togli'} “Che ne penso?”`, () => {
+        k.senzaTitolo = !k.senzaTitolo; ricorda(chiaveTitolo(ed, rubrica), k.senzaTitolo ? '1' : null); cambiata(qc);
+      }, k.senzaTitolo ? 'Sopra la tua opinione' : 'L’opinione resta, senza la frase sopra']); }
       voci.push(['Manda solo questa slide', () => mandaUna(rubrica, pista, n), 'Per le storie o per farla vedere a qualcuno']);
       menu(`Slide ${n + 1} di ${rubrica.card.length}`, voci);
     };
@@ -650,6 +656,7 @@ async function archivio(modo, fai) {
 const radice = (ed, r) => r.chiave || `${ed.data}:${ed.numero}:${r.id}`;
 const chiaveFoto = (ed, r, i, q) => (r.card[i]?.id || `${radice(ed, r)}:${i}`) + (q === 'foto2' ? ':2' : '');
 const chiaveVia = (ed, r) => `senza:${ed.data}:${ed.numero}:${r.id}`;
+const chiaveTitolo = (ed, r) => `notitolo:${ed.data}:${ed.numero}:${r.id}`;
 const chiaveEtichetta = (ed, r, i) => `noetichetta:${ed.data}:${ed.numero}:${r.id}:${i}`;
 const chiavePosto = (ed, r, i, q) => `posto:${chiaveFoto(ed, r, i, q)}`;
 const vecchia = (ed, r, i) => (String(ed.numero) === '1' && !eGioco(r) ? `${ed.data}:${r.id}:${i}` : null);
@@ -698,7 +705,7 @@ const CAMPI = { piena: ['titolo', 'sotto'], apertura: ['titolo', 'sotto'], sched
   lista: ['titolo', 'voci'], domanda: ['testo'], fonti: ['fonti'], gioco: ['titolo', 'etichetta'] };
 // Campi che possono mancare: si aggiungono scrivendoli e si tolgono svuotandoli.
 const FACOLTATIVI = { flash: ['numero', 'chi'], scheda: ['prezzo', 'italiano'], gioco: ['titolo', 'etichetta'] };
-const NOMI = { titolo: 'Titolo', sotto: 'Sottotitolo', titoletto: 'Titoletto', testo: 'Testo', posizione: 'La mia opinione', domanda: 'Domanda',
+const NOMI = { titolo: 'Titolo', sotto: 'Sottotitolo', titoletto: 'Titoletto', testo: 'Testo', posizione: 'Che ne penso?', domanda: 'Domanda',
   quando: 'Data di lancio (giorno, mese, anno)', dove: 'Piattaforme', prezzo: 'Prezzo in € (vuoto se non è pubblicato)', italiano: 'Italiano (scrivi sì per la bandierina)', numero: 'Numero grande', chi: 'Chi lo dice', etichetta: 'Etichetta',
   fatti: 'Fatti (uno per riga)', voci: 'Voci (nome | quando, una per riga)', fonti: 'Fonti (nome | indirizzo, una per riga)' };
 const pieno = (v) => (Array.isArray(v) ? v.length > 0 : v != null && v !== '');
@@ -787,6 +794,7 @@ async function correzioni(ed) {
       if (foto.includes(chiaveFoto(ed, r, i))) righe.push(`- ${r.id}, card ${i + 1}, foto sostituita, credito: ${card.foto?.credito || '(nessuno)'}`);
     }
     r.card.forEach((c, i) => { if (c.senzaEtichetta) righe.push(`- ${r.id}, card ${i + 1}, etichetta tolta`); });
+    if (r.card.some((c) => c.senzaTitolo)) righe.push(`- ${r.id}, frase “Che ne penso?” tolta`);
     if (leggi(chiavePubblicato(ed, r))) righe.push(`- ${r.id}, pubblicato su Instagram`);
     if (r.tolta) righe.push(`- ${r.id}, slide con opinione, domanda e fonti tolta`);
     let c = null; try { c = localStorage.getItem(chiaveCaption(ed, r)); } catch { /* nessuna */ }
@@ -938,6 +946,7 @@ async function avvia() {
   });
   for (const r of ed.rubriche) {
     r.card.forEach((k, i) => { try { if (localStorage.getItem(chiaveEtichetta(ed, r, i))) k.senzaEtichetta = true; } catch { /* resta */ } });
+    try { if (localStorage.getItem(chiaveTitolo(ed, r))) for (const k of r.card) if (k.tipo === 'chiusa') k.senzaTitolo = true; } catch { /* resta */ }
     try { if (localStorage.getItem(chiaveVia(ed, r)) && r.card.at(-1)?.tipo === 'chiusa') r.tolta = r.card.pop(); } catch { /* resta */ }
     // La slide fissa chiude ogni carosello da pubblicare: la mette l'app, nel file dell'edizione non c'è.
     if (!interna(r) && !eGioco(r)) r.card.push({ tipo: 'segui' });
