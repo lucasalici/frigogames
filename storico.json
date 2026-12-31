@@ -82,6 +82,32 @@
         "nessun trigger: una scelta controcorrente (news2)",
         "nessun trigger: la data che si sposta (news3)"
       ]
+    },
+    {
+      "data": "2026-12-31",
+      "stato": "bozza",
+      "rubriche": [
+        "Approfondimento",
+        "Frigo News",
+        "30 secondi"
+      ],
+      "argomenti": [
+        "Tema: server spenti, NBA 2K25",
+        "Marbles on Stream e l’IA",
+        "Tema: soffiare nelle cartucce",
+        "Gaiapolis negli Arcade Archives",
+        "Animal Crossing, Capodanno"
+      ],
+      "temi": [
+        "Cosa succede a un gioco always-online quando chiudono i server",
+        "Soffiare nelle cartucce funzionava davvero?"
+      ],
+      "attacchi": [
+        "Protesta o movimento della community (news1)",
+        "tema senza trigger (news2)",
+        "Numero concreto e grande (news3)",
+        "domanda legata al giorno (Dal Frigo)"
+      ]
     }
   ]
 }

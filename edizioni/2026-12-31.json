@@ -1,0 +1,362 @@
+{
+ "data": "2026-12-31",
+ "numero": "5",
+ "rubriche": [
+  {
+   "id": "approfondimento",
+   "nome": "Approfondimento",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "tema": true,
+   "consigliato": "I server si spengono stanotte: va pubblicato oggi",
+   "punti": [
+    "fatto",
+    "antefatto",
+    "numero",
+    "qui",
+    "dubbio"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "Il gioco che non c’è più",
+     "sotto": "Stanotte NBA 2K25 chiude i server",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Che cosa si spegne",
+     "testo": "**Dal 1° gennaio NBA 2K25 non va più online.** Spariscono multiplayer, MyTEAM e MyCAREER, la carriera in singolo che dipende dai server. Restano in piedi Play Now, MyNBA e The W. Era uscito a settembre 2024.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Il caso The Crew",
+     "testo": "**Era un gioco di corse di Ubisoft del 2014** e voleva la connessione anche per correre da soli. I server si sono spenti il 31 marzo 2024. Due giorni dopo Ross Scott ha lanciato la campagna Stop Killing Games.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "1,29 milioni",
+     "etichetta": "di firme valide in Europa",
+     "testo": "**Chiedevano** giochi ancora utilizzabili dopo la chiusura. Il 16 giugno la Commissione ha risposto che non può imporlo.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Che cosa vale qui",
+     "testo": "**Chi vende deve dire prima** quanto dura il servizio e quando può chiudere. Secondo la Commissione, se stacca prima si può avere un rimborso proporzionato. “I giocatori dovrebbero essere rimborsati in modo adeguato”, ha detto il commissario Michael McGrath.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Cosa non si sa",
+     "testo": "**La Commissione voleva avviare entro il 2026 il confronto** con editori e consumatori per un codice di condotta sul fine vita dei giochi. Oggi è il 31 dicembre e non risulta annunciato un primo incontro.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Chi vende un gioco dovrebbe scrivere sulla confezione che cosa resta quando si spegne il server.",
+     "domanda": "Quale gioco chiuso vorresti riaccendere?",
+     "fonti": [
+      {
+       "nome": "VGC",
+       "url": "https://www.videogameschronicle.com/news/nba-2k25-is-being-delisted-later-this-month-servers-including-single-player-story-mode-shut-down-at-the-end-of-the-year/"
+      },
+      {
+       "nome": "Assistenza 2K",
+       "url": "https://support.2k.com/hc/articles/33058906107667"
+      },
+      {
+       "nome": "Commissione europea",
+       "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_1369/IP_26_1369_EN.pdf"
+      },
+      {
+       "nome": "Iniziativa dei cittadini europei",
+       "url": "https://citizens-initiative.europa.eu/news/european-commission-replies-stop-destroying-videogames-initiative-2026-06-16_en"
+      },
+      {
+       "nome": "Wikipedia: Stop Killing Games",
+       "url": "https://en.wikipedia.org/wiki/Stop_Killing_Games"
+      },
+      {
+       "nome": "UFC-Que Choisir",
+       "url": "https://www.quechoisir.org/action-ufc-que-choisir-jeux-video-l-ufc-que-choisir-assigne-ubisoft-en-justice-suite-a-la-fermeture-du-jeu-the-crew-n175318/"
+      },
+      {
+       "nome": "The Star",
+       "url": "https://www.thestar.com.my/tech/tech-news/2026/03/31/french-consumer-group-sues-ubisoft-over-shutdown-of-online-game-039the-crew039"
+      },
+      {
+       "nome": "Push Square",
+       "url": "https://www.pushsquare.com/news/2026/12/these-15plus-ps5-games-will-be-delisted-in-december-2026"
+      }
+     ]
+    }
+   ],
+   "caption": "A mezzanotte un gioco comprato due anni fa perde un pezzo.\n\nOggi escono dal PlayStation Store anche Avatar: Quest for Balance e Street Outlaws, per le licenze in scadenza. Chi li ha già comprati li tiene in libreria.\n\nSu The Crew l’associazione francese UFC-Que Choisir ha portato Ubisoft in tribunale a marzo. Il codice di cui parla la Commissione non sarebbe una legge, quindi per ora la data di chiusura la decide chi vende.\n\nFonti: VGC, assistenza 2K, Commissione europea, Wikipedia, UFC-Que Choisir, The Star, Push Square.\n\nManda questa #frigonews a chi ha ancora in libreria un gioco che non parte più.",
+   "hashtag": [
+    "stopkillinggames",
+    "nba2k25",
+    "videogiochi"
+   ]
+  },
+  {
+   "id": "news1",
+   "nome": "Frigo News",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2026-12-28",
+   "punti": [
+    "fatto",
+    "voce",
+    "dubbio"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "Marbles on Stream, biglie e proteste",
+     "sotto": "Lo studio usa l’IA e le recensioni crollano",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Che cosa è successo",
+     "testo": "**Il 23 dicembre** lo studio ha scritto su Steam che usa l’IA generativa per alcune immagini. Le recensioni recenti sono diventate **“Estremamente negative”**.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "La risposta",
+     "testo": "“Non abbandonerò strumenti che aiutano il nostro team a creare solo perché c’è pressione per **smettere** di usarli”",
+     "chi": "Unknown Marbler, capo di Pixel by Pixel, il 28 dicembre su X (riportato da TheGamer, tradotto)",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Quanto peserà",
+     "testo": "Non si sa. La valutazione di sempre è ancora **“Perlopiù positiva”**. Intanto alcuni streamer passano a giochi simili.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Lo studio almeno lo ha scritto. Adesso chi gioca ha un’informazione in più per decidere.",
+     "domanda": "Resti su un gioco che usa l’IA?",
+     "fonti": [
+      {
+       "nome": "Multiplayer.it",
+       "url": "https://multiplayer.it/notizie/marbles-on-stream-travolto-dalle-polemiche-sullia-ma-il-team-conferma-che-continuera-a-utilizzarla.html"
+      },
+      {
+       "nome": "GamesHub",
+       "url": "https://www.gameshub.com/news/article/marbles-on-stream-ai-backlash-dev-refuses-backdown-2950541/"
+      },
+      {
+       "nome": "TheGamer",
+       "url": "https://www.thegamer.com/marbles-on-stream-ai-disclosure-review-bomb-ceo-statement/"
+      }
+     ]
+    }
+   ],
+   "caption": "La corsa di biglie di tante dirette Twitch è finita dentro la discussione sull’IA.\n\nL’IA serve per illustrazioni stagionali, schermate di caricamento e immagini promozionali. Lo studio è di sei persone e lavora al gioco da otto anni. Il responsabile dice di rispettare chi smette e sostiene che l’IA ha risolto un crash che durava da anni.\n\nFonti: Multiplayer.it, GamesHub, TheGamer.\n\nManda questa #frigonews a chi ha perso una gara di biglie all’ultima curva.",
+   "hashtag": [
+    "marblesonstream",
+    "twitch",
+    "intelligenzaartificiale"
+   ]
+  },
+  {
+   "id": "news2",
+   "nome": "Frigo News",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "tema": true,
+   "consigliato": "Lo hanno fatto in tanti: si commenta e si gira",
+   "punti": [
+    "fatto",
+    "dubbio"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "Lo sapevi? Soffiare nelle cartucce",
+     "sotto": "Il rimedio di casa faceva più male che bene",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Il fiato",
+     "testo": "**Nintendo lo scrive chiaro:** non soffiare. Il fiato è umido e col tempo l’umidità corrode i contatti di cartuccia e console.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Perché sembrava funzionare",
+     "testo": "Di solito il merito era di un altro gesto. **Togliere e rimettere** la cartuccia riallineava i contatti e il gioco partiva.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Il soffio resta un bel gesto di famiglia. Per pulire, però, meglio alcol isopropilico e un cotton fioc.",
+     "domanda": "Ci soffiavi anche tu?",
+     "fonti": [
+      {
+       "nome": "Assistenza Nintendo",
+       "url": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/54157/~/health-%26-safety-precautions%3A-cartridge-based-consoles-%28nes%2C-super-nes%2C-and"
+      },
+      {
+       "nome": "iFixit",
+       "url": "https://www.ifixit.com/News/97647/ask-ifixit-does-blowing-into-gaming-cartridges-actually-fix-them"
+      },
+      {
+       "nome": "Mental Floss",
+       "url": "https://www.mentalfloss.com/fun/video-games/did-blowing-nintendo-cartridges-really-help"
+      }
+     ]
+    }
+   ],
+   "caption": "Cartuccia fuori, soffio, cartuccia dentro. Sul NES era quasi un rito.\n\nFrankie Viturello ha provato con due copie di Gyromite: su una ha soffiato dieci volte al giorno per un mese e i contatti sono cambiati a vista. Un esperimento casalingo, senza pretese scientifiche. iFixit consiglia alcol isopropilico almeno al 90%.\n\nFonti: assistenza Nintendo, iFixit, Mental Floss.\n\nManda questa #frigonews a chi soffiava più forte di tutti.",
+   "hashtag": [
+    "nes",
+    "nintendo",
+    "retrogaming"
+   ]
+  },
+  {
+   "id": "news3",
+   "nome": "Frigo News",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2026-12-24",
+   "retro": true,
+   "punti": [
+    "fatto"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "Gaiapolis esce dalla sala giochi",
+     "sotto": "Il gioco Konami del 1993 arriva a casa",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Il recupero",
+     "testo": "**Dal 24 dicembre** è negli Arcade Archives per PS4, PS5, Switch, Switch 2 e Xbox Series. Azione e crescita del personaggio, da soli o in due.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Mi piace quando un gioco rimasto per decenni nei cabinati trova finalmente la porta di casa.",
+     "domanda": "Quale cabinato porteresti in salotto?",
+     "fonti": [
+      {
+       "nome": "Time Extension",
+       "url": "https://www.timeextension.com/news/2026/12/konamis-rare-1993-action-rpg-gaiapolis-joins-the-arcade-archives-tomorrow"
+      },
+      {
+       "nome": "Gematsu",
+       "url": "https://gematsu.com/2026/12/arcade-archives-gaiapolis-launches-december-24"
+      },
+      {
+       "nome": "Game*Spark",
+       "url": "https://www.gamespark.jp/article/2026/12/23/176450.html"
+      }
+     ]
+    }
+   ],
+   "caption": "Trentatré anni per passare dal cabinato al divano.\n\nSi sceglie fra tre eroi, il principe Himerce, il duca drago Galahad e la fata Elain. Secondo Time Extension non aveva mai avuto una conversione ufficiale per le console di casa. Le fonti riportano il prezzo in dollari, da 7,99, senza il listino italiano.\n\nFonti: Time Extension, Gematsu, Game*Spark.\n\nManda questa #frigonews a chi aveva sempre finito i gettoni al secondo livello.",
+   "hashtag": [
+    "gaiapolis",
+    "konami",
+    "arcade"
+   ]
+  },
+  {
+   "id": "secondi",
+   "nome": "30 secondi",
+   "testata": "DAL FRIGO",
+   "colore": "#5b8a72",
+   "card": [
+    {
+     "tipo": "apertura",
+     "titolo": "Cosa fa l’isola a mezzanotte?",
+     "sotto": "Animal Crossing: New Horizons, 31 dicembre",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "La risposta",
+     "testo": "**Festeggia in piazza.** Alle 23 parte una musica apposta, Tom Nook regala cinque spara coriandoli e a mezzanotte arrivano i fuochi, che vanno avanti fino alle 2.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Il dettaglio in più",
+     "testo": "**Occhio alle tarantole.** Una puntura nel momento sbagliato può far saltare la scena di mezzanotte. Il prossimo giro è tra dodici mesi.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "domanda": "A mezzanotte sarai in piazza o sull’isola?",
+     "fonti": [
+      {
+       "nome": "Nookipedia: Countdown",
+       "url": "https://nookipedia.com/wiki/Countdown"
+      },
+      {
+       "nome": "iMore",
+       "url": "https://imore.com/animal-crossing-new-horizons-new-years-event-fireworks-countdown-new-years-items-and-more"
+      }
+     ]
+    }
+   ],
+   "caption": "Animal Crossing: New Horizons ha un Capodanno tutto suo, con il grande orologio davanti al Centro servizi e le luci da agitare negli ultimi secondi. Chi arriva presto trova la festa già montata (e Tom Nook pronto a vendere cappelli, figurarsi).\n\nA mezzanotte sarai in piazza o sull’isola?\n\nFonti: Nookipedia, iMore.",
+   "hashtag": [
+    "animalcrossing",
+    "capodanno",
+    "nintendoswitch"
+   ]
+  }
+ ]
+}

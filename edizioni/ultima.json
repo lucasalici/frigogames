@@ -1,6 +1,6 @@
 {
- "data": "2026-12-30",
- "numero": "4",
+ "data": "2026-12-31",
+ "numero": "5",
  "rubriche": [
   {
    "id": "approfondimento",
@@ -8,44 +8,53 @@
    "testata": "FRIGO NEWS",
    "colore": "#ffbd59",
    "tipo_notizia": "confermato",
-   "data_fatto": "2026-12-29",
-   "consigliato": "Il tema della settimana, visto dai giochi piccoli",
+   "tema": true,
+   "consigliato": "I server si spengono stanotte: va pubblicato oggi",
    "punti": [
     "fatto",
-    "numero",
     "antefatto",
+    "numero",
+    "qui",
     "dubbio"
    ],
    "card": [
     {
      "tipo": "piena",
-     "titolo": "Steam 2026, i piccoli tra i grandi",
-     "sotto": "Meccha Chameleon sta con Resident Evil e Forza",
+     "titolo": "Il gioco che non c’è più",
+     "sotto": "Stanotte NBA 2K25 chiude i server",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "testo",
-     "titolo": "Chi è in cima",
-     "testo": "**Il 29 dicembre sono uscite le classifiche di Valve sul 2026.** Tra le nuove uscite che hanno incassato di più ci sono Slay the Spire 2 e Meccha Chameleon, nella stessa fascia di Call of Duty. La fascia si chiama Platino e raccoglie i primi 12.",
+     "titolo": "Che cosa si spegne",
+     "testo": "**Dal 1° gennaio NBA 2K25 non va più online.** Spariscono multiplayer, MyTEAM e MyCAREER, la carriera in singolo che dipende dai server. Restano in piedi Play Now, MyNBA e The W. Era uscito a settembre 2024.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "testo",
-     "numero": "20 milioni",
-     "etichetta": "di copie vendute, ad agosto",
-     "testo": "Meccha Chameleon è un nascondino online uscito il 10 giugno. Chi si nasconde si dipinge per confondersi con lo sfondo.",
+     "titolo": "Il caso The Crew",
+     "testo": "**Era un gioco di corse di Ubisoft del 2014** e voleva la connessione anche per correre da soli. I server si sono spenti il 31 marzo 2024. Due giorni dopo Ross Scott ha lanciato la campagna Stop Killing Games.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "testo",
-     "titolo": "Sul portatile",
-     "testo": "**La classifica di Steam Deck conta i giocatori unici dell’anno.** In Platino ci sono Megabonk, Balatro, Stardew Valley, Hades e The Binding of Isaac accanto a Cyberpunk 2077.",
+     "numero": "1,29 milioni",
+     "etichetta": "di firme valide in Europa",
+     "testo": "**Chiedevano** giochi ancora utilizzabili dopo la chiusura. Il 16 giugno la Commissione ha risposto che non può imporlo.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Che cosa vale qui",
+     "testo": "**Chi vende deve dire prima** quanto dura il servizio e quando può chiudere. Secondo la Commissione, se stacca prima si può avere un rimborso proporzionato. “I giocatori dovrebbero essere rimborsati in modo adeguato”, ha detto il commissario Michael McGrath.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
@@ -53,44 +62,56 @@
     {
      "tipo": "testo",
      "titolo": "Cosa non si sa",
-     "testo": "**Valve non pubblica incassi né copie.** Dentro ogni fascia l’ordine è casuale, quindi non c’è un primo posto. I dati si fermano al 15 dicembre e l’aggiornamento finale è previsto il 15 gennaio.",
+     "testo": "**La Commissione voleva avviare entro il 2026 il confronto** con editori e consumatori per un codice di condotta sul fine vita dei giochi. Oggi è il 31 dicembre e non risulta annunciato un primo incontro.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "chiusa",
-     "posizione": "Per me la riga più bella è quella del Deck: in mano reggono bene anche i giochi piccoli.",
-     "domanda": "A quale gioco piccolo hai dato più ore nel 2026?",
+     "posizione": "Chi vende un gioco dovrebbe scrivere sulla confezione che cosa resta quando si spegne il server.",
+     "domanda": "Quale gioco chiuso vorresti riaccendere?",
      "fonti": [
       {
-       "nome": "FullCleared",
-       "url": "https://fullcleared.com/news/steam-reveals-its-best-of-2026-games/"
+       "nome": "VGC",
+       "url": "https://www.videogameschronicle.com/news/nba-2k25-is-being-delisted-later-this-month-servers-including-single-player-story-mode-shut-down-at-the-end-of-the-year/"
       },
       {
-       "nome": "3DMGAME",
-       "url": "https://en.3dmgame.com/news/14942"
+       "nome": "Assistenza 2K",
+       "url": "https://support.2k.com/hc/articles/33058906107667"
       },
       {
-       "nome": "PlayDay.One",
-       "url": "https://playday.one/2026/12/29/counter-strike-2-warframe-forza-horizon-lined-steams-top-sellers-of-2026/"
+       "nome": "Commissione europea",
+       "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_1369/IP_26_1369_EN.pdf"
       },
       {
-       "nome": "Multiplayer.it",
-       "url": "https://multiplayer.it/notizie/meccha-chameleon-arriva-20-milioni-di-unita-vendute.html"
+       "nome": "Iniziativa dei cittadini europei",
+       "url": "https://citizens-initiative.europa.eu/news/european-commission-replies-stop-destroying-videogames-initiative-2026-06-16_en"
       },
       {
-       "nome": "Wikipedia: Meccha Chameleon",
-       "url": "https://en.wikipedia.org/wiki/Meccha_Chameleon"
+       "nome": "Wikipedia: Stop Killing Games",
+       "url": "https://en.wikipedia.org/wiki/Stop_Killing_Games"
+      },
+      {
+       "nome": "UFC-Que Choisir",
+       "url": "https://www.quechoisir.org/action-ufc-que-choisir-jeux-video-l-ufc-que-choisir-assigne-ubisoft-en-justice-suite-a-la-fermeture-du-jeu-the-crew-n175318/"
+      },
+      {
+       "nome": "The Star",
+       "url": "https://www.thestar.com.my/tech/tech-news/2026/03/31/french-consumer-group-sues-ubisoft-over-shutdown-of-online-game-039the-crew039"
+      },
+      {
+       "nome": "Push Square",
+       "url": "https://www.pushsquare.com/news/2026/12/these-15plus-ps5-games-will-be-delisted-in-december-2026"
       }
      ]
     }
    ],
-   "caption": "Un nascondino indie nella stessa fascia di Call of Duty.\n\nLa classifica delle nuove uscite misura gli incassi del 2026. Tra i giochi che incassano di più, a prescindere dall’anno di uscita, ci sono ancora Counter-Strike 2, Dota 2 e PUBG. Meccha Chameleon è anche tra i più giocati dell’anno insieme a Peak, R.E.P.O. e Stardew Valley.\n\nFonti: FullCleared, 3DMGAME, PlayDay.One, Multiplayer.it, Wikipedia.\n\nManda questa #frigonews a chi ti ha costretto a fare il camaleonte fino alle due di notte.",
+   "caption": "A mezzanotte un gioco comprato due anni fa perde un pezzo.\n\nOggi escono dal PlayStation Store anche Avatar: Quest for Balance e Street Outlaws, per le licenze in scadenza. Chi li ha già comprati li tiene in libreria.\n\nSu The Crew l’associazione francese UFC-Que Choisir ha portato Ubisoft in tribunale a marzo. Il codice di cui parla la Commissione non sarebbe una legge, quindi per ora la data di chiusura la decide chi vende.\n\nFonti: VGC, assistenza 2K, Commissione europea, Wikipedia, UFC-Que Choisir, The Star, Push Square.\n\nManda questa #frigonews a chi ha ancora in libreria un gioco che non parte più.",
    "hashtag": [
-    "steam",
-    "mecchachameleon",
-    "indiegame"
+    "stopkillinggames",
+    "nba2k25",
+    "videogiochi"
    ]
   },
   {
@@ -99,72 +120,71 @@
    "testata": "FRIGO NEWS",
    "colore": "#ffbd59",
    "tipo_notizia": "confermato",
-   "data_fatto": "2026-12-25",
-   "retro": true,
+   "data_fatto": "2026-12-28",
    "punti": [
     "fatto",
-    "numero",
-    "voce"
+    "voce",
+    "dubbio"
    ],
    "card": [
     {
      "tipo": "piena",
-     "titolo": "Xanadu II, quindici anni dopo",
-     "sotto": "Il gioco di Falcom del 1995 si legge in inglese",
+     "titolo": "Marbles on Stream, biglie e proteste",
+     "sotto": "Lo studio usa l’IA e le recensioni crollano",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "flash",
-     "titoletto": "Il regalo",
-     "testo": "**Il 25 dicembre** è uscita la traduzione amatoriale di The Legend of Xanadu II per PC Engine CD. Comprende testi, menu e dialoghi.",
+     "titoletto": "Che cosa è successo",
+     "testo": "**Il 23 dicembre** lo studio ha scritto su Steam che usa l’IA generativa per alcune immagini. Le recensioni recenti sono diventate **“Estremamente negative”**.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "flash",
-     "titoletto": "La lunga strada",
-     "testo": "Di lavoro. **Samuel Innes** ha cominciato a tradurre nel 2011. Il primo tentativo si è arenato; nel 2015 il progetto è ripartito.",
-     "numero": "15 anni",
+     "titoletto": "La risposta",
+     "testo": "“Non abbandonerò strumenti che aiutano il nostro team a creare solo perché c’è pressione per **smettere** di usarli”",
+     "chi": "Unknown Marbler, capo di Pixel by Pixel, il 28 dicembre su X (riportato da TheGamer, tradotto)",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "flash",
-     "titoletto": "La squadra",
-     "testo": "**John Brandwood** ha curato la programmazione e pubblicato la versione 1.0. Il gruppo dichiara di non aver usato l’IA per testi e codice.",
+     "titoletto": "Quanto peserà",
+     "testo": "Non si sa. La valutazione di sempre è ancora **“Perlopiù positiva”**. Intanto alcuni streamer passano a giochi simili.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "chiusa",
-     "posizione": "Per me chi passa anni a tradurre un gioco rimasto in Giappone fa un lavoro di memoria.",
-     "domanda": "Quale gioco mai tradotto vorresti capire?",
+     "posizione": "Lo studio almeno lo ha scritto. Adesso chi gioca ha un’informazione in più per decidere.",
+     "domanda": "Resti su un gioco che usa l’IA?",
      "fonti": [
       {
-       "nome": "Time Extension",
-       "url": "https://www.timeextension.com/news/2026/12/pc-engine-cd-rpg-the-legend-of-xanadu-ii-receives-english-fan-translation-years-in-the-making"
+       "nome": "Multiplayer.it",
+       "url": "https://multiplayer.it/notizie/marbles-on-stream-travolto-dalle-polemiche-sullia-ma-il-team-conferma-che-continuera-a-utilizzarla.html"
       },
       {
-       "nome": "CDRomance",
-       "url": "https://cdromance.com/news/falcom-s-the-legend-of-xanadu-ii-gets-a-full-english-fan-translation-on-pc-engine-cd"
+       "nome": "GamesHub",
+       "url": "https://www.gameshub.com/news/article/marbles-on-stream-ai-backlash-dev-refuses-backdown-2950541/"
       },
       {
-       "nome": "Noisy Pixel",
-       "url": "https://noisypixel.net/the-legend-of-xanadu-ii-english-fan-translation-no-ai/"
+       "nome": "TheGamer",
+       "url": "https://www.thegamer.com/marbles-on-stream-ai-disclosure-review-bomb-ceo-statement/"
       }
      ]
     }
    ],
-   "caption": "Un gioco di ruolo del 1995 rimasto in Giappone adesso parla inglese.\n\nL’italiano non c’è. La patch non contiene il gioco: serve una copia della propria edizione giapponese. Funziona su console originale, emulatori e MiSTer. Il primo Legend of Xanadu aveva ricevuto la sua traduzione a ottobre.\n\nFonti: Time Extension, CDRomance, Noisy Pixel.\n\nManda questa #frigonews a chi ha giocato interi RPG in giapponese andando a tentativi.",
+   "caption": "La corsa di biglie di tante dirette Twitch è finita dentro la discussione sull’IA.\n\nL’IA serve per illustrazioni stagionali, schermate di caricamento e immagini promozionali. Lo studio è di sei persone e lavora al gioco da otto anni. Il responsabile dice di rispettare chi smette e sostiene che l’IA ha risolto un crash che durava da anni.\n\nFonti: Multiplayer.it, GamesHub, TheGamer.\n\nManda questa #frigonews a chi ha perso una gara di biglie all’ultima curva.",
    "hashtag": [
-    "xanadu",
-    "pcengine",
-    "retrogaming"
+    "marblesonstream",
+    "twitch",
+    "intelligenzaartificiale"
    ]
   },
   {
@@ -173,63 +193,62 @@
    "testata": "FRIGO NEWS",
    "colore": "#ffbd59",
    "tipo_notizia": "confermato",
-   "data_fatto": "2026-12-27",
-   "consigliato": "Cartuccia vera o download: riguarda chi compra qui",
+   "tema": true,
+   "consigliato": "Lo hanno fatto in tanti: si commenta e si gira",
    "punti": [
-    "voce",
+    "fatto",
     "dubbio"
    ],
    "card": [
     {
      "tipo": "piena",
-     "titolo": "Key Card, PM Studios dice no",
-     "sotto": "Su Switch 2 mette i giochi interi nella cartuccia",
+     "titolo": "Lo sapevi? Soffiare nelle cartucce",
+     "sotto": "Il rimedio di casa faceva più male che bene",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "flash",
-     "titoletto": "La scelta",
-     "testo": "“Non abbiamo mai preso in considerazione la **Game-Key Card**”",
-     "chi": "Michael Yum, capo e cofondatore di PM Studios, a Nintendo Everything (tradotto)",
+     "titoletto": "Il fiato",
+     "testo": "**Nintendo lo scrive chiaro:** non soffiare. Il fiato è umido e col tempo l’umidità corrode i contatti di cartuccia e console.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "flash",
-     "titoletto": "Attenzione alla confezione",
-     "testo": "Yum avverte che **in alcune regioni** certe edizioni curate da altri potranno usare le Key Card.",
+     "titoletto": "Perché sembrava funzionare",
+     "testo": "Di solito il merito era di un altro gesto. **Togliere e rimettere** la cartuccia riallineava i contatti e il gioco partiva.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "chiusa",
-     "posizione": "Per me chi compra una scatola in negozio dovrebbe trovarci dentro il gioco.",
-     "domanda": "Compri una Key Card o passi oltre?",
+     "posizione": "Il soffio resta un bel gesto di famiglia. Per pulire, però, meglio alcol isopropilico e un cotton fioc.",
+     "domanda": "Ci soffiavi anche tu?",
      "fonti": [
       {
-       "nome": "Nintendo Everything",
-       "url": "https://nintendoeverything.com/this-nintendo-switch-2-third-party-publisher-is-convincing-companies-to-avoid-game-key-cards/"
+       "nome": "Assistenza Nintendo",
+       "url": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/54157/~/health-%26-safety-precautions%3A-cartridge-based-consoles-%28nes%2C-super-nes%2C-and"
       },
       {
-       "nome": "Multiplayer.it",
-       "url": "https://multiplayer.it/notizie/pm-studios-afferma-di-aver-convinto-molti-partner-a-evitare-le-schede-con-chiave-di-gioco-di-switch-2.html"
+       "nome": "iFixit",
+       "url": "https://www.ifixit.com/News/97647/ask-ifixit-does-blowing-into-gaming-cartridges-actually-fix-them"
       },
       {
-       "nome": "Nintendo Wire",
-       "url": "https://nintendowire.com/news/2026/12/28/switch-2-game-publisher-pm-studios-reportedly-convincing-partners-to-avoid-game-key-card-releases/"
+       "nome": "Mental Floss",
+       "url": "https://www.mentalfloss.com/fun/video-games/did-blowing-nintendo-cartridges-really-help"
       }
      ]
     }
    ],
-   "caption": "Un editore dice di aver fatto cambiare idea ad alcuni partner.\n\nLa Game-Key Card è una scheda che si inserisce nella console ma non contiene il gioco, che va scaricato. PM Studios pubblica tra gli altri Avatar Legends e porta nei negozi Dispatch. Yum racconta che alcuni partner la volevano per guadagnare di più o vendere meglio.\n\nFonti: Nintendo Everything, Multiplayer.it, Nintendo Wire.\n\nManda questa #frigonews a chi controlla il retro della scatola prima di pagare.",
+   "caption": "Cartuccia fuori, soffio, cartuccia dentro. Sul NES era quasi un rito.\n\nFrankie Viturello ha provato con due copie di Gyromite: su una ha soffiato dieci volte al giorno per un mese e i contatti sono cambiati a vista. Un esperimento casalingo, senza pretese scientifiche. iFixit consiglia alcol isopropilico almeno al 90%.\n\nFonti: assistenza Nintendo, iFixit, Mental Floss.\n\nManda questa #frigonews a chi soffiava più forte di tutti.",
    "hashtag": [
-    "switch2",
-    "gamekeycard",
-    "nintendo"
+    "nes",
+    "nintendo",
+    "retrogaming"
    ]
   },
   {
@@ -238,48 +257,105 @@
    "testata": "FRIGO NEWS",
    "colore": "#ffbd59",
    "tipo_notizia": "confermato",
-   "data_fatto": "2026-12-29",
+   "data_fatto": "2026-12-24",
+   "retro": true,
    "punti": [
-    "qui"
+    "fatto"
    ],
    "card": [
     {
      "tipo": "piena",
-     "titolo": "Dark Heresy slitta a febbraio",
-     "sotto": "Il nuovo gioco di ruolo di Owlcat aspetta un mese",
+     "titolo": "Gaiapolis esce dalla sala giochi",
+     "sotto": "Il gioco Konami del 1993 arriva a casa",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "flash",
-     "titoletto": "La nuova data",
-     "testo": "Esce il **25 febbraio 2027** su PC, PS5 e Xbox Series X e S, invece del 28 gennaio. La beta chiude l’11 febbraio.",
+     "titoletto": "Il recupero",
+     "testo": "**Dal 24 dicembre** è negli Arcade Archives per PS4, PS5, Switch, Switch 2 e Xbox Series. Azione e crescita del personaggio, da soli o in due.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
     },
     {
      "tipo": "chiusa",
-     "posizione": "Per me quattro settimane in più si aspettano volentieri, se il gioco arriva più solido.",
-     "domanda": "Preferisci un rinvio o una patch al lancio?",
+     "posizione": "Mi piace quando un gioco rimasto per decenni nei cabinati trova finalmente la porta di casa.",
+     "domanda": "Quale cabinato porteresti in salotto?",
      "fonti": [
       {
-       "nome": "Multiplayer.it",
-       "url": "https://multiplayer.it/notizie/warhammer-40000-dark-heresy-e-stato-rinviato-nuova-data-di-uscita.html"
+       "nome": "Time Extension",
+       "url": "https://www.timeextension.com/news/2026/12/konamis-rare-1993-action-rpg-gaiapolis-joins-the-arcade-archives-tomorrow"
       },
       {
-       "nome": "RPG Site",
-       "url": "https://www.rpgsite.net/news/22010-warhammer-40k-dark-heresy-release-date-delayed-ps5-xbox-series-pc-steam-gog-switch-2"
+       "nome": "Gematsu",
+       "url": "https://gematsu.com/2026/12/arcade-archives-gaiapolis-launches-december-24"
+      },
+      {
+       "nome": "Game*Spark",
+       "url": "https://www.gamespark.jp/article/2026/12/23/176450.html"
       }
      ]
     }
    ],
-   "caption": "Chi aveva segnato il 28 gennaio può spostare il promemoria.\n\nWarhammer 40,000: Dark Heresy è il prossimo gioco di ruolo di Owlcat, lo studio di Rogue Trader. La versione per Switch 2 arriverà più avanti, senza una data.\n\nFonti: Multiplayer.it, RPG Site.\n\nManda questa #frigonews a chi a Warhammer passa più tempo a creare il personaggio che a giocare.",
+   "caption": "Trentatré anni per passare dal cabinato al divano.\n\nSi sceglie fra tre eroi, il principe Himerce, il duca drago Galahad e la fata Elain. Secondo Time Extension non aveva mai avuto una conversione ufficiale per le console di casa. Le fonti riportano il prezzo in dollari, da 7,99, senza il listino italiano.\n\nFonti: Time Extension, Gematsu, Game*Spark.\n\nManda questa #frigonews a chi aveva sempre finito i gettoni al secondo livello.",
    "hashtag": [
-    "darkheresy",
-    "warhammer40k",
-    "owlcat"
+    "gaiapolis",
+    "konami",
+    "arcade"
+   ]
+  },
+  {
+   "id": "secondi",
+   "nome": "30 secondi",
+   "testata": "DAL FRIGO",
+   "colore": "#5b8a72",
+   "card": [
+    {
+     "tipo": "apertura",
+     "titolo": "Cosa fa l’isola a mezzanotte?",
+     "sotto": "Animal Crossing: New Horizons, 31 dicembre",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "La risposta",
+     "testo": "**Festeggia in piazza.** Alle 23 parte una musica apposta, Tom Nook regala cinque spara coriandoli e a mezzanotte arrivano i fuochi, che vanno avanti fino alle 2.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Il dettaglio in più",
+     "testo": "**Occhio alle tarantole.** Una puntura nel momento sbagliato può far saltare la scena di mezzanotte. Il prossimo giro è tra dodici mesi.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "domanda": "A mezzanotte sarai in piazza o sull’isola?",
+     "fonti": [
+      {
+       "nome": "Nookipedia: Countdown",
+       "url": "https://nookipedia.com/wiki/Countdown"
+      },
+      {
+       "nome": "iMore",
+       "url": "https://imore.com/animal-crossing-new-horizons-new-years-event-fireworks-countdown-new-years-items-and-more"
+      }
+     ]
+    }
+   ],
+   "caption": "Animal Crossing: New Horizons ha un Capodanno tutto suo, con il grande orologio davanti al Centro servizi e le luci da agitare negli ultimi secondi. Chi arriva presto trova la festa già montata (e Tom Nook pronto a vendere cappelli, figurarsi).\n\nA mezzanotte sarai in piazza o sull’isola?\n\nFonti: Nookipedia, iMore.",
+   "hashtag": [
+    "animalcrossing",
+    "capodanno",
+    "nintendoswitch"
    ]
   }
  ]

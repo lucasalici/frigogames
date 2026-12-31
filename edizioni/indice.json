@@ -1,5 +1,69 @@
 [
  {
+  "file": "2026-12-31",
+  "data": "2026-12-31",
+  "numero": "5",
+  "rubriche": [
+   {
+    "id": "approfondimento",
+    "nome": "Approfondimento",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Il gioco che non c’è più",
+     "Che cosa si spegne",
+     "Il caso The Crew",
+     "Che cosa vale qui",
+     "Cosa non si sa"
+    ]
+   },
+   {
+    "id": "news1",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Marbles on Stream, biglie e proteste",
+     "Che cosa è successo",
+     "La risposta",
+     "Quanto peserà"
+    ]
+   },
+   {
+    "id": "news2",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Lo sapevi? Soffiare nelle cartucce",
+     "Il fiato",
+     "Perché sembrava funzionare"
+    ]
+   },
+   {
+    "id": "news3",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Gaiapolis esce dalla sala giochi",
+     "Il recupero"
+    ]
+   },
+   {
+    "id": "secondi",
+    "nome": "30 secondi",
+    "colore": "#5b8a72",
+    "testata": "DAL FRIGO",
+    "titoli": [
+     "Cosa fa l’isola a mezzanotte?",
+     "La risposta",
+     "Il dettaglio in più"
+    ]
+   }
+  ]
+ },
+ {
   "file": "2026-12-30",
   "data": "2026-12-30",
   "numero": "4",
