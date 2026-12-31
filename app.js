@@ -286,6 +286,7 @@ function disegna(card, rubrica, i, tot, ed) {
       // Slide frigo di "Dal Frigo": solo la domanda.
       const m = misura(ctx, card.domanda, 104, 620, true, true);
       blocco(ctx, card.domanda, { y: 260 + (700 - m.h) / 2, size: m.size, altezza: 640, grassetto: true, stretto: true, colore: ink });
+      angolo(ctx, 260 + (700 - m.h) / 2 - 34, 260 + (700 - m.h) / 2 + m.h - 24, GIALLO);
     }
     // Le fonti stanno in basso, grandi quanto lo spazio permette.
     const fonti = (card.fonti.length === 1 ? 'Fonte: ' : 'Fonti: ') + card.fonti.map((x) => x.nome).join(', ');
