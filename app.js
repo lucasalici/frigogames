@@ -292,8 +292,8 @@ function disegna(card, rubrica, i, tot, ed) {
     const fonti = (card.fonti.length === 1 ? 'Fonte: ' : 'Fonti: ') + card.fonti.map((x) => x.nome).join(', ');
     let sf = 46; const altoFonti = () => righe(ctx, fonti, sf, W - 2 * M, false).length * sf * 1.3;
     while (altoFonti() > 1300 - fine - 50 && sf > 34) sf -= 2;
-    if (chiaro && card.posizione) angolo(ctx, 1300 - altoFonti() - 28, 1288, ROSSO);
-    blocco(ctx, fonti, { y: 1300 - altoFonti(), size: sf, altezza: 600, colore: ink });
+    if (chiaro && card.posizione && !rubrica.senzaFonti) angolo(ctx, 1300 - altoFonti() - 28, 1288, ROSSO);
+    if (!rubrica.senzaFonti) blocco(ctx, fonti, { y: 1300 - altoFonti(), size: sf, altezza: 600, colore: ink });
     ctx.font = '700 40px Poppins'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = ink; ctx.fillText('@frigogames', M, 1368);
   } else if (card.tipo === 'testo' && (card.numero || card.fatti)) {
     // Nella Top 10 il titolo del gioco è grande (Luca, 31 dicembre): la foto si accorcia un po'.
@@ -642,11 +642,15 @@ const qc = rubrica.card.findIndex((x) => x.tipo === 'chiusa'), quale = (rubrica.
       if (rubrica.tolta || qc > 0) voci.push([`${rubrica.tolta ? 'Rimetti' : 'Togli'} la slide ${quale}`, () => {
         if (rubrica.tolta) { rubrica.card.splice(primaDiSegui(rubrica), 0, rubrica.tolta); delete rubrica.tolta; } else [rubrica.tolta] = rubrica.card.splice(qc, 1);
         ricorda(chiaveVia(ed, rubrica), rubrica.tolta ? '1' : null); p.rifai();
-      }, rubrica.tolta ? 'Con la domanda e le fonti' : 'C’è anche la domanda. Le fonti restano nella caption']);
+      }, rubrica.tolta ? 'Con la domanda' : rubrica.senzaFonti ? 'C’è anche la domanda' : 'C’è anche la domanda. Le fonti restano nella caption']);
       // Anche la frase "Che ne penso?" si toglie e si rimette.
       if (!rubrica.tolta && rubrica.card[qc]?.posizione) { const k = rubrica.card[qc]; voci.push([`${k.senzaTitolo ? 'Rimetti' : 'Togli'} “Che ne penso?”`, () => {
         k.senzaTitolo = !k.senzaTitolo; ricorda(chiaveTitolo(ed, rubrica), k.senzaTitolo ? '1' : null); cambiata(qc);
       }, k.senzaTitolo ? 'Sopra la tua opinione' : 'L’opinione resta, senza la frase sopra']); }
+      // Le fonti sono facoltative (Luca, 31 dicembre): si tolgono dalla slide e dalla caption, i link sotto la card restano.
+      if ((rubrica.tolta || rubrica.card[qc])?.fonti?.length) voci.push([`${rubrica.senzaFonti ? 'Rimetti' : 'Togli'} le fonti`, () => {
+        rubrica.senzaFonti = !rubrica.senzaFonti; ricorda(chiaveFonti(ed, rubrica), rubrica.senzaFonti ? '1' : '0'); if (qc >= 0) cambiata(qc);
+      }, rubrica.senzaFonti ? 'Nella slide finale e nella caption' : 'Via dalla slide finale e dalla caption']);
       voci.push(['Manda solo questa slide', () => mandaUna(rubrica, pista, n), 'Per le storie o per farla vedere a qualcuno']);
       menu(`Slide ${n + 1} di ${rubrica.card.length}`, voci);
     };
@@ -674,6 +678,7 @@ const radice = (ed, r) => r.chiave || `${ed.data}:${ed.numero}:${r.id}`;
 const chiaveFoto = (ed, r, i, q) => (r.card[i]?.id || `${radice(ed, r)}:${i}`) + (q === 'foto2' ? ':2' : '');
 const chiaveVia = (ed, r) => `senza:${ed.data}:${ed.numero}:${r.id}`;
 const chiaveTitolo = (ed, r) => `notitolo:${ed.data}:${ed.numero}:${r.id}`;
+const chiaveFonti = (ed, r) => `nofonti:${ed.data}:${ed.numero}:${r.id}`;
 const chiaveEtichetta = (ed, r, i) => `noetichetta:${ed.data}:${ed.numero}:${r.id}:${i}`;
 const chiavePosto = (ed, r, i, q) => `posto:${chiaveFoto(ed, r, i, q)}`;
 const vecchia = (ed, r, i) => (String(ed.numero) === '1' && !eGioco(r) ? `${ed.data}:${r.id}:${i}` : null);
@@ -813,6 +818,7 @@ async function correzioni(ed) {
     r.card.forEach((c, i) => { if (c.senzaEtichetta) righe.push(`- ${r.id}, card ${i + 1}, etichetta tolta`); });
     if (r.card.some((c) => c.senzaTitolo)) righe.push(`- ${r.id}, frase “Che ne penso?” tolta`);
     if (leggi(chiavePubblicato(ed, r))) righe.push(`- ${r.id}, pubblicato su Instagram`);
+    if (leggi(chiaveFonti(ed, r)) !== null) righe.push(`- ${r.id}, fonti ${r.senzaFonti ? 'tolte' : 'rimesse'}`);
     if (r.tolta) righe.push(`- ${r.id}, slide con opinione, domanda e fonti tolta`);
     let c = null; try { c = localStorage.getItem(chiaveCaption(ed, r)); } catch { /* nessuna */ }
     if (c !== null) righe.push(`- ${r.id}, caption: ${JSON.stringify(c)}`);
@@ -837,7 +843,7 @@ async function mandaUna(rubrica, pista, n) {
 const chiaveCaption = (ed, r) => `caption:${radice(ed, r)}`;
 const chiavePubblicato = (ed, r) => `pubblicato:${radice(ed, r)}`;
 // Con più fonti si scrive "Fonti:".
-const captionDi = (r) => eGioco(r) ? (r.card[0].titolo ? `${eTrailer(r.card[0]) ? 'Guardo adesso il trailer di' : 'Gioco adesso a'} ${r.card[0].titolo.replaceAll('**', '').replace(/\s+/g, ' ')}. ` : '') : `${r.caption.replace(/^Fonte: (?=.*,)/m, 'Fonti: ')}\n\n${r.hashtag.slice(0, 3).map((h) => '#' + h.replace(/^#+/, '')).join(' ')}`;
+const captionDi = (r) => eGioco(r) ? (r.card[0].titolo ? `${eTrailer(r.card[0]) ? 'Guardo adesso il trailer di' : 'Gioco adesso a'} ${r.card[0].titolo.replaceAll('**', '').replace(/\s+/g, ' ')}. ` : '') : `${(r.senzaFonti ? r.caption.replace(/^Font[ei]: .*(\n\n|$)/m, '').trim() : r.caption).replace(/^Fonte: (?=.*,)/m, 'Fonti: ')}\n\n${r.hashtag.slice(0, 3).map((h) => '#' + h.replace(/^#+/, '')).join(' ')}`;
 
 async function apriFoglio(rubrica, pista, ed, vaiA) {
   const d = $('#foglio'), box = $('#immagini'), testo = $('#caption'), via = $('#condividi'), segna = $('#segna'), avvisi = $('#avvisi');
@@ -964,6 +970,7 @@ async function avvia() {
   for (const r of ed.rubriche) {
     r.card.forEach((k, i) => { try { if (localStorage.getItem(chiaveEtichetta(ed, r, i))) k.senzaEtichetta = true; } catch { /* resta */ } });
     try { if (localStorage.getItem(chiaveTitolo(ed, r))) for (const k of r.card) if (k.tipo === 'chiusa') k.senzaTitolo = true; } catch { /* resta */ }
+    try { const v = localStorage.getItem(chiaveFonti(ed, r)); if (v !== null) r.senzaFonti = v === '1'; } catch { /* resta */ }
     try { if (localStorage.getItem(chiaveVia(ed, r)) && r.card.at(-1)?.tipo === 'chiusa') r.tolta = r.card.pop(); } catch { /* resta */ }
     // La slide fissa chiude ogni carosello da pubblicare: la mette l'app, nel file dell'edizione non c'è.
     if (!interna(r) && !eGioco(r)) r.card.push({ tipo: 'segui' });
