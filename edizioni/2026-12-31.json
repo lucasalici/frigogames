@@ -337,6 +337,14 @@
      }
     },
     {
+     "tipo": "testo",
+     "titolo": "Prima di scendere",
+     "testo": "**Passa da Fuffi.** Ti dà il bastoncino luminoso da agitare negli ultimi secondi. Tom Nook, invece, vende il cappello di Capodanno.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
      "tipo": "chiusa",
      "domanda": "A mezzanotte sarai in piazza o sull’isola?",
      "fonti": [

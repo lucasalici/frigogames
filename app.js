@@ -325,7 +325,8 @@ function disegna(card, rubrica, i, tot, ed) {
   } else if (card.tipo === 'testo') {
     const testo = attacco(senzaPrefisso(card.testo));
     const titoletto = card.titolo ? 120 : 0;
-    const scriviTitolo = (y) => { if (!titoletto) return; let s = 84; ctx.font = `700 ${s}px Poppins`; while (largo(ctx, card.titolo, STRETTO * s) > W - 2 * M) ctx.font = `700 ${s -= 2}px Poppins`; ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; scritta(ctx, card.titolo, M, y, STRETTO * s); };
+    const scriviTitolo = (y) => { if (!titoletto) return; let s = 84; ctx.font = `700 ${s}px Poppins`; while (largo(ctx, card.titolo, STRETTO * s) > W - 2 * M) ctx.font = `700 ${s -= 2}px Poppins`; ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; scritta(ctx, card.titolo, M, y, STRETTO * s);
+      if (testataDi(rubrica) === 'DAL FRIGO') angolo(ctx, y - 24, y + 80, GIALLO); };
     if (f) {
       const m = misura(ctx, testo, CORPO, 915 - titoletto, false);
       const alto = m.h + titoletto, parola = !card.senzaEtichetta && etichettaDi(card, rubrica, i);
