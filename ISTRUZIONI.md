@@ -63,7 +63,7 @@ Vale su ogni regola di rotazione precedente. Il giorno è quello di Roma e sta a
 - Nessuna altra CTA nel testo delle card. La domanda finale è una domanda vera, l’invito a condividere sta solo nella caption.
 
 ## Forma (norme redazionali di Luca, richiesta del 27 dicembre)
-Se le skill `norme-redazionali-italiano` e `scrittura-lucasalici` sono disponibili, caricale prima di scrivere e rileggere. In ogni caso:
+Se le skill `norme-redazionali-italiano`, `scrittura-lucasalici` e `scrittura-senza-segnali-ai` (ok di Luca, 31 dicembre) sono disponibili, caricale prima di scrivere e rileggere. In ogni caso:
 - Mai la virgola prima di "e".
 - Solo il trattino breve, mai lineetta né trattino lungo.
 - Apostrofo tipografico ’ e virgolette tipografiche (“ ” nei testi giornalistici).
@@ -171,5 +171,5 @@ Registra rubriche, fonti e card scartate in `registri/AAAA-MM-GG.md`.
 Nel registro aggiungi due sezioni: “Foto da mettere” (una riga per card: rubrica, numero della card e che foto cercare, a parole) e “Correzioni di Luca” (card corrette o scartate dopo la bozza e perché).
 Aggiungi una riga a `registri/lavoro.csv`: `data`, `esito` (riuscita o fallita), `card_scartate` in verifica. `minuti_luca` e `card_corrette` si compilano solo con quello che dice Luca: se non lo dice, restano vuoti.
 Se la generazione fallisce, scrivi comunque la riga con esito “fallita” sul ramo di bozza.
-Pubblicazione automatica sull’app (decisione di Luca, 30 dicembre): l’edizione va prima sul ramo `bozza-AAAA-MM-GG` e poi subito su `main`, senza aspettare l’ok. Va su `main` solo se il secondo passaggio di verifica è fatto, `node scripts/controlli.mjs` dice “Controlli superati”, nessun testo esce dalle card e le due skill di scrittura sono caricate. Se manca una di queste condizioni resta in bozza e Luca viene avvisato con il motivo. Instagram non cambia: lì pubblica solo Luca.
+Pubblicazione automatica sull’app (decisione di Luca, 30 dicembre): l’edizione va prima sul ramo `bozza-AAAA-MM-GG` e poi subito su `main`, senza aspettare l’ok. Va su `main` solo se il secondo passaggio di verifica è fatto, `node scripts/controlli.mjs` dice “Controlli superati”, nessun testo esce dalle card e le tre skill di scrittura sono caricate. Se manca una di queste condizioni resta in bozza e Luca viene avvisato con il motivo. Instagram non cambia: lì pubblica solo Luca.
 Se la generazione fallisce, lascia online l'edizione precedente. Mai card vuote.

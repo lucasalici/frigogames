@@ -138,7 +138,7 @@
     {
      "tipo": "flash",
      "titoletto": "Che cosa è successo",
-     "testo": "**Il 23 dicembre** lo studio ha scritto su Steam che usa l’IA generativa per alcune immagini. Le recensioni recenti sono diventate **“Estremamente negative”**.",
+     "testo": "**Il 23 dicembre** lo studio Pixel by Pixel ha scritto su Steam che usa l’IA generativa per alcune immagini. Le recensioni recenti sono diventate **“Estremamente negative”**.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
@@ -211,7 +211,7 @@
     {
      "tipo": "flash",
      "titoletto": "Il fiato",
-     "testo": "**Nintendo lo scrive chiaro:** non soffiare. Il fiato è umido e col tempo l’umidità corrode i contatti di cartuccia e console.",
+     "testo": "**Nintendo chiede di non soffiare.** Il fiato è umido e col tempo l’umidità corrode i contatti di cartuccia e console.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
@@ -281,7 +281,7 @@
     },
     {
      "tipo": "chiusa",
-     "posizione": "Mi piace quando un gioco rimasto per decenni nei cabinati trova finalmente la porta di casa.",
+     "posizione": "Mi piace quando un gioco rimasto per decenni nei cabinati arriva finalmente a casa.",
      "domanda": "Quale cabinato porteresti in salotto?",
      "fonti": [
       {
@@ -339,7 +339,7 @@
     {
      "tipo": "testo",
      "titolo": "Prima di scendere",
-     "testo": "**Passa da Fuffi.** Ti dà il bastoncino luminoso da agitare negli ultimi secondi. Tom Nook, invece, vende il cappello di Capodanno.",
+     "testo": "**Passa da Fuffi** e prendi il bastoncino luminoso, serve negli ultimi secondi. Il cappello di Capodanno lo vende Tom Nook.",
      "foto": {
       "file": "img/segnaposto.jpg"
      }
