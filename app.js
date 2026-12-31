@@ -281,7 +281,7 @@ function disegna(card, rubrica, i, tot, ed) {
       if (!card.senzaTitolo) y = blocco(ctx, 'Che ne penso?', { y, size: 56, grassetto: true, stretto: true, colore: chiaro ? '#b3362b' : GIALLO }) + 20;
       y = blocco(ctx, card.posizione, { y, size: 70, altezza: 430, grassetto: true, stretto: true, colore: ink }) + 50;
       fine = blocco(ctx, card.domanda, { y: y + 60, size: 62, altezza: 320, colore: ink });
-      angolo(ctx, y + 12, fine - 16, ink); // nero sul giallo, bianco sugli altri colori
+      if (!chiaro) angolo(ctx, y + 12, fine - 16, ink);
     } else {
       // Slide frigo di "Dal Frigo": solo la domanda.
       const m = misura(ctx, card.domanda, 104, 620, true, true);
@@ -292,6 +292,7 @@ function disegna(card, rubrica, i, tot, ed) {
     const fonti = (card.fonti.length === 1 ? 'Fonte: ' : 'Fonti: ') + card.fonti.map((x) => x.nome).join(', ');
     let sf = 46; const altoFonti = () => righe(ctx, fonti, sf, W - 2 * M, false).length * sf * 1.3;
     while (altoFonti() > 1300 - fine - 50 && sf > 34) sf -= 2;
+    if (chiaro && card.posizione) angolo(ctx, 1300 - altoFonti() - 28, 1288, ROSSO);
     blocco(ctx, fonti, { y: 1300 - altoFonti(), size: sf, altezza: 600, colore: ink });
     ctx.font = '700 40px Poppins'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = ink; ctx.fillText('@frigogames', M, 1368);
   } else if (card.tipo === 'testo' && (card.numero || card.fatti)) {
@@ -319,7 +320,12 @@ function disegna(card, rubrica, i, tot, ed) {
     const testo = `**${card.titolo}**\n${(card.sotto || '').trim()}`.trim();
     // L'angolo abbraccia solo il titolo, non il sottotitolo.
     const cornice = (y, size) => { if (testataDi(rubrica) !== 'DAL FRIGO') angolo(ctx, y - 30, y + misura(ctx, `**${card.titolo}**`, size, 999, false, true).h - 14, chiaro ? ink : GIALLO); };
-    if (f) { foto(ctx, f, 0, 165, W, 720); cornice(935, misura(ctx, testo, 74, 360, false, true).size); blocco(ctx, testo, { y: 935, size: 74, altezza: 360, stretto: true, colore: ink }); }
+    if (f && testataDi(rubrica) === 'DAL FRIGO') {
+      foto(ctx, f, 0, 165, W, 690);
+      const y = blocco(ctx, `**${card.titolo}**`, { y: 890, size: 104, altezza: 270, stretto: true, colore: ink });
+      blocco(ctx, (card.sotto || '').trim(), { y: y + 16, size: 56, altezza: 1315 - y - 16, stretto: true, colore: ink });
+    }
+    else if (f) { foto(ctx, f, 0, 165, W, 720); cornice(935, misura(ctx, testo, 74, 360, false, true).size); blocco(ctx, testo, { y: 935, size: 74, altezza: 360, stretto: true, colore: ink }); }
     else {
       const m = misura(ctx, testo, 92, 640, false, true);
       cornice(210 + (620 - m.h) / 2, m.size);
