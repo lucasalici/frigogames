@@ -365,6 +365,164 @@
     "capodanno",
     "nintendoswitch"
    ]
+  },
+  {
+   "id": "top10",
+   "nome": "Top 10",
+   "testata": "DAL FRIGO",
+   "colore": "#5b8a72",
+   "card": [
+    {
+     "tipo": "apertura",
+     "titolo": "I miei 10 giochi del 2026",
+     "sotto": "Quelli a cui ho giocato di più",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "10",
+     "etichetta": "ARC Raiders",
+     "testo": "Sparatutto a estrazione di Embark, studio di Stoccolma. È uscito il 30 ottobre 2025.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "9",
+     "etichetta": "Forza Horizon 6",
+     "testo": "Il festival di Playground Games va in Giappone. Su Xbox e PC dal 19 maggio.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "8",
+     "etichetta": "Pragmata",
+     "testo": "La nuova serie di fantascienza di Capcom, uscita il 17 aprile.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "7",
+     "etichetta": "Horizon Chase Turbo",
+     "testo": "Dal Brasile, 2018. Le musiche sono di Barry Leitch, lo stesso di Top Gear.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "6",
+     "etichetta": "Pokémon Pokopia",
+     "testo": "Si gioca nei panni di un Ditto dall’aspetto umano. Su Switch 2 dal 5 marzo.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "5",
+     "etichetta": "Mina the Hollower",
+     "testo": "Aria da Game Boy Color, firmata dagli autori di Shovel Knight. Uscito il 29 maggio.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "4",
+     "etichetta": "Grand Theft Auto VI",
+     "testo": "Lucia, Jason e le strade di Vice City. Rockstar lo ha pubblicato il 19 novembre.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "3",
+     "etichetta": "Onimusha: Way of the Sword",
+     "testo": "Capcom riporta in scena la sua serie di samurai. Dal 4 settembre.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "2",
+     "etichetta": "The Legend of Zelda: Ocarina of Time",
+     "testo": "Dal Nintendo 64 del 1998 al rifacimento per Switch 2, uscito il 5 novembre.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "1",
+     "etichetta": "Splatoon Raiders",
+     "testo": "Lo spin-off di Splatoon pensato per giocare in solitaria. Su Switch 2 dal 23 luglio.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "domanda": "A quale gioco hai dato più ore nel 2026?",
+     "fonti": [
+      {
+       "nome": "Gamespress",
+       "url": "https://www.gamespress.com/CALLING-ALL-RAIDERS-ARC-RAIDERS-DEPLOYS-TODAY"
+      },
+      {
+       "nome": "OpenCritic",
+       "url": "https://opencritic.com/news/26220/forza-horizon-6-release-date-and-map-size-officially-confirmed"
+      },
+      {
+       "nome": "DSOGaming",
+       "url": "https://www.dsogaming.com/videotrailer-news/new-trailers-for-pragmata-and-onimusha-way-of-the-sword/"
+      },
+      {
+       "nome": "Destructoid",
+       "url": "https://www.destructoid.com/reviews/review-horizon-chase-turbo/"
+      },
+      {
+       "nome": "Pokémon",
+       "url": "https://press.pokemon.com/en/releases/Create-Your-Own-Pokemon-Paradise-with-Pokemon-Pokopia-Available-Now"
+      },
+      {
+       "nome": "Engadget",
+       "url": "https://engadget.com/2166369/mina-the-hollower-from-the-studio-behind-shovel-knight-arrives-on-may-29"
+      },
+      {
+       "nome": "Rockstar Games",
+       "url": "https://www.rockstargames.com/fr/gta6"
+      },
+      {
+       "nome": "Capcom",
+       "url": "https://www.capcom.co.jp/ir/english/news/html/e260702.html"
+      },
+      {
+       "nome": "Game Informer",
+       "url": "https://www.gameinformer.com/nintendo-direct/2026/09/08/the-legend-of-zelda-ocarina-of-time-remake-launches-this-november"
+      },
+      {
+       "nome": "Nintendo",
+       "url": "https://www.nintendo.com/sg/games/switch2/aadla/index.html"
+      }
+     ]
+    }
+   ],
+   "caption": "La classifica è mia e il criterio è uno solo: quanto ci ho giocato nel 2026. Se sono rimasto lì così tanto, vuol dire che mi hanno preso.\n\nDal numero 10 al numero 1. C’è posto anche per Horizon Chase Turbo, che è del 2018 (e nessuno gli ha chiesto i documenti).\n\nFonti: Gamespress, OpenCritic, DSOGaming, Destructoid, Pokémon, Engadget, Rockstar Games, Capcom, Game Informer, Nintendo.\n\nManda questa #frigonews a chi ti chiede sempre a cosa stai giocando.",
+   "hashtag": [
+    "top10",
+    "videogiochi",
+    "giochi2026"
+   ]
   }
  ]
 }

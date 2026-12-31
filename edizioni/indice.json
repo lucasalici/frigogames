@@ -61,6 +61,15 @@
      "Il dettaglio in più",
      "Prima di scendere"
     ]
+   },
+   {
+    "id": "top10",
+    "nome": "Top 10",
+    "colore": "#5b8a72",
+    "testata": "DAL FRIGO",
+    "titoli": [
+     "I miei 10 giochi del 2026"
+    ]
    }
   ]
  },
