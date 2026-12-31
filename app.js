@@ -970,6 +970,7 @@ async function avvia() {
   const sommario = el('section', 'pagina sommario');
   const testa = el('header'); testa.append(el('h2', '', '@frigogames'), el('p', '', `${new Date(ed.data + 'T12:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })} · N. ${ed.numero}`));
   const griglia = el('div', 'griglia'); sommario.append(testa, griglia);
+  const firma = el('p', 'firma'), sito = el('a', '', 'Luca Salici'); sito.href = 'https://www.lucasalici.it/'; firma.append('Un progetto di ', sito);
   if (base) {
     const b = el('button', 'forte', 'Torna all’edizione online'); b.onclick = () => { location.search = ''; };
     testa.append(el('p', 'bozza', 'Bozza, non pubblicata'), b);
@@ -1013,6 +1014,7 @@ async function avvia() {
   });
   aggiornaSommario = () => riquadri.forEach((f) => f()); aggiornaSommario();
   pagine = [sommario, ...rubriche];
+  sommario.append(firma);
   $('#giornale').replaceChildren(...pagine);
   const meta = ed.rubriche.findIndex((r) => r.id === new URLSearchParams(location.search).get('vai'));
   if (meta >= 0) rubriche[meta].scrollIntoView({ block: 'nearest' });
