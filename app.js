@@ -296,14 +296,15 @@ function disegna(card, rubrica, i, tot, ed) {
     blocco(ctx, fonti, { y: 1300 - altoFonti(), size: sf, altezza: 600, colore: ink });
     ctx.font = '700 40px Poppins'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = ink; ctx.fillText('@frigogames', M, 1368);
   } else if (card.tipo === 'testo' && (card.numero || card.fatti)) {
-    const hf = card.fatti ? 540 : 640;
+    // Nella Top 10 il titolo del gioco è grande (Luca, 31 dicembre): la foto si accorcia un po'.
+    const top = rubrica.id === 'top10', hf = card.fatti ? 540 : top ? 560 : 640;
     if (f) foto(ctx, f, 0, 0, W, hf);
     let y = (f ? hf : 200) + 40;
     if (card.numero) {
       ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; let s = 190; ctx.font = `700 ${s}px Poppins`;
       while (largo(ctx, card.numero, STRETTO * s) > W - 2 * M) ctx.font = `700 ${s -= 4}px Poppins`;
       scritta(ctx, card.numero, M, y, STRETTO * s); y += s * 1.18;
-      y = blocco(ctx, card.etichetta, { y, size: 52, grassetto: true, stretto: true, altezza: 140, colore: ink }) + 30;
+      y = blocco(ctx, card.etichetta, { y, size: top ? 84 : 52, grassetto: true, stretto: true, altezza: top ? 220 : 140, colore: ink }) + (top ? 20 : 30);
       blocco(ctx, card.testo, { y, size: CORPO, altezza: 1310 - y, colore: ink });
     } else {
       y = blocco(ctx, card.titolo, { y, size: 72, grassetto: true, stretto: true, altezza: 100, colore: ink }) + 24;
