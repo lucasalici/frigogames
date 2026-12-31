@@ -130,7 +130,7 @@ function credito(ctx, f) {
 
 // L'angolo tratteggiato che abbraccia un testo, ripreso dalla slide "segui" (Luca, 31 dicembre).
 function angolo(ctx, y, giu, colore) {
-  ctx.save(); ctx.strokeStyle = colore; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.setLineDash([9, 13]);
+  ctx.save(); ctx.strokeStyle = colore; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.setLineDash([12, 21]);
   ctx.beginPath(); ctx.moveTo(M + 330, y); ctx.arcTo(42, y, 42, y + 30, 30); ctx.lineTo(42, giu); ctx.stroke(); ctx.restore();
 }
 
@@ -249,7 +249,7 @@ function disegna(card, rubrica, i, tot, ed) {
     const sotto = senzaPrefisso(card.sotto);
     const t = misura(ctx, card.titolo, 86, 330, true, true), s = misura(ctx, sotto, CORPO, 280, false);
     const y = 1300 - s.h - t.h - 24;
-    angolo(ctx, y - 52, y + t.h - 30, GIALLO);
+    angolo(ctx, y - 34, y + t.h - 12, GIALLO);
     blocco(ctx, card.titolo, { y, size: t.size, altezza: t.h + 1, grassetto: true, stretto: true, colore: '#fff' });
     blocco(ctx, sotto, { y: y + t.h + 24, size: s.size, altezza: s.h + 1, colore: '#fff' });
     credito(ctx, f);
