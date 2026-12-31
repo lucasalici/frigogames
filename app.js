@@ -128,6 +128,12 @@ function credito(ctx, f) {
   ctx.font = '400 22px Poppins'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#ffffffb0'; ctx.fillText(f.credito, W - 20, H - 14, W - 40);
 }
 
+// L'angolo tratteggiato che abbraccia un testo, ripreso dalla slide "segui" (Luca, 31 dicembre).
+function angolo(ctx, y, giu, colore) {
+  ctx.save(); ctx.strokeStyle = colore; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.setLineDash([9, 13]);
+  ctx.beginPath(); ctx.moveTo(M + 330, y); ctx.arcTo(42, y, 42, y + 30, 30); ctx.lineTo(42, giu); ctx.stroke(); ctx.restore();
+}
+
 // La rubrica si riconosce dal colore: fascia con il nome sulle card di apertura, filo colorato sulle altre.
 const scuroSu = (hex) => { const n = parseInt(hex.slice(1), 16); return 0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255) > 170; };
 function fascia(ctx, r) {
@@ -243,7 +249,7 @@ function disegna(card, rubrica, i, tot, ed) {
     const sotto = senzaPrefisso(card.sotto);
     const t = misura(ctx, card.titolo, 86, 330, true, true), s = misura(ctx, sotto, CORPO, 280, false);
     const y = 1300 - s.h - t.h - 24;
-    ctx.fillStyle = GIALLO; ctx.fillRect(M, y - 34, 120, 12);
+    angolo(ctx, y - 34, y + t.h - 12, GIALLO);
     blocco(ctx, card.titolo, { y, size: t.size, altezza: t.h + 1, grassetto: true, stretto: true, colore: '#fff' });
     blocco(ctx, sotto, { y: y + t.h + 24, size: s.size, altezza: s.h + 1, colore: '#fff' });
     credito(ctx, f);
@@ -274,8 +280,8 @@ function disegna(card, rubrica, i, tot, ed) {
       let y = soloCopertina ? 110 : 220;
       if (!card.senzaTitolo) y = blocco(ctx, 'Che ne penso?', { y, size: 56, grassetto: true, stretto: true, colore: chiaro ? '#b3362b' : GIALLO }) + 20;
       y = blocco(ctx, card.posizione, { y, size: 70, altezza: 430, grassetto: true, stretto: true, colore: ink }) + 50;
-      ctx.fillStyle = ink; ctx.fillRect(M, y, 120, 12);
       fine = blocco(ctx, card.domanda, { y: y + 60, size: 62, altezza: 320, colore: ink });
+      angolo(ctx, y + 12, fine - 16, ink);
     } else {
       // Slide frigo di "Dal Frigo": solo la domanda.
       const m = misura(ctx, card.domanda, 104, 620, true, true);
