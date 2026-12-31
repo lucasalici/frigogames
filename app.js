@@ -231,9 +231,9 @@ function disegna(card, rubrica, i, tot, ed) {
   const ink = chiaro ? '#111111' : '#ffffff';
   const f = card.foto?.img || card.foto?.vuota ? card.foto : null;
   ctx.fillStyle = fondo; ctx.fillRect(0, 0, W, H);
-  // Frigo News e Approfondimento portano la testatina solo in copertina (Luca, 31 dicembre):
+  // Frigo News, Approfondimento e Dal Frigo portano la testatina solo in copertina (Luca, 31 dicembre):
   // nelle altre slide le foto arrivano fino al bordo alto.
-  const notizia = testataDi(rubrica) === 'FRIGO NEWS';
+  const soloCopertina = ['FRIGO NEWS', 'DAL FRIGO'].includes(testataDi(rubrica));
 
   if (card.tipo === 'segui') {
     segui(ctx, fondo);
@@ -257,9 +257,9 @@ function disegna(card, rubrica, i, tot, ed) {
     let n = 0;
     if (card.numero) { n = 180; ctx.font = `700 ${n}px Poppins`; while (largo(ctx, card.numero, STRETTO * n) > W - 2 * M) ctx.font = `700 ${n -= 4}px Poppins`; }
     const hn = n * 1.15, hc = card.chi ? 24 + misura(ctx, card.chi, CORPO, 140, false).h : 0, alto = Math.round(1300 - t.h - hc - hn - 90); // numero intero: niente riga sottile tra le due sfumature
-    if (!notizia) { filo(ctx, rubrica); sfuma(ctx, 0, 280, .75, 0); }
+    if (!soloCopertina) { filo(ctx, rubrica); sfuma(ctx, 0, 280, .75, 0); }
     sfuma(ctx, alto - 240, alto + 40, 0, .82); ctx.fillStyle = '#000000d1'; ctx.fillRect(0, alto + 40, W, H - alto - 40);
-    if (!notizia) titolo(ctx, testataDi(rubrica), 90, 96, '#fff');
+    if (!soloCopertina) titolo(ctx, testataDi(rubrica), 90, 96, '#fff');
     blocco(ctx, card.titoletto, { y: alto, size: 56, altezza: 80, grassetto: true, stretto: true, colore: GIALLO });
     if (n) { ctx.font = `700 ${n}px Poppins`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; scritta(ctx, card.numero, M, alto + 90, STRETTO * n); }
     const y = blocco(ctx, testo, { y: alto + 90 + hn, size: t.size, altezza: t.h + 1, colore: '#fff', evidenzia: GIALLO });
@@ -267,10 +267,10 @@ function disegna(card, rubrica, i, tot, ed) {
     credito(ctx, f);
   } else if (card.tipo === 'chiusa') {
     // Ultima slide: l'opinione di Luca, una domanda precisa e le fonti.
-    if (!notizia) fascia(ctx, rubrica);
+    if (!soloCopertina) fascia(ctx, rubrica);
     let fine = 960;
     if (card.posizione) {
-      let y = blocco(ctx, 'La mia opinione', { y: notizia ? 110 : 220, size: 56, grassetto: true, stretto: true, colore: chiaro ? '#b3362b' : GIALLO });
+      let y = blocco(ctx, 'La mia opinione', { y: soloCopertina ? 110 : 220, size: 56, grassetto: true, stretto: true, colore: chiaro ? '#b3362b' : GIALLO });
       y = blocco(ctx, card.posizione, { y: y + 20, size: 70, altezza: 430, grassetto: true, stretto: true, colore: ink }) + 50;
       ctx.fillStyle = ink; ctx.fillRect(M, y, 120, 12);
       fine = blocco(ctx, card.domanda, { y: y + 60, size: 62, altezza: 320, colore: ink });
@@ -330,7 +330,7 @@ function disegna(card, rubrica, i, tot, ed) {
       scriviTitolo(y); blocco(ctx, testo, { y: y + titoletto, size: m.size, altezza: 1020, colore: ink });
     }
     // Il filo resta sopra la foto; sul fondo dello stesso colore serve un segno chiaro.
-    if (!notizia) { ctx.fillStyle = f && !(i % 2 === 0) ? rubrica.colore : ink; ctx.fillRect(0, 0, W, 10); }
+    if (!soloCopertina) { ctx.fillStyle = f && !(i % 2 === 0) ? rubrica.colore : ink; ctx.fillRect(0, 0, W, 10); }
   } else if (card.tipo === 'scheda') {
     // Un gioco per slide: quando, dove, quanto costa, se c'è l'italiano.
     // La foto si accorcia quanto serve perché il testo stia nella card.
