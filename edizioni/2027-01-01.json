@@ -1,0 +1,450 @@
+{
+ "data": "2027-01-01",
+ "numero": "6",
+ "rubriche": [
+  {
+   "id": "approfondimento",
+   "nome": "Approfondimento",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2026-12-30",
+   "consigliato": "È il bilancio dell’anno: va bene pubblicarlo oggi",
+   "punti": [
+    "fatto",
+    "numero",
+    "antefatto",
+    "qui",
+    "dubbio"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "Steam, troppi giochi da vedere",
+     "sotto": "Nel 2026 ne sono usciti più di 35.000",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "35.874",
+     "etichetta": "giochi usciti nel 2026",
+     "testo": "**Il conto di SteamDB è fermo al 30 dicembre.** Sono quasi cento al giorno, sul negozio per PC di Valve.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Come ci si arriva",
+     "testo": "**Nel 2022 le uscite erano circa 12.000.** Due anni dopo sopra le 18.000, nel 2025 circa 21.000. Poi il salto, quasi 15.000 in più in dodici mesi.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Chi resta invisibile",
+     "testo": "**Quasi 6 giochi su 10 hanno meno di 10 recensioni.** Nel 2025 erano il 45%. Lo calcola il sito Indie Tooling su dati di fine dicembre: oltre 6.000 non ne hanno nemmeno una.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Quanti parlano italiano",
+     "testo": "**Per chi gioca qui c’è un passo avanti.** Nei primi undici mesi del 2026 il 23,8% dei nuovi giochi aveva l’italiano. Nel 2025 era il 20,6%. Il conto è di GameSensor.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Cosa non si sa",
+     "testo": "**Perché siano così tanti, il contatore non lo dice.** Su quanto pesi l’IA generativa non ho trovato un numero sicuro. I giochi del 2025 hanno anche avuto più tempo per raccogliere recensioni.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Il guaio è trovarli. Il consiglio di un amico resta il filtro migliore.",
+     "domanda": "Come scopri i giochi piccoli?",
+     "fonti": [
+      {
+       "nome": "GameNewsPlus",
+       "url": "https://gamenewsplus.net/news/steam-has-added-nearly-36000-new-games-in-2026-steamdb-data-shows-41545/"
+      },
+      {
+       "nome": "Indie Tooling",
+       "url": "https://indietooling.com/posts/steam-2026-reviews-buckets"
+      },
+      {
+       "nome": "Multiplayer.it",
+       "url": "https://multiplayer.it/notizie/il-238-dei-giochi-usciti-su-steam-nel-2026-supporta-litaliano.html"
+      },
+      {
+       "nome": "SpazioGames",
+       "url": "https://www.spaziogames.it/notizie/i-giocatori-italofoni-hanno-speso-80-milioni-di-dollari-su-steam-nel-2026"
+      }
+     ]
+    }
+   ],
+   "caption": "Primo dell’anno, tempo di conti.\n\nSu Steam nel 2026 sono usciti più di 35.000 giochi. Il totale si può ancora muovere, perché il conto è del 30 dicembre.\n\nPer chi sviluppa da solo o in pochi farsi vedere è il problema di ogni giorno (le recensioni non sono vendite, però un’idea la danno).\n\nFonti: GameNewsPlus, Indie Tooling, Multiplayer.it, SpazioGames.\n\nManda questa #frigonews a chi ha la lista dei desideri di Steam più lunga della libreria.",
+   "hashtag": [
+    "steam",
+    "indiegame",
+    "videogiochi"
+   ]
+  },
+  {
+   "id": "news1",
+   "nome": "Frigo News",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "voce",
+   "data_fatto": "2026-12-05",
+   "retro": true,
+   "consigliato": "Chi ha una PS3 va a controllare i dischi",
+   "punti": [
+    "fatto",
+    "antefatto",
+    "dubbio"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "PS3, dischi che non partono",
+     "sotto": "Un collezionista ne ha ricontrollati 234",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Cosa succede",
+     "testo": "Alcuni giochi usciti **prima del 2010** si fermano con l’errore 80010514, cioè disco illeggibile. A volte il disco sembra **perfetto**.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "L’ipotesi",
+     "testo": "Per il collezionista **Simon Kostin** il guasto è nella **chiave di protezione** scritta sul disco. Sulle console modificate quei giochi partirebbero ancora.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Cosa non si sa",
+     "testo": "Resta una **voce** da collezionisti. Non si sa quante copie siano colpite e nelle fonti che ho letto Sony non ha risposto.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Un disco sullo scaffale dà sicurezza. Io però ogni tanto quei giochi li farei girare.",
+     "domanda": "Quale gioco PS3 vai a provare?",
+     "fonti": [
+      {
+       "nome": "Time Extension",
+       "url": "https://www.timeextension.com/news/2026/12/ps3-users-are-suggesting-some-pre-2010-games-are-failing-to-load-on-original-hardware"
+      },
+      {
+       "nome": "Tom’s Hardware",
+       "url": "https://www.tomshardware.com/video-games/retro-gaming/mysterious-ps3-disc-error-prevents-pre-2010-games-from-running-on-original-consoles-collectors-blame-a-latent-flaw-in-black-label-pressings-that-damages-discs-encryption-keys"
+      },
+      {
+       "nome": "Gadget Review",
+       "url": "https://www.gadgetreview.com/sealed-and-still-broken-ps3-discs-are-failing-with-error-80010514"
+      }
+     ]
+    }
+   ],
+   "caption": "Custodia in ordine, console accesa e il gioco non parte.\n\nSimon Kostin ha segnalato il problema a inizio dicembre, poi si sono aggiunti altri collezionisti. Riguarda soprattutto le prime edizioni con la costina nera. Le cause possono essere anche più banali, come un lettore stanco: prima di dare la colpa al disco conviene provarlo su un’altra PS3.\n\nFonti: Time Extension, Tom’s Hardware, Gadget Review.\n\nManda questa #frigonews a chi ha conservato tutte le scatole.",
+   "hashtag": [
+    "ps3",
+    "playstation",
+    "retrogaming"
+   ]
+  },
+  {
+   "id": "news2",
+   "nome": "Frigo News",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2026-12-30",
+   "retro": true,
+   "punti": [
+    "fatto",
+    "antefatto"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "Castle of the Winds torna gratis",
+     "sotto": "Il gioco di ruolo del 1989 su Steam",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Il ritorno",
+     "testo": "**Dal 30 dicembre è su Steam,** rimesso a posto per Windows a 64 bit dal suo autore, **Rick Saada**. Ci sono entrambe le parti. Solo in inglese.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Da dove viene",
+     "testo": "Saada lo sviluppò nel **1989**. Epic MegaGames lo distribuì nel 1993. Verso il 1998 l’autore lo ha reso **gratuito**.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Mi piace che a riportarlo sia chi lo ha scritto, senza chiedere soldi.",
+     "domanda": "Qual è il primo gioco che hai avuto sul PC?",
+     "fonti": [
+      {
+       "nome": "Time Extension",
+       "url": "https://www.timeextension.com/news/2026/12/2026s-last-minute-goty-just-dropped-80s-roguelike-castle-of-the-winds-makes-surprise-return-on-steam"
+      },
+      {
+       "nome": "Wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Castle_of_the_Winds"
+      },
+      {
+       "nome": "Tildes",
+       "url": "https://tildes.net/~games/1xjl/castle_of_the_winds_has_been_updated_and_re_released_for_free"
+      },
+      {
+       "nome": "Steam",
+       "url": "https://store.steampowered.com/app/4313160/Castle_of_the_Winds/"
+      }
+     ]
+    }
+   ],
+   "caption": "Un sotterraneo e un mouse.\n\nCastle of the Winds si ispira alla mitologia norrena: un giovane contadino cerca vendetta e scende tra serpenti, ragni e scheletri. La versione Steam aggiunge obiettivi e salvataggi in cloud. Per il resto è il gioco di allora (grafica a 16 colori compresa).\n\nFonti: Time Extension, Wikipedia, Tildes, Steam.\n\nManda questa #frigonews a chi ha imparato l’inglese a forza di inventari.",
+   "hashtag": [
+    "castleofthewinds",
+    "roguelike",
+    "retrogaming"
+   ]
+  },
+  {
+   "id": "news3",
+   "nome": "Frigo News",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2026-12-22",
+   "retro": true,
+   "punti": [
+    "fatto"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "Halo gira sul Dreamcast",
+     "sotto": "Un lavoro amatoriale, pronto per Natale",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "La conversione",
+     "testo": "**Emerald May** ci ha lavorato circa due mesi, tra codice scritto a mano e IA. Per costruire il gioco servono **i propri dischi** Xbox di Halo e Halo 2.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Di questi lavori mi piace la testardaggine. L’IA scrive in fretta, ma qualcuno deve controllare.",
+     "domanda": "Quale gioco vorresti sul Dreamcast?",
+     "fonti": [
+      {
+       "nome": "Time Extension",
+       "url": "https://www.timeextension.com/news/2026/12/xbox-classic-halo-comes-to-the-sega-dreamcast-with-a-little-help-from-ai"
+      },
+      {
+       "nome": "Generation Amiga",
+       "url": "https://www.generationamiga.com/2026/12/22/halo-dreamcast-evolved-is-bringing-the-xbox-classic-to-segas-dreamcast/"
+      }
+     ]
+    }
+   ],
+   "caption": "Sul Dreamcast arriva il gioco che lanciò la prima Xbox.\n\nSi chiama Halo: Dreamcast Evolved e non è una pubblicazione ufficiale. May, che si firma JiltedValkyrie, dice che l’IA scrive spesso procedure lente e che bisogna insistere per fargliele rifare. I file del gioco originale non sono inclusi.\n\nFonti: Time Extension, Generation Amiga.\n\nManda questa #frigonews a chi ha ancora il Dreamcast attaccato alla TV.",
+   "hashtag": [
+    "halo",
+    "dreamcast",
+    "retrogaming"
+   ]
+  },
+  {
+   "id": "uscite",
+   "nome": "Box uscite",
+   "testata": "BOX USCITE",
+   "colore": "#4a76a8",
+   "interna": true,
+   "card": [
+    {
+     "tipo": "apertura",
+     "titolo": "Le uscite della settimana",
+     "sotto": "Quattro giochi per il 7 gennaio 2027",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "scheda",
+     "titolo": "Armatus",
+     "quando": "7 gennaio 2027",
+     "dove": "PC, PS5, Xbox Series X|S, Switch 2",
+     "testo": "Sparatutto roguelite in terza persona di Counterplay, lo studio di Godfall, tra le rovine di una Parigi invasa dai demoni.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "scheda",
+     "titolo": "BrokenLore: Ascend",
+     "quando": "7 gennaio 2027",
+     "dove": "PC, PS5, Xbox Series X|S",
+     "testo": "Horror in prima persona di Serafini Productions. Due arrampicatori salgono di notte su una torre di Tokyo.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "scheda",
+     "titolo": "Everholm",
+     "quando": "7 gennaio 2027",
+     "dove": "PS5, Xbox Series X|S, Switch",
+     "testo": "Fattoria, pesca e grotte su un’isola, cercando una sorella scomparsa. Su PC c’era già dal 2024.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "scheda",
+     "titolo": "Emberville",
+     "quando": "7 gennaio 2027",
+     "dove": "PC, accesso anticipato",
+     "testo": "Gioco di ruolo d’azione in pixel art di Cygnus Cross. L’uscita era prevista a ottobre.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "fonti",
+     "fonti": [
+      {
+       "nome": "Gematsu: Armatus",
+       "url": "https://www.gematsu.com/2026/08/armatus-launches-january-7-2027"
+      },
+      {
+       "nome": "Gematsu: BrokenLore",
+       "url": "https://www.gematsu.com/2026/10/brokenlore-ascend-launches-january-7-2027"
+      },
+      {
+       "nome": "Gematsu: Everholm",
+       "url": "https://www.gematsu.com/2026/12/everholm-coming-to-ps5-xbox-series-and-switch-on-january-7-2027"
+      },
+      {
+       "nome": "Shacknews: Emberville",
+       "url": "https://shacknews.com/article/151151/emberville-delayed-to-2027"
+      }
+     ]
+    }
+   ],
+   "caption": "",
+   "hashtag": []
+  },
+  {
+   "id": "italy",
+   "nome": "Fatti in Italia",
+   "testata": "FATTI IN ITALIA",
+   "colore": "#8a5d8f",
+   "tipo_notizia": "stima",
+   "data_fatto": "2026-12-21",
+   "card": [
+    {
+     "tipo": "apertura",
+     "titolo": "Cinquanta giochi italiani su Steam",
+     "sotto": "I conti del 2026 secondo GameSensor",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Quanti sono usciti",
+     "testo": "**Nei primi undici mesi del 2026 gli studi italiani hanno pubblicato 50 giochi su Steam.**\n\nNel 2025 erano 32, nel 2021 si fermavano a 28.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Quanto hanno incassato",
+     "testo": "**La stima per le uscite dell’anno è di circa 7,3 milioni di euro.**\n\nGameSensor avverte che sul singolo gioco l’errore può arrivare al 30-50%.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Chi va più forte",
+     "testo": "**Contando anche i titoli più vecchi, in testa c’è Assetto Corsa EVO,** davanti al primo Assetto Corsa e a MX Bikes.\n\nTra le uscite del 2026 il primo è Screamer.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "E la lingua",
+     "testo": "**Otto uscite italiane su dieci hanno l’italiano.**\n\nIl doppiaggio completo c’è solo nel 10% dei casi.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Cinquanta giochi in undici mesi. Io comincerei dai nomi degli studi.",
+     "domanda": "Quale gioco italiano hai provato nel 2026?",
+     "fonti": [
+      {
+       "nome": "Multiplayer.it",
+       "url": "https://multiplayer.it/notizie/il-238-dei-giochi-usciti-su-steam-nel-2026-supporta-litaliano.html"
+      },
+      {
+       "nome": "SpazioGames",
+       "url": "https://www.spaziogames.it/notizie/i-giocatori-italofoni-hanno-speso-80-milioni-di-dollari-su-steam-nel-2026"
+      },
+      {
+       "nome": "BCE",
+       "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+      }
+     ]
+    }
+   ],
+   "caption": "Che cosa hanno fatto gli studi italiani su Steam nel 2026.\n\nSono stime di GameSensor ferme al 30 novembre. Il rapporto completo, con dicembre, è atteso a gennaio. I dollari sono convertiti con il cambio BCE del 31 dicembre 2026.\n\nFonti: Multiplayer.it, SpazioGames, BCE.\n\nManda questa #frigonews a chi dice che in Italia non si fanno videogiochi.",
+   "hashtag": [
+    "gamesinitaly",
+    "madeinitaly",
+    "indiegame"
+   ]
+  }
+ ]
+}

@@ -108,6 +108,29 @@
         "Numero concreto e grande (news3)",
         "domanda legata al giorno (Dal Frigo)"
       ]
+    },
+    {
+      "data": "2027-01-01",
+      "stato": "bozza",
+      "rubriche": [
+        "Approfondimento",
+        "Frigo News",
+        "Box uscite",
+        "Fatti in Italia"
+      ],
+      "argomenti": [
+        "Steam, più di 35.000 giochi nel 2026",
+        "PS3, dischi che non partono",
+        "Castle of the Winds gratis su Steam",
+        "Halo su Dreamcast",
+        "Uscite del 7 gennaio 2027",
+        "Studi italiani su Steam nel 2026 (GameSensor)"
+      ],
+      "attacchi": [
+        "Numero concreto e grande (news1)",
+        "nessun trigger: un ritorno di fine anno (news2)",
+        "nessun trigger: una console di una volta (news3)"
+      ]
     }
   ]
 }

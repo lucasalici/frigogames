@@ -1,5 +1,84 @@
 [
  {
+  "file": "2027-01-01",
+  "data": "2027-01-01",
+  "numero": "6",
+  "rubriche": [
+   {
+    "id": "approfondimento",
+    "nome": "Approfondimento",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Steam, troppi giochi da vedere",
+     "Come ci si arriva",
+     "Chi resta invisibile",
+     "Quanti parlano italiano",
+     "Cosa non si sa"
+    ]
+   },
+   {
+    "id": "news1",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "PS3, dischi che non partono",
+     "Cosa succede",
+     "L’ipotesi",
+     "Cosa non si sa"
+    ]
+   },
+   {
+    "id": "news2",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Castle of the Winds torna gratis",
+     "Il ritorno",
+     "Da dove viene"
+    ]
+   },
+   {
+    "id": "news3",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Halo gira sul Dreamcast",
+     "La conversione"
+    ]
+   },
+   {
+    "id": "uscite",
+    "nome": "Box uscite",
+    "colore": "#4a76a8",
+    "testata": "BOX USCITE",
+    "titoli": [
+     "Le uscite della settimana",
+     "Armatus",
+     "BrokenLore: Ascend",
+     "Everholm",
+     "Emberville"
+    ]
+   },
+   {
+    "id": "italy",
+    "nome": "Fatti in Italia",
+    "colore": "#8a5d8f",
+    "testata": "FATTI IN ITALIA",
+    "titoli": [
+     "Cinquanta giochi italiani su Steam",
+     "Quanti sono usciti",
+     "Quanto hanno incassato",
+     "Chi va più forte",
+     "E la lingua"
+    ]
+   }
+  ]
+ },
+ {
   "file": "2026-12-31",
   "data": "2026-12-31",
   "numero": "5",
