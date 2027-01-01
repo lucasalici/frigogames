@@ -239,11 +239,13 @@ function disegna(card, rubrica, i, tot, ed) {
   ctx.fillStyle = fondo; ctx.fillRect(0, 0, W, H);
   // Frigo News, Approfondimento e Dal Frigo portano la testatina solo in copertina (Luca, 31 dicembre):
   // nelle altre slide le foto arrivano fino al bordo alto.
-  const soloCopertina = ['FRIGO NEWS', 'DAL FRIGO'].includes(testataDi(rubrica));
+  // Fatti in Italia ha la stessa grafica delle Frigo News (Luca, 1° gennaio).
+  const italia = testataDi(rubrica) === 'FATTI IN ITALIA';
+  const soloCopertina = italia || ['FRIGO NEWS', 'DAL FRIGO'].includes(testataDi(rubrica));
 
   if (card.tipo === 'segui') {
     segui(ctx, fondo);
-  } else if (card.tipo === 'piena') {
+  } else if (card.tipo === 'piena' || (italia && card.tipo === 'apertura')) {
     sfondo(ctx, f); sfuma(ctx, 620, H, 0, .93);
     fascia(ctx, rubrica);
     const sotto = senzaPrefisso(card.sotto);
@@ -281,7 +283,7 @@ function disegna(card, rubrica, i, tot, ed) {
       if (!card.senzaTitolo) y = blocco(ctx, 'Che ne penso?', { y, size: 56, grassetto: true, stretto: true, colore: chiaro ? '#b3362b' : GIALLO }) + 20;
       y = blocco(ctx, card.posizione, { y, size: 70, altezza: 430, grassetto: true, stretto: true, colore: ink }) + 50;
       fine = blocco(ctx, card.domanda, { y: y + 60, size: 62, altezza: 320, colore: ink });
-      if (!chiaro) angolo(ctx, y + 12, fine - 16, ink);
+      if (!chiaro && !italia) angolo(ctx, y + 12, fine - 16, ink);
     } else {
       // Slide frigo di "Dal Frigo": solo la domanda.
       const m = misura(ctx, card.domanda, 104, 620, true, true);
@@ -292,7 +294,7 @@ function disegna(card, rubrica, i, tot, ed) {
     const fonti = (card.fonti.length === 1 ? 'Fonte: ' : 'Fonti: ') + card.fonti.map((x) => x.nome).join(', ');
     let sf = 46; const altoFonti = () => righe(ctx, fonti, sf, W - 2 * M, false).length * sf * 1.3;
     while (altoFonti() > 1300 - fine - 50 && sf > 34) sf -= 2;
-    if (chiaro && card.posizione && !rubrica.senzaFonti) angolo(ctx, 1300 - altoFonti() - 28, 1288, ROSSO);
+    if ((chiaro || italia) && card.posizione && !rubrica.senzaFonti) angolo(ctx, 1300 - altoFonti() - 28, 1288, italia ? GIALLO : ROSSO);
     if (!rubrica.senzaFonti) blocco(ctx, fonti, { y: 1300 - altoFonti(), size: sf, altezza: 600, colore: ink });
     ctx.font = '700 40px Poppins'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = ink; ctx.fillText('@frigogames', M, 1368);
   } else if (card.tipo === 'testo' && (card.numero || card.fatti)) {
