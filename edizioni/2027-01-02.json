@@ -1,0 +1,302 @@
+{
+ "data": "2027-01-02",
+ "numero": "7",
+ "rubriche": [
+  {
+   "id": "approfondimento",
+   "nome": "Approfondimento",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2027-01-01",
+   "consigliato": "Legge italiana appena in vigore: riguarda chi gioca qui",
+   "punti": [
+    "fatto",
+    "numero",
+    "antefatto",
+    "qui",
+    "dubbio"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "Sale LAN, le regole nuove",
+     "sotto": "Con la manovra arrivano permessi e tasse a forfait",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Dal 1° gennaio",
+     "testo": "**Le sale dove si gioca in rete hanno una legge.** Serve un permesso dell’Agenzia delle dogane e dei monopoli (ADM), che dura due anni: 200 euro a postazione, 1.000 a sala, 2.000 per gioco e 10.000 per piattaforma online.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "numero": "1.200",
+     "etichetta": "euro l’anno a postazione",
+     "testo": "**È l’imposta sugli intrattenimenti, a forfait.** L’8% su 15.000 euro, qualunque sia l’incasso vero. Con venti postazioni sono 24.000 euro l’anno.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Come ci si arriva",
+     "testo": "**Nell’aprile 2022 l’ADM sequestrò PC e console in diverse sale.** Tutto partì dall’esposto di un imprenditore di Brescia con sale giochi e bowling: secondo lui non pagavano le stesse licenze e tasse.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Che cosa cambia dentro",
+     "testo": "**Servono almeno 20 postazioni.** I minorenni possono entrare e giocare solo ai titoli adatti alla loro età secondo il PEGI. Le sale già aperte hanno 60 giorni per presentare una dichiarazione e andare avanti.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "testo",
+     "titolo": "Cosa non si sa",
+     "testo": "**Quante sale ce la faranno è da vedere.** A novembre IIDEA, l’associazione dell’industria dei videogiochi, ne stimava circa 70, solo una ventina con 20 postazioni. Le norme pratiche dell’ADM sono attese entro otto mesi.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Una sala LAN è un posto dove ci si trova per giocare insieme. Con questi costi temo che ne resteranno poche.",
+     "domanda": "Sei mai entrato in una sala LAN?",
+     "fonti": [
+      {
+       "nome": "Testo della legge di bilancio 2027 (Studio Stefanizzi)",
+       "url": "https://www.studiostefanizzi.it/finanziaria-2027/testo/"
+      },
+      {
+       "nome": "Agipronews",
+       "url": "https://www.agipronews.it/la-manovra-2027-e-legge-le-misure-sui-giochi-diventano-definitive-dallaumento-del-prelievo-su-slot-e-vlt-allalbo-dei-fornitori-online-nuove-entrate-per-un-miliardo"
+      },
+      {
+       "nome": "Italian Gaming News",
+       "url": "https://italiangamingnews.it/2026/12/22/manovra-2027-e-gioco-via-libera-della-camera-il-testo-alla-volata-finale-in-senato/"
+      },
+      {
+       "nome": "IIDEA",
+       "url": "https://iideassociation.com/ddl-bilancio-2027-iidea-chiede-lo-stralcio-dellart-25-sulle-sale-lan/"
+      },
+      {
+       "nome": "Il Post",
+       "url": "https://www.ilpost.it/2022/04/30/sale-lan-esports-chiuse-sequestri/"
+      }
+     ]
+    }
+   ],
+   "caption": "La manovra 2027 parla anche di PC e console.\n\nLe sale LAN sono locali con postazioni collegate in rete, dove si paga per giocare. IIDEA aveva chiesto di togliere la norma dalla legge di bilancio e di discuterne a parte. Due senatori della Lega hanno presentato un ordine del giorno per valutare correttivi, che in Aula non è stato esaminato.\n\nFonti: testo della legge, Agipronews, Italian Gaming News, IIDEA, Il Post.\n\nManda questa #frigonews a chi trascinava il PC a casa degli amici per giocare in rete.",
+   "hashtag": [
+    "salelan",
+    "esports",
+    "videogiochi"
+   ]
+  },
+  {
+   "id": "news1",
+   "nome": "Frigo News",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2026-12-31",
+   "consigliato": "Chi colleziona dischi ha un anno di tempo",
+   "punti": [
+    "fatto",
+    "antefatto",
+    "voce"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "Dischi PlayStation, resta un anno",
+     "sotto": "Un editore riordina le uscite per fare in tempo",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "La scadenza",
+     "testo": "Sony lo ha annunciato il 1° luglio 2026: da **gennaio 2028** i nuovi giochi PlayStation usciranno solo in digitale. I dischi già usciti restano validi.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "La scelta",
+     "testo": "**Red Art Games,** che pubblica edizioni fisiche, nel 2027 dà la precedenza a PlayStation. Alcune versioni su disco o cartuccia per Switch arriveranno **dopo**.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "La promessa",
+     "chi": "Michael Binkowski, capo di Red Art Games (da Noisy Pixel, tradotto)",
+     "testo": "“Continueremo a produrre giochi fisici finché i produttori di console **ce lo permetteranno**”",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Capisco la scelta, anche se chi aspetta le edizioni per Switch dovrà avere pazienza.",
+     "domanda": "Compri ancora i giochi su disco?",
+     "fonti": [
+      {
+       "nome": "PlayStation Blog",
+       "url": "https://blog.playstation.com/?p=420294"
+      },
+      {
+       "nome": "Noisy Pixel",
+       "url": "https://noisypixel.net/red-art-games-playstation-physical-releases-2027-switch-delays/"
+      },
+      {
+       "nome": "My Nintendo News",
+       "url": "https://mynintendonews.com/2027/01/01/red-art-games-prioritising-physical-playstation-releases-in-2027-as-sony-ends-discs-so-some-switch-games-sadly-have-to-wait/"
+      },
+      {
+       "nome": "Gematsu",
+       "url": "https://gematsu.com/2026/12/games-industry-new-year-2027-cards-and-messages"
+      }
+     ]
+    }
+   ],
+   "caption": "Per chi compra i giochi in scatola, il 2027 è l’ultimo anno con uscite PlayStation nuove su disco.\n\nNel messaggio di fine anno Red Art Games dice che annuncerà le date gioco per gioco a partire da gennaio. Nel 2026 l’azienda si è riorganizzata e Binkowski si è scusato con chi aspettava senza notizie.\n\nFonti: PlayStation Blog, Noisy Pixel, My Nintendo News, Gematsu.\n\nManda questa #frigonews a chi ha lo scaffale dei giochi in ordine alfabetico.",
+   "hashtag": [
+    "playstation",
+    "collezionismo",
+    "videogiochi"
+   ]
+  },
+  {
+   "id": "news2",
+   "nome": "Frigo News",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2027-01-01",
+   "punti": [
+    "fatto",
+    "numero"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "Videogiochi, aiuti pubblici più semplici",
+     "sotto": "In Europa valgono regole nuove dal 1° gennaio",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "La novità",
+     "testo": "Gli Stati possono sostenere lo sviluppo di giochi **senza chiedere prima il via libera** a Bruxelles, se rispettano le condizioni. Fondi europei nuovi però **non ce ne sono**.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Il tetto",
+     "numero": "22 milioni",
+     "testo": "Euro l’anno per ogni programma di aiuti ai giochi. Per cinema e altri audiovisivi il limite è di **82,5 milioni**.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Bene che i giochi contino come cultura. Adesso servono bandi italiani con date certe.",
+     "domanda": "Quale studio italiano sosterresti?",
+     "fonti": [
+      {
+       "nome": "PocketGamer.biz",
+       "url": "https://www.pocketgamer.biz/eu-opens-door-to-faster-state-aid-for-game-studios/"
+      },
+      {
+       "nome": "Everyeye",
+       "url": "https://www.everyeye.it/notizie/europa-investe-videogiochi-2027-facile-finanziare-studi-917194.html"
+      },
+      {
+       "nome": "TalkEsport",
+       "url": "https://www.talkesport.com/news/gaming/eu-state-aid-rules-now-cover-video-games-capping-game-funds-at-e22-million/"
+      }
+     ]
+    }
+   ],
+   "caption": "Il regolamento europeo sugli aiuti di Stato ora nomina anche i videogiochi.\n\nLa Commissione lo ha adottato il 16 dicembre e vale fino al 2034. Per la produzione il sostegno pubblico arriva al massimo al 50% dei costi. La federazione europea degli sviluppatori (EGDF) ha accolto bene la novità, però si dice delusa dal tetto.\n\nFonti: PocketGamer.biz, Everyeye, TalkEsport.\n\nManda questa #frigonews a chi ha un prototipo nel cassetto.",
+   "hashtag": [
+    "gamedev",
+    "indiegame",
+    "europa"
+   ]
+  },
+  {
+   "id": "news3",
+   "nome": "Frigo News",
+   "testata": "FRIGO NEWS",
+   "colore": "#ffbd59",
+   "tipo_notizia": "confermato",
+   "data_fatto": "2027-01-01",
+   "punti": [
+    "fatto"
+   ],
+   "card": [
+    {
+     "tipo": "piena",
+     "titolo": "GameMaker, una spesa in meno",
+     "sotto": "Con il nuovo motore si vende senza licenza",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "flash",
+     "titoletto": "Che cosa cambia",
+     "testo": "I giochi fatti con **GMRT** si vendono senza licenza a pagamento su computer, telefoni e web. È ancora **in beta** e per le console serve la licenza Enterprise.",
+     "foto": {
+      "file": "img/segnaposto.jpg"
+     }
+    },
+    {
+     "tipo": "chiusa",
+     "posizione": "Un ostacolo in meno per chi sviluppa da solo. Per un progetto grosso aspetterei la fine della beta.",
+     "domanda": "Hai mai provato a fare un gioco?",
+     "fonti": [
+      {
+       "nome": "GameMaker",
+       "url": "https://gamemaker.io/en/blog/gmrt-update"
+      },
+      {
+       "nome": "Zero1Gaming",
+       "url": "https://zero1gaming.io/news/gamemaker-layoffs-engine-development-smaller-team"
+      },
+      {
+       "nome": "Creative Bloq",
+       "url": "https://www.creativebloq.com/news/gamemaker-will-let-indie-developers-sell-their-games-for-free-from-2027"
+      }
+     ]
+    }
+   ],
+   "caption": "GameMaker è un programma per creare videogiochi e dal 1° gennaio ha una condizione nuova.\n\nGMRT è la parte che fa girare i giochi, nella sua versione di nuova generazione. Il cambio era stato annunciato a ottobre. A metà dicembre l’azienda ha comunicato anche dei licenziamenti e lo sviluppo va avanti con un gruppo più piccolo.\n\nFonti: GameMaker, Zero1Gaming, Creative Bloq.\n\nManda questa #frigonews a chi dice da anni che prima o poi farà il suo gioco.",
+   "hashtag": [
+    "gamemaker",
+    "gamedev",
+    "indiegame"
+   ]
+  }
+ ]
+}

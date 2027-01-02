@@ -131,6 +131,25 @@
         "nessun trigger: un ritorno di fine anno (news2)",
         "nessun trigger: una console di una volta (news3)"
       ]
+    },
+    {
+      "data": "2027-01-02",
+      "stato": "bozza",
+      "rubriche": [
+        "Approfondimento",
+        "Frigo News"
+      ],
+      "argomenti": [
+        "Sale LAN, regole e tasse nella legge di bilancio 2027",
+        "Red Art Games e la fine dei dischi PlayStation",
+        "Aiuti di Stato UE ai videogiochi (GBER)",
+        "GameMaker, GMRT senza licenza a pagamento"
+      ],
+      "attacchi": [
+        "nessun trigger: la scadenza di un anno (news1)",
+        "Numero concreto e grande (news2)",
+        "nessun trigger: una spesa che cade (news3)"
+      ]
     }
   ]
 }

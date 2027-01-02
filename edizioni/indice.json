@@ -1,5 +1,58 @@
 [
  {
+  "file": "2027-01-02",
+  "data": "2027-01-02",
+  "numero": "7",
+  "rubriche": [
+   {
+    "id": "approfondimento",
+    "nome": "Approfondimento",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Sale LAN, le regole nuove",
+     "Dal 1° gennaio",
+     "Come ci si arriva",
+     "Che cosa cambia dentro",
+     "Cosa non si sa"
+    ]
+   },
+   {
+    "id": "news1",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Dischi PlayStation, resta un anno",
+     "La scadenza",
+     "La scelta",
+     "La promessa"
+    ]
+   },
+   {
+    "id": "news2",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "Videogiochi, aiuti pubblici più semplici",
+     "La novità",
+     "Il tetto"
+    ]
+   },
+   {
+    "id": "news3",
+    "nome": "Frigo News",
+    "colore": "#ffbd59",
+    "testata": "FRIGO NEWS",
+    "titoli": [
+     "GameMaker, una spesa in meno",
+     "Che cosa cambia"
+    ]
+   }
+  ]
+ },
+ {
   "file": "2027-01-01",
   "data": "2027-01-01",
   "numero": "6",
